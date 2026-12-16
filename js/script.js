@@ -1,40 +1,43 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 // Pozicii-nacertanie cifier (arabskych)
-const DIGIT_SEGMENTS = {
-    a: [[0, 0], [1, 0]],
-    b: [[1, 0], [1, 1]],
-    c: [[1, 1], [1, 2]],
-    d: [[0, 2], [1, 2]],
-    e: [[0, 1], [0, 2]],
-    f: [[0, 0], [0, 1]],
-    g: [[0, 1], [1, 1]]
+
+const DIGIT_SLOTS = {
+    '0': ['top', 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'bottom'],
+    '1': ['top-right', 'bottom-right'],
+    '2': ['top', 'top-right', 'middle', 'bottom-left', 'bottom'],
+    '3': ['top', 'top-right', 'middle', 'bottom-right', 'bottom'],
+    '4': ['top-left', 'top-right', 'middle', 'bottom-right'],
+    '5': ['top', 'top-left', 'middle', 'bottom-right', 'bottom'],
+    '6': ['top', 'top-left', 'middle', 'bottom-left', 'bottom-right', 'bottom'],
+    '7': ['top', 'top-right', 'bottom-right'],
+    '8': ['top', 'top-left', 'top-right', 'middle', 'bottom-left', 'bottom-right', 'bottom'],
+    '9': ['top', 'top-left', 'top-right', 'middle', 'bottom-right', 'bottom']
 };
 
-const DIGITS = {
-    '0': 'abcdef',
-    '1': 'bc',
-    '2': 'abdeg',
-    '3': 'abcdg',
-    '4': 'bcfg',
-    '5': 'acdfg',
-    '6': 'acdefg',
-    '7': 'abc',
-    '8': 'abcdefg',
-    '9': 'abcdfg'
+const DIGIT_OPERATORS = {
+    '+': ['op-vert', 'op-horiz'],
+    '-': ['op-horiz'],
+    '*': ['op-right-left', 'op-left-right'],
+    '/': ['op-right-left']
 };
 
-const OTHER_SYMBOLS = {
-    '+': [[[0, 1], [1, 1]], [[0.5, 0.5], [0.5, 1.5]]],
-    '-': [[[0, 1], [1, 1]]],
-    '=': [[[0, 0.75], [1, 0.75]], [[0, 1.25], [1, 1.25]]],
-    'I': [[[0.5, 0.5], [0.5, 1.5]]],
-    'V': [[[0, 0.6], [0.5, 1.466]], [[1, 0.6], [0.5, 1.466]]],
-    'X': [[[0.2, 0.6], [0.8, 1.4]], [[0.8, 0.6], [0.2, 1.4]]]
-};
+const ALL_SLOTS = [
+    { name: 'top', short: 'top' },
+    { name: 'top-left', short: 'tl' },
+    { name: 'top-right', short: 'tr' },
+    { name: 'middle', short: 'mid' },
+    { name: 'bottom-left', short: 'bl' },
+    { name: 'bottom-right', short: 'br' },
+    { name: 'bottom', short: 'bot' }
+];
 
-
-
+const ALL_SLOTS_OP = [
+    { name: 'op-vert', short: 'vert'},
+    { name: 'op-horiz', short: 'hor'},
+    { name: 'op-right-left', short: 'rl'},
+    { name: 'op-left-right', short: 'lr'}
+];
 
 
 
@@ -44,6 +47,7 @@ async function loadLevel() {
     const categoryLabel = document.getElementById('category_name');
     const category = new URLSearchParams(window.location.search).get('cat');
     const resetButton = document.getElementById('reset_level');
+    const playground = document.getElementById('playground');
 
     const categoryNames = new Map([
         ['arab', 'Arabské číslice'],
@@ -81,6 +85,11 @@ async function loadLevel() {
         const hintButton = document.getElementById('show_hint');
         const hint = document.getElementById('level_hint');
 
+        if (level.equation && playground) {
+            renderEquation(level.equation);
+            initDragAndDrop(playground);
+        }
+
         hintButton.addEventListener('click', () => {
             hint.hidden = !hint.hidden;
             hintButton.setAttribute('aria-expanded', String(!hint.hidden));    
@@ -92,7 +101,7 @@ async function loadLevel() {
 
             // Docasne obnovi text rovnice, ak ho zobrazujes v #playground.
             if (level.equation) {
-                document.getElementById('playground').textContent = level.equation;
+                renderEquation(level.equation);
             }
         });
 
@@ -104,4 +113,130 @@ async function loadLevel() {
 
 if (document.querySelector('#number_of_level')) {
     loadLevel();
+}
+
+
+function renderEquation(equation) {
+    const playground = document.getElementById('playground');
+    if (!playground) return;
+
+    playground.innerHTML = '';
+    let digitCounter = 0;
+
+    for (const char of equation) {
+        if (char === ' ') continue;
+
+        if (DIGIT_SLOTS[char]) {
+            digitCounter++;
+            const symbolDiv = document.createElement('div');
+            symbolDiv.className = 'symbol';
+            symbolDiv.dataset.symbol = `digit${digitCounter}`;
+
+            const activeSlots = DIGIT_SLOTS[char];
+
+            ALL_SLOTS.forEach(slot => {
+                const slotDiv = document.createElement('div');
+                const isFilled = activeSlots.includes(slot.name);
+
+                slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'}`;
+                slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
+
+                if (isFilled) {
+                    slotDiv.setAttribute('draggable', 'true');
+                }
+
+                symbolDiv.appendChild(slotDiv);
+            });
+
+            playground.appendChild(symbolDiv);
+        } else if (DIGIT_OPERATORS[char]) {
+            digitCounter++;
+            const symbolDiv = document.createElement('div');
+            symbolDiv.className = 'symbol';
+            symbolDiv.dataset.symbol = `digit${digitCounter}`;
+
+            const activeSlots = DIGIT_OPERATORS[char];
+
+            ALL_SLOTS_OP.forEach(slot => {
+                const slotDiv = document.createElement('div');
+                const isFilled = activeSlots.includes(slot.name);
+
+                slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'}`;
+                slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
+
+                if (isFilled) {
+                    slotDiv.setAttribute('draggable', 'true');
+                }
+
+                symbolDiv.appendChild(slotDiv);
+            });
+
+            playground.appendChild(symbolDiv);
+        }
+        else if (['='].includes(char)) {
+            const opDiv = document.createElement('div');
+            opDiv.className = 'symbol operator';
+            opDiv.dataset.operator = char;
+            opDiv.innerHTML = `
+                    <div class="slot op-top filled" data-id="op-top"></div>
+                    <div class="slot op-bottom filled" data-id="op-bottom"></div>
+                `;
+            playground.appendChild(opDiv);
+        }
+    }
+}
+
+function initDragAndDrop(playground) {
+    let sourceSlot = null;
+
+    const dragMatchImg = new Image();
+    dragMatchImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 100 20'><rect x='2' y='6' width='78' height='8' rx='2' fill='%23e0a96d'/><ellipse cx='86' cy='10' rx='12' ry='7' fill='%23c1121f'/></svg>";
+
+    playground.addEventListener('dragstart', (e) => {
+        const slot = e.target.closest('.slot');
+        if (!slot || !slot.classList.contains('filled') || !slot.hasAttribute('draggable')) {
+            e.preventDefault();
+            return;
+        }
+
+        sourceSlot = slot;
+        e.dataTransfer.setDragImage(dragMatchImg, 40, 8);
+        setTimeout(() => playground.classList.add('dragging-active'), 0);
+    });
+
+    playground.addEventListener('dragend', () => {
+        playground.classList.remove('dragging-active');
+        playground.querySelectorAll('.slot.hovered').forEach(s => s.classList.remove('hovered'));
+        sourceSlot = null;
+    });
+
+    playground.addEventListener('dragover', (e) => {
+        const slot = e.target.closest('.slot');
+        if (slot && slot.classList.contains('empty')) {
+            e.preventDefault();
+            slot.classList.add('hovered');
+        }
+    });
+
+    playground.addEventListener('dragleave', (e) => {
+        const slot = e.target.closest('.slot');
+        if (slot) {
+            slot.classList.remove('hovered');
+        }
+    });
+
+    playground.addEventListener('drop', (e) => {
+        const slot = e.target.closest('.slot');
+        if (slot && slot.classList.contains('empty') && sourceSlot) {
+            e.preventDefault();
+
+            sourceSlot.classList.remove('filled');
+            sourceSlot.classList.add('empty');
+            sourceSlot.removeAttribute('draggable');
+
+            slot.classList.remove('empty', 'hovered');
+            slot.classList.add('filled');
+            slot.setAttribute('draggable', 'true');
+        }
+    });
 }

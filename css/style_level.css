@@ -70,8 +70,81 @@ body {
     text-align: center;
 }
 
+
+
+
+
+
+
+
 #playground {
-    flex: 1;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 40px 50px;
 }
+
+.symbol {
+    position: relative;
+    width: 100px;
+    height: 180px;
+}
+
+.symbol.operator {
+    width: 80px;
+}
+
+.slot {
+    position: absolute;
+    width: 80px;
+    height: 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.slot.filled {
+    background-image: url('../images/sspicka.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: grab;
+    filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
+}
+
+.slot.filled:active {
+    cursor: grabbing;
+}
+
+.slot.empty {
+    background: transparent;
+    border: 2px dashed transparent;
+}
+
+.dragging-active .slot.empty {
+    border-color: rgba(144, 238, 144, 0.6);
+    background-color: rgba(144, 238, 144, 0.1);
+}
+
+.slot.empty.hovered {
+    border-color: #4ade80;
+    background-color: rgba(74, 222, 128, 0.35);
+}
+
+.top          { top: 0px;   left: 10px; transform: rotate(0deg); }
+.middle       { top: 82px;  left: 10px; transform: rotate(0deg); }
+.bottom       { top: 164px; left: 10px; transform: rotate(0deg); }
+
+.top-left     { top: 41px;  left: -30px; transform: rotate(90deg); }
+.top-right    { top: 41px;  left: 50px;  transform: rotate(90deg); }
+.bottom-left  { top: 123px; left: -30px; transform: rotate(90deg); }
+.bottom-right { top: 123px; left: 50px;  transform: rotate(90deg); }
+
+.op-horiz     { top: 82px;  left: 0px;  transform: rotate(0deg); }
+.op-vert      { top: 82px;  left: 0px;  transform: rotate(90deg); }
+.op-right-left{ top: 82px;  left: 0px;  transform: rotate(-45deg); }
+.op-left-right{ top: 82px;  left: 0px;  transform: rotate(45deg); }
+
+.op-top       { top: 70px;  left: 0px;  transform: rotate(0deg);}
+.op-bottom    { top: 95px;  left: 0px;  transform: rotate(0deg);}
