@@ -18,11 +18,25 @@
 
 <body>
     <main>
-        <h1 id="number_of_level">Kategoria - ; Uloha - </h1>
-        <p>Text zadania</p>
-        <div class="categories">
-            Zadanie
+        <header class="level-heading">
+            <p id="category_name"></p>
+            <h1 id="number_of_level">Načítavam úlohu…</h1>
+        </header>
+
+        <div class="level-actions">
+            <button type="button" id="reset_level" aria-label="Resetovať úlohu">
+                ↻
+            </button>
+            <button type="button" id="show_hint" aria-label="Nápoveda" aria-controls="level_hint" aria-expanded="false">
+                ?
+            </button>
         </div>
+
+        <section class="level-board" aria-label="Hracia plocha">
+            <p id="level_prompt"></p>
+            <p id="level_hint" hidden></p>
+            <div id="playground"></div>
+        </section>
     </main>
 
     <script src="../js/script.js"></script>

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "arab-01",
+    "category": "arab",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "5 + 2 = 4",
+    "hint": "Presuň zvislú zápalku zo znamienka + na dolnú ľavú stranu číslice 5.",
+    "solutions": ["6 - 2 = 4"]
+  },
+  {
+    "id": "arab-02",
+    "category": "arab",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "7 - 1 = 8",
+    "hint": "Presuň strednú zápalku z číslice 8 vodorovne nad číslicu 1.",
+    "solutions": ["7 - 7 = 0"]
+  },
+  {
+    "id": "arab-03",
+    "category": "arab",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "3 - 9 = 3",
+    "hint": "Presuň hornú pravú zápalku z poslednej číslice 9 na jej dolnú ľavú stranu.",
+    "solutions": ["3 - 3 = 0"]
+  },
+  {
+    "id": "arab-04",
+    "category": "arab",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "7 - 5 = 7",
+    "hint": "Presuň hornú zápalku zo sedmičky za znamienkom =. Otoč ju zvislo a pridaj ju na dolnú ľavú stranu päťky.",
+    "solutions": ["7 - 6 = 1"]
+  },
+  {
+    "id": "arab-05",
+    "category": "arab",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "8 - 4 + 3 = 9",
+    "hint": "Vyskúšaj presunúť zápalku buď v rámci číslice 3, alebo medzi znamienkami + a -.",
+    "solutions": [
+      "8 - 4 + 5 = 9",
+      "8 + 4 - 3 = 9"
+  ]
+  },
+  {
+    "id": "rim-01",
+    "category": "rim",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "X + X = I",
+    "hint": "Presuň zvislú zápalku zo znamienka + hneď za prvé X.",
+    "solutions": ["XI - X = I"]
+  },
+  {
+    "id": "rim-02",
+    "category": "rim",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "XII + IX = II",
+    "hint": "Presuň zvislú zápalku zo znamienka + na koniec výsledku II.",
+    "solutions": ["XII - IX = III"]
+  },
+  {
+    "id": "rim-03",
+    "category": "rim",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "X = VIII - III",
+    "hint": "Vezmi jednu zvislú zápalku z VIII alebo z III a polož ju krížom na znamienko −.",
+    "solutions": [
+      "X = VIII + II",
+       "X = VII + III"
+    ]
+  },
+  {
+    "id": "rim-04",
+    "category": "rim",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "VII - VI = XII",
+    "hint": "Vezmi zápalku I z čísla VI a polož ju krížom na znamienko −. Z VI vznikne V a z mínusu plus.",
+    "solutions": ["VII + V = XII"]
+  },
+  {
+    "id": "rim-05",
+    "category": "rim",
+    "title": "Rieši úlohu",
+    "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
+    "equation": "I + II + III = IV",
+    "hint": "Vo výsledku IV presuň zápalku I z ľavej strany V na pravú.",
+    "solutions": ["I + II + III = VI"]
+  },
+  {
+    "id": "logic-01",
+    "category": "logic",
+    "title": "Tri trojuholníky",
+    "prompt": "Presuň presne dve zápalky tak, aby vznikli tri trojuholníky.",
+    "hint": "Všímaj si dve zápalky vo vrchole veľkého trojuholníka. Ich nový spoločný bod bude vo vrchole malého trojuholníka.",
+    "initialMatches": [
+      { "id": "m1",  "from": [4, 0], "to": [3, 1] },
+      { "id": "m2",  "from": [4, 0], "to": [5, 1] },
+
+      { "id": "m3",  "from": [3, 1], "to": [2, 2] },
+      { "id": "m4",  "from": [2, 2], "to": [1, 3] },
+      { "id": "m5",  "from": [1, 3], "to": [0, 4] },
+
+      { "id": "m6",  "from": [5, 1], "to": [6, 2] },
+      { "id": "m7",  "from": [6, 2], "to": [7, 3] },
+      { "id": "m8",  "from": [7, 3], "to": [8, 4] },
+
+      { "id": "m9",  "from": [0, 4], "to": [2, 4] },
+      { "id": "m10", "from": [2, 4], "to": [4, 4] },
+      { "id": "m11", "from": [4, 4], "to": [6, 4] },
+      { "id": "m12", "from": [6, 4], "to": [8, 4] },
+
+      { "id": "m13", "from": [4, 2], "to": [3, 3] },
+      { "id": "m14", "from": [3, 3], "to": [2, 4] },
+      { "id": "m15", "from": [4, 2], "to": [5, 3] },
+      { "id": "m16", "from": [5, 3], "to": [6, 4] }
+    ],
+    "solutions": [
+      {
+        "moves": [
+          { "id": "m1", "from": [3, 1], "to": [4, 2] },
+          { "id": "m2", "from": [5, 1], "to": [4, 2] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logic-02",
+    "category": "logic",
+    "title": "Z piatich štvorcov sedem",
+    "prompt": "Presuň presne dve zápalky tak, aby počet štvorcov vzrástol z piatich na sedem. Počítaj štvorce všetkých veľkostí.",
+    "hint": "Vyber dve zápalky z jedného vonkajšieho rohu a vytvor z nich znamienko + vo vnútri jedného zo zostávajúcich štvorcov.",
+    "initialMatches": [
+      { "id": "m1", "from": [0, 0], "to": [2, 0] },
+      { "id": "m2", "from": [2, 0], "to": [4, 0] },
+      { "id": "m3", "from": [0, 2], "to": [2, 2] },
+      { "id": "m4", "from": [2, 2], "to": [4, 2] },
+      { "id": "m5", "from": [0, 4], "to": [2, 4] },
+      { "id": "m6", "from": [2, 4], "to": [4, 4] },
+      { "id": "m7", "from": [0, 0], "to": [0, 2] },
+      { "id": "m8", "from": [0, 2], "to": [0, 4] },
+      { "id": "m9", "from": [2, 0], "to": [2, 2] },
+      { "id": "m10", "from": [2, 2], "to": [2, 4] },
+      { "id": "m11", "from": [4, 0], "to": [4, 2] },
+      { "id": "m12", "from": [4, 2], "to": [4, 4] }
+    ],
+    "solutions": [
+      { "moves": [
+        { "id": "m1", "from": [2, 3], "to": [4, 3] },
+        { "id": "m7", "from": [3, 2], "to": [3, 4] }
+      ] },
+      { "moves": [
+        { "id": "m1", "from": [2, 1], "to": [4, 1] },
+        { "id": "m7", "from": [3, 0], "to": [3, 2] }
+      ] },
+      { "moves": [
+        { "id": "m1", "from": [0, 3], "to": [2, 3] },
+        { "id": "m7", "from": [1, 2], "to": [1, 4] }
+      ] },
+      { "moves": [
+        { "id": "m2", "from": [0, 1], "to": [2, 1] },
+        { "id": "m11", "from": [1, 0], "to": [1, 2] }
+      ] },
+      { "moves": [
+        { "id": "m2", "from": [0, 3], "to": [2, 3] },
+        { "id": "m11", "from": [1, 2], "to": [1, 4] }
+      ] },
+      { "moves": [
+        { "id": "m2", "from": [2, 3], "to": [4, 3] },
+        { "id": "m11", "from": [3, 2], "to": [3, 4] }
+      ] },
+      { "moves": [
+        { "id": "m5", "from": [0, 1], "to": [2, 1] },
+        { "id": "m8", "from": [1, 0], "to": [1, 2] }
+      ] },
+      { "moves": [
+        { "id": "m5", "from": [2, 1], "to": [4, 1] },
+        { "id": "m8", "from": [3, 0], "to": [3, 2] }
+      ] },
+      { "moves": [
+        { "id": "m5", "from": [2, 3], "to": [4, 3] },
+        { "id": "m8", "from": [3, 2], "to": [3, 4] }
+      ] },
+      { "moves": [
+        { "id": "m6", "from": [0, 1], "to": [2, 1] },
+        { "id": "m12", "from": [1, 0], "to": [1, 2] }
+      ] },
+      { "moves": [
+        { "id": "m6", "from": [2, 1], "to": [4, 1] },
+        { "id": "m12", "from": [3, 0], "to": [3, 2] }
+      ] },
+      { "moves": [
+        { "id": "m6", "from": [0, 3], "to": [2, 3] },
+        { "id": "m12", "from": [1, 2], "to": [1, 4] }
+      ] }
+    ]
+  },
+  {
+    "id": "logic-03",
+    "category": "logic",
+    "title": "Otoč prasiatko",
+    "prompt": "Presuň presne dve zápalky tak, aby sa prasiatko pozeralo doprava.",
+    "hint": "Zameraj sa na dve šikmé zápalky, ktoré tvoria hlavu prasiatka.",
+    "initialMatches": [
+      { "id": "m1", "from": [0, 0], "to": [-1.732, 1] },
+      { "id": "m2", "from": [0, 2], "to": [-1.732, 1] },
+      { "id": "m3", "from": [0, 0], "to": [2, 0] },
+      { "id": "m4", "from": [2, 0], "to": [4, 0] },
+      { "id": "m5", "from": [0, 2], "to": [2, 2] },
+      { "id": "m6", "from": [2, 2], "to": [4, 2] },
+      { "id": "m7", "from": [0, 0], "to": [0, 2] },
+      { "id": "m8", "from": [4, 0], "to": [4, 2] },
+      { "id": "m9", "from": [0, 2], "to": [-1, 3.732] },
+      { "id": "m10", "from": [0, 2], "to": [1, 3.732] },
+      { "id": "m11", "from": [4, 2], "to": [3, 3.732] },
+      { "id": "m12", "from": [4, 2], "to": [5, 3.732] },
+      { "id": "m13", "from": [4, 0], "to": [5.732, 1] }
+    ],
+    "solutions": [
+      {
+        "moves": [
+          { "id": "m1", "from": [0, 0], "to": [1.732, 1] },
+          { "id": "m2", "from": [0, 2], "to": [1.732, 1] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logic-04",
+    "category": "logic",
+    "title": "Otoč rybku",
+    "prompt": "Presuň presne tri zápalky tak, aby rybka plávala doprava.",
+    "hint": "Pozri sa na dolný ľavý okraj tela, dolné rameno chvosta a najnižšiu zápalku. Všetky tri posuň nahor.",
+    "initialMatches": [
+      { "id": "m1", "from": [0, 0], "to": [1, -1] },
+      { "id": "m2", "from": [1, -1], "to": [2, 0] },
+      { "id": "m3", "from": [2, 0], "to": [1, 1] },
+      { "id": "m4", "from": [0, 0], "to": [1, 1] },
+      { "id": "m5", "from": [2, 0], "to": [3, -1] },
+      { "id": "m6", "from": [2, 0], "to": [3, 1] },
+      { "id": "m7", "from": [1, -1], "to": [2, -2] },
+      { "id": "m8", "from": [1, 1], "to": [2, 2] }
+    ],
+    "solutions": [
+      {
+        "moves": [
+          { "id": "m4", "from": [0, -2], "to": [1, -1] },
+          { "id": "m6", "from": [2, -2], "to": [3, -1] },
+          { "id": "m8", "from": [1, -3], "to": [2, -2] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logic-05",
+    "category": "logic",
+    "title": "Zo stromčeka rybka",
+    "prompt": "Presuň presne dve zápalky tak, aby sa zo stromčeka stala rybka.",
+    "hint": "Vyskúšaj zdvihnúť vonkajšie konce dvoch vodorovných zápaliek vo veľkom trojuholníku.",
+    "initialMatches": [
+      { "id": "m1", "from": [0, 0], "to": [-1, 1.732] },
+      { "id": "m2", "from": [0, 0], "to": [1, 1.732] },
+      { "id": "m3", "from": [-1, 1.732], "to": [-2, 3.464] },
+      { "id": "m4", "from": [1, 1.732], "to": [2, 3.464] },
+      { "id": "m5", "from": [-2, 3.464], "to": [0, 3.464] },
+      { "id": "m6", "from": [0, 3.464], "to": [2, 3.464] },
+      { "id": "m7", "from": [0, 3.464], "to": [-1, 5.196] },
+      { "id": "m8", "from": [0, 3.464], "to": [1, 5.196] },
+      { "id": "m9", "from": [-1, 5.196], "to": [1, 5.196] }
+    ],
+    "solutions": [
+      {
+        "moves": [
+          { "id": "m5", "from": [-1, 1.732], "to": [0, 3.464] },
+          { "id": "m6", "from": [0, 3.464], "to": [1, 1.732] }
+        ]
+      }
+    ]
+  }
+
+]
