@@ -1,1 +1,122 @@
 <!-- Vyber cisla ulohy -->
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zápalkové hlavolamy</title>
+    <meta property="og:title" content="Zápalkové hlavolamy">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="favicon.png">
+
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="../css/style_number_level.css">
+</head>
+
+<body>
+    <main>
+        <!-- Arab numbers -->
+        <div id="section-arab" class="category-section">
+            <h1>Uloha</h1>
+            <div class="tasks">
+                <a class="level arab level_1" href="../pages/level.html?cat=level-1">
+                    <p>1</p>
+                    <img src="../images/">
+                </a>
+                <a class="level arab level_2" href="../pages/level.html?cat=level-2">
+                    <p>2</p>
+                    <img src="../images/">
+                </a>
+                <a class="level arab level_3" href="../pages/level.html?cat=level-3">
+                    <p>3</p>
+                    <img src="../images/">
+                </a>
+                <a class="level arab level_4" href="../pages/level.html?cat=level-4">
+                    <p>4</p>
+                    <img src="../images/">
+                </a>
+                <a class="level arab level_5" href="../pages/level.html?cat=level-5">
+                    <p>5</p>
+                    <img src="../images/">
+                </a>
+            </div>
+        </div>
+        <!-- Arab numbers -->
+
+
+
+        <!-- Rim numbers -->
+        <div id="section-rim" class="category-section">
+            <h1>Uloha</h1>
+            <div class="tasks">
+                <a class="level rim level_1" href="../pages/level.html?cat=level-1">
+                    <p>1</p>
+                    <img src="../images/">
+                </a>
+                <a class="level rim level_2" href="../pages/level.html?cat=level-2">
+                    <p>2</p>
+                    <img src="../images/">
+                </a>
+                <a class="level rim level_3" href="../pages/level.html?cat=level-3">
+                    <p>3</p>
+                    <img src="../images/">
+                </a>
+                <a class="level rim level_4" href="../pages/level.html?cat=level-4">
+                    <p>4</p>
+                    <img src="../images/">
+                </a>
+                <a class="level rim level_5" href="../pages/level.html?cat=level-5">
+                    <p>5</p>
+                    <img src="../images/">
+                </a>
+            </div>
+        </div>
+        <!-- Rim numbers -->
+
+
+
+        <!-- Logic numbers -->
+        <div id="section-logic" class="category-section">
+            <h1>Uloha</h1>
+            <div class="tasks">
+                <a class="level logic level_1" href="../pages/level.html?cat=level-1">
+                    <p>1</p>
+                    <img src="../images/">
+                </a>
+                <a class="level logic level_2" href="../pages/level.html?cat=level-2">
+                    <p>2</p>
+                    <img src="../images/">
+                </a>
+                <a class="level logic level_3" href="../pages/level.html?cat=level-3">
+                    <p>3</p>
+                    <img src="../images/">
+                </a>
+                <a class="level logic level_4" href="../pages/level.html?cat=level-4">
+                    <p>4</p>
+                    <img src="../images/">
+                </a>
+                <a class="level logic level_5" href="../pages/level.html?cat=level-5">
+                    <p>5</p>
+                    <img src="../images/">
+                </a>
+            </div>
+        </div>
+        <!-- Logic numbers -->
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get('cat') || 'arab';
+
+        const activeSection = document.getElementById('section-' + category);
+        if (activeSection) {
+            activeSection.classList.add('active');
+        }
+
+        localStorage.setItem('gameCat', category);
+    </script>
+</body>
+</html>
