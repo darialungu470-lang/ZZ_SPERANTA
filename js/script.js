@@ -15,11 +15,15 @@ const DIGIT_SLOTS = {
     '9': ['top', 'top-left', 'top-right', 'middle', 'bottom-right', 'bottom']
 };
 
+const DIGIT_SLOTS_RIM = {
+    'I': ['vert'], // 1
+    'V': ['left-midle', 'right-midle'], // 5
+    'X': ['right-left', 'left-right'], // 10
+}
+
 const DIGIT_OPERATORS = {
     '+': ['op-vert', 'op-horiz'],
-    '-': ['op-horiz'],
-    '*': ['op-right-left', 'op-left-right'],
-    '/': ['op-right-left']
+    '-': ['op-horiz']
 };
 
 const ALL_SLOTS = [
@@ -32,11 +36,17 @@ const ALL_SLOTS = [
     { name: 'bottom', short: 'bot' }
 ];
 
+const ALL_SLOTS_RIM = [
+    { name: 'vert', short: 'vert' },
+    { name: 'left-midle', short: 'lm' },
+    { name: 'right-midle', short: 'rm' },
+    { name: 'right-left', short: 'rl' },
+    { name: 'left-right', short: 'lr' }
+]
+
 const ALL_SLOTS_OP = [
-    { name: 'op-vert', short: 'vert'},
-    { name: 'op-horiz', short: 'hor'},
-    { name: 'op-right-left', short: 'rl'},
-    { name: 'op-left-right', short: 'lr'}
+    { name: 'op-vert', short: 'opvert'},
+    { name: 'op-horiz', short: 'ophor'}
 ];
 
 
@@ -149,15 +159,16 @@ function renderEquation(equation) {
             });
 
             playground.appendChild(symbolDiv);
-        } else if (DIGIT_OPERATORS[char]) {
+        }
+        else if (DIGIT_SLOTS_RIM[char]) {
             digitCounter++;
             const symbolDiv = document.createElement('div');
             symbolDiv.className = 'symbol';
             symbolDiv.dataset.symbol = `digit${digitCounter}`;
 
-            const activeSlots = DIGIT_OPERATORS[char];
+            const activeSlots = DIGIT_SLOTS_RIM[char];
 
-            ALL_SLOTS_OP.forEach(slot => {
+            ALL_SLOTS_RIM.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
 
@@ -173,13 +184,37 @@ function renderEquation(equation) {
 
             playground.appendChild(symbolDiv);
         }
+        else if (DIGIT_OPERATORS[char]) {
+            digitCounter++;
+            const symbolDiv = document.createElement('div');
+            symbolDiv.className = 'symbol';
+            symbolDiv.dataset.symbol = `digit${digitCounter}`;
+
+            const activeSlots = DIGIT_OPERATORS[char];
+
+            ALL_SLOTS_OP.forEach(slot => {
+                const slotDiv = document.createElement('div');
+                const isFilled = activeSlots.includes(slot.name);
+
+                slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'} op`;
+                slotDiv.dataset.id = `d${digitCounter}-${slot.short} op`;
+
+                if (isFilled) {
+                    slotDiv.setAttribute('draggable', 'true');
+                }
+
+                symbolDiv.appendChild(slotDiv);
+            });
+
+            playground.appendChild(symbolDiv);
+        }
         else if (['='].includes(char)) {
             const opDiv = document.createElement('div');
             opDiv.className = 'symbol operator';
             opDiv.dataset.operator = char;
             opDiv.innerHTML = `
-                    <div class="slot op-top filled" data-id="op-top"></div>
-                    <div class="slot op-bottom filled" data-id="op-bottom"></div>
+                    <div class="slot op-top filled rov" data-id="op-top"></div>
+                    <div class="slot op-bottom filled rov" data-id="op-bottom"></div>
                 `;
             playground.appendChild(opDiv);
         }

@@ -111,10 +111,24 @@ body {
     background-position: center;
     cursor: grab;
     filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
+    z-index: 100;
+}
+
+.slot.op {
+    filter: brightness(0.5) drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
+}
+
+.slot.rov {
+    cursor: auto;
+    filter: brightness(0.0) drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
 }
 
 .slot.filled:active {
     cursor: grabbing;
+}
+
+.slot.rov:active {
+    cursor: auto;
 }
 
 .slot.empty {
@@ -141,10 +155,18 @@ body {
 .bottom-left  { top: 123px; left: -30px; transform: rotate(90deg); }
 .bottom-right { top: 123px; left: 50px;  transform: rotate(90deg); }
 
-.op-horiz     { top: 82px;  left: 0px;  transform: rotate(0deg); }
-.op-vert      { top: 82px;  left: 0px;  transform: rotate(90deg); }
-.op-right-left{ top: 82px;  left: 0px;  transform: rotate(-45deg); }
-.op-left-right{ top: 82px;  left: 0px;  transform: rotate(45deg); }
+.op-horiz     { top: 82px;  left: 0px;   transform: rotate(0deg); }
+.op-vert      { top: 82px;  left: 0px;   transform: rotate(90deg); }
+.op-right-left{ top: 82px;  left: 0px;   transform: rotate(-45deg); }
+.op-left-right{ top: 82px;  left: 0px;   transform: rotate(45deg); }
 
-.op-top       { top: 70px;  left: 0px;  transform: rotate(0deg);}
-.op-bottom    { top: 95px;  left: 0px;  transform: rotate(0deg);}
+.op-top       { top: 70px;  left: 0px;   transform: rotate(0deg); }
+.op-bottom    { top: 95px;  left: 0px;   transform: rotate(0deg); }
+
+
+.horiz        { top: 82px;  left: 0px;   transform: rotate(0deg); }
+.vert         { top: 82px;  left: 0px;   transform: rotate(90deg); }
+.left-midle   { top: 82px;  left: -20px; transform: rotate(60deg); }
+.right-midle  { top: 82px;  left: 20px;  transform: rotate(120deg); }
+.right-left   { top: 82px;  left: 0px;   transform: rotate(115deg); }
+.left-right   { top: 82px;  left: 0px;   transform: rotate(65deg); }
