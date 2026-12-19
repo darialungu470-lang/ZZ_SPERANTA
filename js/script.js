@@ -57,6 +57,7 @@ async function loadLevel() {
     const categoryLabel = document.getElementById('category_name');
     const category = new URLSearchParams(window.location.search).get('cat');
     const resetButton = document.getElementById('reset_level');
+    const checkButton = document.getElementById('check_level');
     const playground = document.getElementById('playground');
     const hintButton = document.getElementById('show_hint');
     const hint = document.getElementById('level_hint');
@@ -115,6 +116,10 @@ async function loadLevel() {
             if (level.equation) {
                 renderEquation(level.equation);
             }
+        });
+
+        checkButton.addEventListener('click', () => {
+            // Overi ulohu   
         });
 
     } catch (error) {

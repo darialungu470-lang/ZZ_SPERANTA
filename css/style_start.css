@@ -1,3 +1,8 @@
+@font-face{
+    font-family: 'Fredoka';
+    src: url(../fonts/Fredoka.ttf);
+}
+
 body {
     background-color: #ffe1a1;
     margin: 0;
@@ -5,6 +10,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: 'Fredoka';
 }
 
 main {
@@ -16,12 +22,12 @@ main {
 
 h1{
     margin: 0;
-    color: #d636a3;
+    color: #ee2d7e;
     font-size: 20vh;
 }
 
 a.start {
-    background-color: #37ac85;
+    background-color: #0aba4e;
     padding: 12px 30px;
     border-radius: 10px;
     text-decoration: none;
@@ -35,5 +41,5 @@ a.start:hover {
 }
 
 a.start:active {
-    background-color: #247d5f;
+    background-color: #247d4f;
 }

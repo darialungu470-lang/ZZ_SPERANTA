@@ -14,6 +14,7 @@ body {
 }
 
 h1 {
+    font-size: 3rem;
     text-align: center;
 }
 
@@ -29,7 +30,8 @@ a.menu {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    width: 180px;
+    width: 240px;
+    height: 280px;
     padding: 20px;
     border-radius: 15px;
     text-decoration: none;
@@ -41,12 +43,11 @@ a.menu {
 a.menu p {
     margin: 0 0 15px 0;
     text-align: center;
-    font-size: 18px;
+    font-size: 1.5rem;
 }
 
 a.menu img {
-    width: 100px;
-    height: 100px;
+    height: 200px;
     object-fit: contain;
 }
 
@@ -55,7 +56,7 @@ a.arabs {
 }
 
 a.rims {
-    background-color: #bee5ff;
+    background-color: #bef0ff;
 }
 
 a.logics {
