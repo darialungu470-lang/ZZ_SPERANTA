@@ -1,3 +1,8 @@
+@font-face{
+    font-family: 'Fredoka';
+    src: url(../fonts/Fredoka.ttf);
+}
+
 body {
     background-color: #d7fabd;
     margin: 0;
@@ -5,6 +10,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: 'Fredoka';
 }
 
 h1 {

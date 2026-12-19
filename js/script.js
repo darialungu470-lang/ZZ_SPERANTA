@@ -48,6 +48,8 @@ async function loadLevel() {
     const category = new URLSearchParams(window.location.search).get('cat');
     const resetButton = document.getElementById('reset_level');
     const playground = document.getElementById('playground');
+    const hintButton = document.getElementById('show_hint');
+    const hint = document.getElementById('level_hint');
 
     const categoryNames = new Map([
         ['arab', 'Arabské číslice'],
@@ -82,8 +84,8 @@ async function loadLevel() {
         categoryLabel.textContent = categoryNames.get(category);
         heading.textContent = `Rieš úlohu`;
         prompt.textContent = level.prompt;
-        const hintButton = document.getElementById('show_hint');
-        const hint = document.getElementById('level_hint');
+        hint.textContent = level.hint;
+        
 
         if (level.equation && playground) {
             renderEquation(level.equation);

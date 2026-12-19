@@ -1,8 +1,13 @@
+@font-face{
+    font-family: 'Fredoka';
+    src: url(../fonts/Fredoka.ttf);
+}
+
 body {
     margin: 0;
     background: #c5edf9;
     color: #191919;
-    font-family: system-ui, sans-serif;
+    font-family: 'Fredoka';
 }
 
 .level {
@@ -39,19 +44,24 @@ body {
     gap: 0.5rem;
 }
 
-.level-actions button {
-    width: clamp(2rem, 4vw, 3rem);
-    aspect-ratio: 1;
-    border: 0;
-    border-radius: 50%;
-    background: #ffdbb1;
-    font-size: clamp(1.4rem, 3vw, 2.5rem);
-    font-weight: 800;
+#reset_level, #show_hint {
+    border: none;
+    background: none;
     cursor: pointer;
+}
+
+#reset_level img, #show_hint img{
+    max-width: 50px;
 }
 
 .level-actions button + button {
     background: transparent;
+}
+
+.level-actions button img:hover {
+    border-radius: 50%;
+    background-color: #b1d6e1;
+    box-shadow: 0 0 10px gold;
 }
 
 .level-board {
