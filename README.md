@@ -32,7 +32,7 @@ We don't die
 1. User can move only one match in arabic and rims modes
 2. User can move ony two matches in logic mode
 
-ПРОБЛЕМЫ:
+# ПРОБЛЕМЫ:
 - ✅ При нажатии подсказки, она добавляется сверху, тем самым спички съезжают и белый фон улетает за грницы страницы
 Решение (?): переместила подсказку под спички
 - Уже 20 декабря
