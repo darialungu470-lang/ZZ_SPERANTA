@@ -25,6 +25,9 @@
         
 
         <div class="level-actions">
+            <a href="./menu.html" class="go-home" aria-label="Poisť domov">
+                <img src="../images/home.png" alt="Home">
+            </a>
             <button type="button" id="show_hint" aria-label="Nápoveda" aria-controls="level_hint" aria-expanded="false">
                 <img src="../images/hint.png" alt="Hint">
             </button>
@@ -44,6 +47,20 @@
             <p id="level_result" hidden></p>
         </section>
     </main>
+
+    <dialog id="success_dialog" aria-labelledby="success_title">
+        <h2 id="success_title">🎉Gratulujeme!🎉</h2>
+        <p>Úloha vyriešená spravne</p>
+
+        <form>
+            <a href="./menu.html" class="go-home" aria-label="Späť domov">
+                <img src="../images/home.png" alt="Home">
+            </a>
+            <button type="button" id="next_level" aria-label="Ďalšá úloha">
+                <img src="../images/next.png" alt="Next level">
+            </button>
+        </form>
+    </dialog>
 
     <script src="../js/script.js"></script>
 </body>

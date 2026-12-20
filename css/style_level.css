@@ -5,7 +5,7 @@
 
 body {
     margin: 0;
-    background: #c5edf9;
+    background: #feffd6;
     color: #191919;
     font-family: 'Fredoka';
 }
@@ -46,24 +46,30 @@ body {
     gap: 0.5rem;
 }
 
-#reset_level, #show_hint, #check_level {
+.level-actions button, .level-actions a, #success_dialog button{
     border: none;
     background: none;
     cursor: pointer;
+    text-align: center;
+    text-decoration: none;
 }
 
-#reset_level img, #show_hint img, #check_level img{
+.level-actions img, #success_dialog img{
     max-width: 50px;
-}
-
-.level-actions button + button {
-    background: transparent;
-}
-
-.level-actions button img:hover {
     border-radius: 50%;
-    background-color: #b1d6e1;
-    box-shadow: 0 0 10px gold;
+    transition: all 0.3s;
+}
+
+#success_dialog a{
+    text-decoration: none;
+}
+
+/* .level-actions button + button {
+    background: transparent;
+} */
+
+.level-actions img:hover, #success_dialog img:hover {
+    max-width: 45px;
 }
 
 .level-board {
@@ -84,11 +90,11 @@ body {
 }
 
 #level_hint {
+    margin-bottom: 1rem; 
     padding: 1rem 1.5rem;
     text-align: center;
     background: beige;
-    border-left: 3px solid #4ade80;
-    margin: 0;
+    border-left: 3px solid #4ade80;  
 }
 
 .result-correct {
@@ -110,6 +116,53 @@ body {
 }
 
 
+
+
+/* #success_dialog {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    padding: 3rem 5rem;
+    background-color: #cdfed8;
+    border: none;
+    border-radius: 20px;
+}
+
+#success_dialog::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+
+
+ */
+
+#success_dialog {
+    width: min(24rem, calc(100% - 2rem));
+    box-sizing: border-box;
+    padding: 1.5rem;
+    background-color: #dcfce3;
+    border: 2px dotted rgb(71, 255, 47);
+    border-radius: 1rem;
+    text-align: center;
+}
+
+#success_dialog::backdrop {
+    background: rgb(0 0 0 / 40%);
+}
+
+#success_dialog form{
+    margin-top: 2rem;
+}
+
+/* #success_dialog button {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    
+    font: inherit;
+    cursor: pointer;
+} */
 
 
 

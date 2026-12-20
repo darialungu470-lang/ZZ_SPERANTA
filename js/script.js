@@ -53,6 +53,8 @@ async function loadLevel() {
     const hintButton = document.getElementById('show_hint');
     const hint = document.getElementById('level_hint');
     const result = document.getElementById('level_result');
+    const nextLevelButton = document.getElementById('next_level');
+    const dialog = document.getElementById('success_dialog');
 
     const categoryNames = new Map([
         ['arab', 'Arabské číslice'],
@@ -80,8 +82,26 @@ async function loadLevel() {
             return;
         }
 
-        const index = Math.floor(Math.random() * categoryLevels.length);
-        const level = categoryLevels[index];
+        // const index = Math.floor(Math.random() * categoryLevels.length);
+        // const level = categoryLevels[index];
+
+        const progressKey = `solved-levels-${category}`;
+        let solvedIds = JSON.parse(localStorage.getItem(progressKey) ?? '[]');
+
+        let availableLevels = categoryLevels.filter(
+            level => !solvedIds.includes(level.id)
+        );
+
+        // Когда все задачи категории решены, начинаем новый круг
+        if (availableLevels.length === 0) {
+            solvedIds = [];
+            localStorage.removeItem(progressKey);
+            availableLevels = categoryLevels;
+        }
+
+        const index = Math.floor(Math.random() * availableLevels.length);
+        const level = availableLevels[index];
+
 
         categoryLabel.textContent = categoryNames.get(category);
         heading.textContent = level.title || 'Rieš úlohu';
@@ -119,13 +139,24 @@ async function loadLevel() {
             const isCorrect = checkSolution(level, playground);
             result.hidden = false;
             if (isCorrect) {
-                result.textContent = 'Správne! Úloha je vyriešená.';
-                result.className = 'result-correct';
+                if (!solvedIds.includes(level.id)) {
+                    solvedIds.push(level.id);
+                    localStorage.setItem(progressKey, JSON.stringify(solvedIds));
+                }
+
+                if (!dialog.open) {
+                    dialog.showModal();
+                }
             } else {
                 result.textContent = 'Nesprávne, skús to znova.';
                 result.className = 'result-wrong';
             }
         });
+
+        nextLevelButton.addEventListener('click', () => {
+            window.location.reload();
+        });
+
 
     } catch (error) {
         heading.textContent = 'Úlohu sa nepodarilo načítať.';
