@@ -42,6 +42,15 @@ const ALL_SLOTS_OP = [
     { name: 'op-horiz', short: 'ophor' }
 ];
 
+
+const printPage = document.getElementById('print_instructions_page');
+const rules = document.getElementById('game_rules');
+const levelPrompt = document.getElementById('level_prompt');
+const printButtons = document.querySelectorAll('#print_level, #print_instructions');
+const printPrompt = document.getElementById('print_level_prompt');
+const printRules = document.getElementById('print_rules');
+
+
 async function loadLevel() {
     const heading = document.getElementById('number_of_level');
     const prompt = document.getElementById('level_prompt');
@@ -54,7 +63,9 @@ async function loadLevel() {
     const hint = document.getElementById('level_hint');
     const result = document.getElementById('level_result');
     const nextLevelButton = document.getElementById('next_level');
-    const dialog = document.getElementById('success_dialog');
+    const successDialog = document.getElementById('success_dialog');
+    const instructionsDialog = document.getElementById('instructions_dialog');
+    const instructionstButton = document.getElementById('show_instructions');
 
     const categoryNames = new Map([
         ['arab', 'Arabské číslice'],
@@ -108,6 +119,8 @@ async function loadLevel() {
         prompt.textContent = level.prompt;
         hint.textContent = level.hint;
 
+        prompt.dataset.equation = level.equation ?? '';
+
         function renderCurrentLevel() {
             if (!playground) return;
             if (level.category === 'logic') {
@@ -144,8 +157,8 @@ async function loadLevel() {
                     localStorage.setItem(progressKey, JSON.stringify(solvedIds));
                 }
 
-                if (!dialog.open) {
-                    dialog.showModal();
+                if (!successDialog.open) {
+                    successDialog.showModal();
                 }
             } else {
                 result.textContent = 'Nesprávne, skús to znova.';
@@ -157,12 +170,41 @@ async function loadLevel() {
             window.location.reload();
         });
 
+        instructionstButton.addEventListener('click', () => {
+            if (!instructionsDialog.open) {
+                    instructionsDialog.showModal();
+                }
+        });
+
 
     } catch (error) {
         heading.textContent = 'Úlohu sa nepodarilo načítať.';
         console.error(error);
     }
 }
+
+function preparePrintPage() {
+
+    if (!levelPrompt || !rules || !printPrompt || !printRules) return;
+
+    printPrompt.textContent = [
+        levelPrompt.textContent,
+        levelPrompt.dataset.equation
+    ].filter(Boolean).join('\n');
+    printRules.replaceChildren(
+        ...Array.from(rules.childNodes, node => node.cloneNode(true))
+    );
+}
+
+// Для печати через меню браузера или Cmd+P
+window.addEventListener('beforeprint', preparePrintPage);
+
+printButtons.forEach(button => {
+    button.addEventListener('click', () => {
+            preparePrintPage();
+            window.print();
+        });
+});
 
 if (document.querySelector('#number_of_level')) {
     loadLevel();

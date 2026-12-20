@@ -1,0 +1,34 @@
+#print_instructions_page {
+    display: none;
+}
+
+@media print {
+    body {
+        display: block;
+        margin: 0;
+        background: #fff;
+        color: #000;
+    }
+
+    body > :not(#print_instructions_page) {
+        display: none !important;
+    }
+
+    dialog::backdrop {
+        display: none;
+    }
+
+    #print_instructions_page {
+        display: block;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    #print_instructions_page h2 {
+        break-after: avoid;
+    }
+
+    #print_level_prompt {
+        white-space: pre-line;
+    }
+}

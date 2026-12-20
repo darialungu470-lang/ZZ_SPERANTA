@@ -12,8 +12,9 @@
     <meta property="og:description" content="">
     <meta property="og:image" content="favicon.png">
 
-    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="icon" href="../images/favicon.png" type="image/png">
     <link rel="stylesheet" href="../css/style_level.css">
+    <link rel="stylesheet" href="../css/print.css">
 </head>
 
 <body>
@@ -23,9 +24,17 @@
     </header>
     <main>
         
+        <div class="level-doc">
+            <button type="button" id="show_instructions" aria-label="Pravidlá hry">
+                <img src="../images/instructions.png" alt="Instructions">
+            </button>
+            <button type="button" id="print_level" aria-label="Vytlačiť úlohu">
+                <img src="../images/print.png" alt="Print">
+            </button>
+        </div>
 
         <div class="level-actions">
-            <a href="./menu.html" class="go-home" aria-label="Poisť domov">
+            <a href="./menu.html" class="go-home" aria-label="Späť do menu">
                 <img src="../images/home.png" alt="Home">
             </a>
             <button type="button" id="show_hint" aria-label="Nápoveda" aria-controls="level_hint" aria-expanded="false">
@@ -36,8 +45,7 @@
             </button>
             <button type="button" id="reset_level" aria-label="Resetovať úlohu">
                 <img src="../images/reset.png" alt="Reset">
-            </button>
-            
+            </button>    
         </div>
 
         <section class="level-board" aria-label="Hracia plocha">
@@ -48,19 +56,60 @@
         </section>
     </main>
 
+    <dialog id="instructions_dialog" aria-labelledby="instructions_title">
+        <h2 id="instructions_title">Zápalkové hlavolamy – návod</h2>
+
+        <div id="game_rules">
+            <p>
+                Hra ti náhodne vyberie úlohu z danej kategórie.
+            </p>
+
+            <h3>Ako riešiť úlohu</h3>
+            <ol>
+                <li>Prečítaj si zadanie a zisti, koľko zápaliek máš presunúť.</li>
+                <li>Na počítači potiahni zápalku myšou. Na mobile alebo tablete ju potiahni prstom.</li>
+                <li>Pri rovnici vytvor správny zápis. Pri logickej úlohe zostav požadovaný obrazec.</li>
+                <li>Klikni na tlačidlo Overiť úlohu. Ak potrebuješ pomoc, použi Nápovedu.</li>
+                <li>Ak chceš začať odznova, použi Resetovať úlohu.</li>
+            </ol>
+
+            <h3>Ovládanie na mobile</h3>
+            <ul>
+                <li>Naklonením telefónu doľava zobrazíš riešenie aktuálnej úlohy.</li>
+                <li>Dvoma krátkymi zatraseniami obnovíš pôvodné rozloženie zápaliek.</li>
+            </ul>
+        </div>
+
+        <form method="dialog">
+            <button type="button" id="print_instructions">Vytlačiť návod</button>
+
+            <button type="submit">Zavrieť</button>
+        </form>
+    </dialog>
+
     <dialog id="success_dialog" aria-labelledby="success_title">
         <h2 id="success_title">🎉Gratulujeme!🎉</h2>
-        <p>Úloha vyriešená spravne</p>
+        <p>Úloha bola správne vyriešená</p>
 
         <form>
-            <a href="./menu.html" class="go-home" aria-label="Späť domov">
+            <a href="./menu.html" class="go-home" aria-label="Späť do menu">
                 <img src="../images/home.png" alt="Home">
             </a>
-            <button type="button" id="next_level" aria-label="Ďalšá úloha">
+            <button type="button" id="next_level" aria-label="Ďalšia úloha">
                 <img src="../images/next.png" alt="Next level">
             </button>
         </form>
     </dialog>
+
+    <section id="print_instructions_page">
+        <h1>Zápalkové hlavolamy – návod</h1>
+
+        <h2>Pravidlá hry</h2>
+        <div id="print_rules"></div>
+
+        <h2>Zadanie aktuálnej úlohy</h2>
+        <p id="print_level_prompt"></p>   
+    </section>
 
     <script src="../js/script.js"></script>
 </body>

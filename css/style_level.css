@@ -38,6 +38,14 @@ body {
     line-height: 1.1;
 }
 
+.level-doc {
+position: absolute;
+    top: 1.25rem;
+    left: 1rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
 .level-actions {
     position: absolute;
     top: 1.25rem;
@@ -46,7 +54,7 @@ body {
     gap: 0.5rem;
 }
 
-.level-actions button, .level-actions a, #success_dialog button{
+.level-actions button, .level-actions a, #success_dialog button, .level-doc button{
     border: none;
     background: none;
     cursor: pointer;
@@ -54,7 +62,7 @@ body {
     text-decoration: none;
 }
 
-.level-actions img, #success_dialog img{
+.level-actions img, #success_dialog img, .level-doc img{
     max-width: 50px;
     border-radius: 50%;
     transition: all 0.3s;
@@ -64,11 +72,7 @@ body {
     text-decoration: none;
 }
 
-/* .level-actions button + button {
-    background: transparent;
-} */
-
-.level-actions img:hover, #success_dialog img:hover {
+.level-actions img:hover, #success_dialog img:hover, .level-doc img:hover{
     max-width: 45px;
 }
 
@@ -116,27 +120,6 @@ body {
 }
 
 
-
-
-/* #success_dialog {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    
-    padding: 3rem 5rem;
-    background-color: #cdfed8;
-    border: none;
-    border-radius: 20px;
-}
-
-#success_dialog::backdrop {
-    background: rgb(0 0 0 / 40%);
-}
-
-
- */
-
 #success_dialog {
     width: min(24rem, calc(100% - 2rem));
     box-sizing: border-box;
@@ -154,15 +137,6 @@ body {
 #success_dialog form{
     margin-top: 2rem;
 }
-
-/* #success_dialog button {
-    padding: 0.6rem 1rem;
-    border: 0;
-    border-radius: 0.5rem;
-    
-    font: inherit;
-    cursor: pointer;
-} */
 
 
 
