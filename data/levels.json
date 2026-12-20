@@ -22,8 +22,8 @@
     "category": "arab",
     "title": "Rieši úlohu",
     "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
-    "equation": "3 - 9 = 3",
-    "hint": "Presuň hornú pravú zápalku z poslednej číslice 9 na jej dolnú ľavú stranu.",
+    "equation": "3 - 3 = 9",
+    "hint": "Presuň strednú vodorovnú zápalku z číslice 9 na jej dolnú ľavú stranu, aby vznikla 0.",
     "solutions": ["3 - 3 = 0"]
   },
   {
@@ -52,29 +52,39 @@
     "category": "rim",
     "title": "Rieši úlohu",
     "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
-    "equation": "X + X = I",
+    "equation": "_X_ + _X_ = _I_",
     "hint": "Presuň zvislú zápalku zo znamienka + hneď za prvé X.",
-    "solutions": ["XI - X = I"]
+    "solutions": [
+      "_XI - _X_ = _I_",
+      "_X_ - IX_ = _I_"
+    ]
   },
   {
     "id": "rim-02",
     "category": "rim",
     "title": "Rieši úlohu",
     "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
-    "equation": "XII + IX = II",
+    "equation": "_XII_ + _IX_ = _II_",
     "hint": "Presuň zvislú zápalku zo znamienka + na koniec výsledku II.",
-    "solutions": ["XII - IX = III"]
+    "solutions": [
+      "_XII_ - _IX_ = _III",
+      "_XII_ - _IX_ = III_"
+    ]
   },
   {
     "id": "rim-03",
     "category": "rim",
     "title": "Rieši úlohu",
     "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
-    "equation": "X = VIII - III",
+    "equation": "_X_ = _VIII_ - _III_",
     "hint": "Vezmi jednu zvislú zápalku z VIII alebo z III a polož ju krížom na znamienko −.",
     "solutions": [
-      "X = VIII + II",
-       "X = VII + III"
+      "_X_ = _VIII_ + __II_",
+      "_X_ = _VIII_ + _I_I_",
+      "_X_ = _VIII_ + _II__",
+      "_X_ = _V_II_ + _III_",
+      "_X_ = _VI_I_ + _III_",
+      "_X_ = _VII__ + _III_"
     ]
   },
   {
@@ -82,18 +92,18 @@
     "category": "rim",
     "title": "Rieši úlohu",
     "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
-    "equation": "VII - VI = XII",
+    "equation": "_VII_ - _VI_ = _XII_",
     "hint": "Vezmi zápalku I z čísla VI a polož ju krížom na znamienko −. Z VI vznikne V a z mínusu plus.",
-    "solutions": ["VII + V = XII"]
+    "solutions": ["_VII_ + _V__ = _XII_"]
   },
   {
     "id": "rim-05",
     "category": "rim",
     "title": "Rieši úlohu",
     "prompt": "Presuň jednu zápalku tak, aby rovnica platila.",
-    "equation": "I + II + III = IV",
+    "equation": "_I_ + _II_ + _III_ = _IV_",
     "hint": "Vo výsledku IV presuň zápalku I z ľavej strany V na pravú.",
-    "solutions": ["I + II + III = VI"]
+    "solutions": ["_I_ + _II_ + _III_ = __VI"]
   },
   {
     "id": "logic-01",
@@ -123,6 +133,17 @@
       { "id": "m15", "from": [4, 2], "to": [5, 3] },
       { "id": "m16", "from": [5, 3], "to": [6, 4] }
     ],
+    "emptySlots": [
+      { "from": [3, 1], "to": [4, 2] },
+      { "from": [5, 1], "to": [4, 2] },
+      { "from": [3, 1], "to": [5, 1] },
+      { "from": [2, 2], "to": [4, 2] },
+      { "from": [4, 2], "to": [6, 2] },
+      { "from": [1, 3], "to": [3, 3] },
+      { "from": [5, 3], "to": [7, 3] },
+      { "from": [2, 2], "to": [3, 3] },
+      { "from": [6, 2], "to": [5, 3] }
+    ],
     "solutions": [
       {
         "moves": [
@@ -151,6 +172,16 @@
       { "id": "m10", "from": [2, 2], "to": [2, 4] },
       { "id": "m11", "from": [4, 0], "to": [4, 2] },
       { "id": "m12", "from": [4, 2], "to": [4, 4] }
+    ],
+    "emptySlots": [
+      { "from": [0, 1], "to": [2, 1] },
+      { "from": [1, 0], "to": [1, 2] },
+      { "from": [2, 1], "to": [4, 1] },
+      { "from": [3, 0], "to": [3, 2] },
+      { "from": [0, 3], "to": [2, 3] },
+      { "from": [1, 2], "to": [1, 4] },
+      { "from": [2, 3], "to": [4, 3] },
+      { "from": [3, 2], "to": [3, 4] }
     ],
     "solutions": [
       { "moves": [
@@ -224,6 +255,16 @@
       { "id": "m12", "from": [4, 2], "to": [5, 3.732] },
       { "id": "m13", "from": [4, 0], "to": [5.732, 1] }
     ],
+    "emptySlots": [
+      { "from": [0, 0], "to": [1.732, 1] },
+      { "from": [0, 2], "to": [1.732, 1] },
+      { "from": [4, 2], "to": [5.732, 1] },
+      { "from": [2, 0], "to": [2, 2] },
+      { "from": [2, 0], "to": [3, 1.732] },
+      { "from": [2, 0], "to": [1, 1.732] },
+      { "from": [4, 0], "to": [2.268, 1] },
+      { "from": [4, 2], "to": [2.268, 1] }
+    ],
     "solutions": [
       {
         "moves": [
@@ -248,6 +289,17 @@
       { "id": "m6", "from": [2, 0], "to": [3, 1] },
       { "id": "m7", "from": [1, -1], "to": [2, -2] },
       { "id": "m8", "from": [1, 1], "to": [2, 2] }
+    ],
+    "emptySlots": [
+      { "from": [0, -2], "to": [1, -1] },
+      { "from": [2, -2], "to": [3, -1] },
+      { "from": [1, -3], "to": [2, -2] },
+      { "from": [0, 0], "to": [-1, -1] },
+      { "from": [0, 0], "to": [-1, 1] },
+      { "from": [3, -1], "to": [4, 0] },
+      { "from": [3, 1], "to": [4, 0] },
+      { "from": [2, -2], "to": [3, -3] },
+      { "from": [2, 2], "to": [3, 1] }
     ],
     "solutions": [
       {
@@ -276,6 +328,15 @@
       { "id": "m8", "from": [0, 3.464], "to": [1, 5.196] },
       { "id": "m9", "from": [-1, 5.196], "to": [1, 5.196] }
     ],
+    "emptySlots": [
+      { "from": [-1, 1.732], "to": [0, 3.464] },
+      { "from": [0, 3.464], "to": [1, 1.732] },
+      { "from": [-1, 1.732], "to": [1, 1.732] },
+      { "from": [-2, 3.464], "to": [-1, 5.196] },
+      { "from": [2, 3.464], "to": [1, 5.196] },
+      { "from": [0, 0], "to": [0, 1.732] },
+      { "from": [0, 1.732], "to": [0, 3.464] }
+    ],
     "solutions": [
       {
         "moves": [
@@ -285,5 +346,4 @@
       }
     ]
   }
-
 ]

@@ -1,7 +1,5 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-// Pozicii-nacertanie cifier (arabskych)
-
 const DIGIT_SLOTS = {
     '0': ['top', 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'bottom'],
     '1': ['top-right', 'bottom-right'],
@@ -16,10 +14,9 @@ const DIGIT_SLOTS = {
 };
 
 const DIGIT_SLOTS_RIM = {
-    'I': ['vert'], // 1
-    'V': ['left-midle', 'right-midle'], // 5
-    'X': ['right-left', 'left-right'], // 10
-}
+    'I': ['vert'],
+    '_': []
+};
 
 const DIGIT_OPERATORS = {
     '+': ['op-vert', 'op-horiz'],
@@ -37,19 +34,13 @@ const ALL_SLOTS = [
 ];
 
 const ALL_SLOTS_RIM = [
-    { name: 'vert', short: 'vert' },
-    { name: 'left-midle', short: 'lm' },
-    { name: 'right-midle', short: 'rm' },
-    { name: 'right-left', short: 'rl' },
-    { name: 'left-right', short: 'lr' }
-]
-
-const ALL_SLOTS_OP = [
-    { name: 'op-vert', short: 'opvert'},
-    { name: 'op-horiz', short: 'ophor'}
+    { name: 'vert', short: 'vert' }
 ];
 
-
+const ALL_SLOTS_OP = [
+    { name: 'op-vert', short: 'opvert' },
+    { name: 'op-horiz', short: 'ophor' }
+];
 
 async function loadLevel() {
     const heading = document.getElementById('number_of_level');
@@ -61,6 +52,7 @@ async function loadLevel() {
     const playground = document.getElementById('playground');
     const hintButton = document.getElementById('show_hint');
     const hint = document.getElementById('level_hint');
+    const result = document.getElementById('level_result');
 
     const categoryNames = new Map([
         ['arab', 'Arabské číslice'],
@@ -75,7 +67,6 @@ async function loadLevel() {
 
     try {
         const response = await fetch('../data/levels.json');
-
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
@@ -93,33 +84,47 @@ async function loadLevel() {
         const level = categoryLevels[index];
 
         categoryLabel.textContent = categoryNames.get(category);
-        heading.textContent = `Rieš úlohu`;
+        heading.textContent = level.title || 'Rieš úlohu';
         prompt.textContent = level.prompt;
         hint.textContent = level.hint;
-        
 
-        if (level.equation && playground) {
-            renderEquation(level.equation);
+        function renderCurrentLevel() {
+            if (!playground) return;
+            if (level.category === 'logic') {
+                renderLogicFromJSON(level, playground);
+            } else if (level.equation) {
+                renderEquation(level.equation);
+            }
+        }
+
+        renderCurrentLevel();
+
+        if (playground) {
             initDragAndDrop(playground);
         }
 
         hintButton.addEventListener('click', () => {
             hint.hidden = !hint.hidden;
-            hintButton.setAttribute('aria-expanded', String(!hint.hidden));    
+            hintButton.setAttribute('aria-expanded', String(!hint.hidden));
         });
 
         resetButton.addEventListener('click', () => {
             hint.hidden = true;
+            result.hidden = true;
             hintButton.setAttribute('aria-expanded', 'false');
-
-            // Docasne obnovi text rovnice, ak ho zobrazujes v #playground.
-            if (level.equation) {
-                renderEquation(level.equation);
-            }
+            renderCurrentLevel();
         });
 
         checkButton.addEventListener('click', () => {
-            // Overi ulohu   
+            const isCorrect = checkSolution(level, playground);
+            result.hidden = false;
+            if (isCorrect) {
+                result.textContent = 'Správne! Úloha je vyriešená.';
+                result.className = 'result-correct';
+            } else {
+                result.textContent = 'Nesprávne, skús to znova.';
+                result.className = 'result-wrong';
+            }
         });
 
     } catch (error) {
@@ -131,7 +136,6 @@ async function loadLevel() {
 if (document.querySelector('#number_of_level')) {
     loadLevel();
 }
-
 
 function renderEquation(equation) {
     const playground = document.getElementById('playground');
@@ -148,20 +152,16 @@ function renderEquation(equation) {
             const symbolDiv = document.createElement('div');
             symbolDiv.className = 'symbol';
             symbolDiv.dataset.symbol = `digit${digitCounter}`;
+            symbolDiv.dataset.type = 'arab';
 
             const activeSlots = DIGIT_SLOTS[char];
 
             ALL_SLOTS.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
-
                 slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'}`;
                 slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
-
-                if (isFilled) {
-                    slotDiv.setAttribute('draggable', 'true');
-                }
-
+                slotDiv.dataset.slotName = slot.name;
                 symbolDiv.appendChild(slotDiv);
             });
 
@@ -170,115 +170,283 @@ function renderEquation(equation) {
         else if (DIGIT_SLOTS_RIM[char]) {
             digitCounter++;
             const symbolDiv = document.createElement('div');
-            symbolDiv.className = 'symbol';
+            symbolDiv.className = 'symbol symbol_rim';
             symbolDiv.dataset.symbol = `digit${digitCounter}`;
+            symbolDiv.dataset.type = 'rim';
 
             const activeSlots = DIGIT_SLOTS_RIM[char];
 
             ALL_SLOTS_RIM.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
-
                 slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'}`;
                 slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
-
-                if (isFilled) {
-                    slotDiv.setAttribute('draggable', 'true');
-                }
-
+                slotDiv.dataset.slotName = slot.name;
                 symbolDiv.appendChild(slotDiv);
             });
 
             playground.appendChild(symbolDiv);
         }
+        else if (char === 'V') {
+            const opDiv = document.createElement('div');
+            opDiv.className = 'symbol_rim';
+            opDiv.dataset.operator = char;
+            opDiv.innerHTML = `
+                <div class="slot left-midle filled ten_five" data-id="left-five"></div>
+                <div class="slot right-midle filled ten_five" data-id="right-five"></div>
+            `;
+            playground.appendChild(opDiv);
+        }
+        else if (char === 'X') {
+            const opDiv = document.createElement('div');
+            opDiv.className = 'symbol_rim';
+            opDiv.dataset.operator = char;
+            opDiv.innerHTML = `
+                <div class="slot right-left filled ten_five" data-id="left-ten"></div>
+                <div class="slot left-right filled ten_five" data-id="right-ten"></div>
+            `;
+            playground.appendChild(opDiv);
+        }
         else if (DIGIT_OPERATORS[char]) {
             digitCounter++;
             const symbolDiv = document.createElement('div');
-            symbolDiv.className = 'symbol';
+            symbolDiv.className = 'symbol operator';
             symbolDiv.dataset.symbol = `digit${digitCounter}`;
+            symbolDiv.dataset.type = 'op';
 
             const activeSlots = DIGIT_OPERATORS[char];
 
             ALL_SLOTS_OP.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
-
                 slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'} op`;
-                slotDiv.dataset.id = `d${digitCounter}-${slot.short} op`;
-
-                if (isFilled) {
-                    slotDiv.setAttribute('draggable', 'true');
-                }
-
+                slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
+                slotDiv.dataset.slotName = slot.name;
                 symbolDiv.appendChild(slotDiv);
             });
 
             playground.appendChild(symbolDiv);
         }
-        else if (['='].includes(char)) {
+        else if (char === '=') {
             const opDiv = document.createElement('div');
             opDiv.className = 'symbol operator';
             opDiv.dataset.operator = char;
             opDiv.innerHTML = `
-                    <div class="slot op-top filled rov" data-id="op-top"></div>
-                    <div class="slot op-bottom filled rov" data-id="op-bottom"></div>
-                `;
+                <div class="slot op-top filled rov" data-id="op-top"></div>
+                <div class="slot op-bottom filled rov" data-id="op-bottom"></div>
+            `;
             playground.appendChild(opDiv);
         }
     }
 }
 
+function renderLogicFromJSON(level, playground) {
+    playground.innerHTML = '';
+
+    if (!level || !Array.isArray(level.initialMatches)) {
+        console.error('V úrovni chýba pole initialMatches:', level);
+        return;
+    }
+
+    const scale = 55;
+    const padding = 40;
+
+    const allSlots = [
+        ...level.initialMatches.map(m => ({ ...m, filled: true })),
+        ...(level.emptySlots || []).map((s, i) => ({
+            id: `empty-${i}`,
+            from: s.from,
+            to: s.to,
+            filled: false
+        }))
+    ];
+
+    const xs = allSlots.flatMap(s => [s.from[0], s.to[0]]);
+    const ys = allSlots.flatMap(s => [s.from[1], s.to[1]]);
+    const minX = Math.min(...xs) * scale - padding;
+    const maxX = Math.max(...xs) * scale + padding;
+    const minY = Math.min(...ys) * scale - padding;
+    const maxY = Math.max(...ys) * scale + padding;
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', `${minX} ${minY} ${maxX - minX} ${maxY - minY}`);
+    svg.classList.add('logic-svg');
+
+    allSlots.forEach(slot => {
+        const x1 = slot.from[0] * scale;
+        const y1 = slot.from[1] * scale;
+        const x2 = slot.to[0] * scale;
+        const y2 = slot.to[1] * scale;
+
+        const length = Math.hypot(x2 - x1, y2 - y1);
+        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+
+        const g = document.createElementNS(SVG_NS, 'g');
+        g.classList.add('slot', 'logic-slot', slot.filled ? 'filled' : 'empty');
+        g.dataset.matchId = slot.id;
+        g.dataset.from = slot.from.join(',');
+        g.dataset.to = slot.to.join(',');
+        g.setAttribute('transform', `translate(${x1}, ${y1}) rotate(${angle})`);
+
+        const hitArea = document.createElementNS(SVG_NS, 'rect');
+        hitArea.setAttribute('x', 0);
+        hitArea.setAttribute('y', -16);
+        hitArea.setAttribute('width', length);
+        hitArea.setAttribute('height', 32);
+        hitArea.setAttribute('fill', 'transparent');
+        g.appendChild(hitArea);
+
+        const placeholder = document.createElementNS(SVG_NS, 'rect');
+        placeholder.classList.add('slot-placeholder');
+        placeholder.setAttribute('x', 2);
+        placeholder.setAttribute('y', -5);
+        placeholder.setAttribute('width', length - 4);
+        placeholder.setAttribute('height', 10);
+        placeholder.setAttribute('rx', 3);
+        g.appendChild(placeholder);
+
+        const img = document.createElementNS(SVG_NS, 'image');
+        img.classList.add('match-img');
+        img.setAttribute('href', '../images/sspicka.png');
+        img.setAttribute('x', 0);
+        img.setAttribute('y', -10);
+        img.setAttribute('width', length);
+        img.setAttribute('height', 20);
+        img.setAttribute('preserveAspectRatio', 'none');
+        g.appendChild(img);
+
+        svg.appendChild(g);
+    });
+
+    playground.appendChild(svg);
+}
+
+
+
 function initDragAndDrop(playground) {
     let sourceSlot = null;
+    let ghost = null;
+    let hoveredSlot = null;
 
-    const dragMatchImg = new Image();
-    dragMatchImg.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 100 20'><rect x='2' y='6' width='78' height='8' rx='2' fill='%23e0a96d'/><ellipse cx='86' cy='10' rx='12' ry='7' fill='%23c1121f'/></svg>";
+    function getEmptySlotAt(clientX, clientY) {
+        const el = document.elementFromPoint(clientX, clientY);
+        return el ? el.closest('.slot.empty') : null;
+    }
 
-    playground.addEventListener('dragstart', (e) => {
-        const slot = e.target.closest('.slot');
-        if (!slot || !slot.classList.contains('filled') || !slot.hasAttribute('draggable')) {
-            e.preventDefault();
+    playground.addEventListener('pointerdown', (e) => {
+        const slot = e.target.closest('.slot.filled');
+        if (!slot) return;
+
+        if (slot.classList.contains('ten_five') || slot.classList.contains('rov')) {
             return;
         }
 
+        e.preventDefault();
         sourceSlot = slot;
-        e.dataTransfer.setDragImage(dragMatchImg, 40, 8);
-        setTimeout(() => playground.classList.add('dragging-active'), 0);
+        sourceSlot.classList.add('dragging-source');
+        playground.classList.add('dragging-active');
+
+        ghost = document.createElement('div');
+        ghost.className = 'drag-match-ghost';
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+        document.body.appendChild(ghost);
     });
 
-    playground.addEventListener('dragend', () => {
-        playground.classList.remove('dragging-active');
-        playground.querySelectorAll('.slot.hovered').forEach(s => s.classList.remove('hovered'));
-        sourceSlot = null;
-    });
+    document.addEventListener('pointermove', (e) => {
+        if (!sourceSlot || !ghost) return;
 
-    playground.addEventListener('dragover', (e) => {
-        const slot = e.target.closest('.slot');
-        if (slot && slot.classList.contains('empty')) {
-            e.preventDefault();
-            slot.classList.add('hovered');
+        e.preventDefault();
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+
+        const target = getEmptySlotAt(e.clientX, e.clientY);
+        if (hoveredSlot && hoveredSlot !== target) {
+            hoveredSlot.classList.remove('hovered');
         }
-    });
-
-    playground.addEventListener('dragleave', (e) => {
-        const slot = e.target.closest('.slot');
-        if (slot) {
-            slot.classList.remove('hovered');
+        if (target) {
+            target.classList.add('hovered');
         }
+        hoveredSlot = target;
     });
 
-    playground.addEventListener('drop', (e) => {
-        const slot = e.target.closest('.slot');
-        if (slot && slot.classList.contains('empty') && sourceSlot) {
-            e.preventDefault();
+    function endDrag() {
+        if (!sourceSlot) return;
 
+        if (hoveredSlot) {
             sourceSlot.classList.remove('filled');
             sourceSlot.classList.add('empty');
-            sourceSlot.removeAttribute('draggable');
-
-            slot.classList.remove('empty', 'hovered');
-            slot.classList.add('filled');
-            slot.setAttribute('draggable', 'true');
+            hoveredSlot.classList.remove('empty', 'hovered');
+            hoveredSlot.classList.add('filled');
+            hoveredSlot = null;
         }
-    });
+
+        sourceSlot.classList.remove('dragging-source');
+        playground.classList.remove('dragging-active');
+
+        if (ghost) {
+            ghost.remove();
+            ghost = null;
+        }
+        sourceSlot = null;
+    }
+
+    document.addEventListener('pointerup', endDrag);
+    document.addEventListener('pointercancel', endDrag);
+}
+
+
+
+
+
+function checkSolution(level, playground) {
+    if (level.category === 'logic') {
+        const filledSlots = [...playground.querySelectorAll('.logic-slot.filled')];
+        const currentCoords = filledSlots.map(s => `${s.dataset.from}->${s.dataset.to}`).sort();
+
+        return level.solutions.some(sol => {
+            const movedIds = new Set(sol.moves.map(m => m.id));
+            const expectedCoords = [
+                ...level.initialMatches
+                    .filter(m => !movedIds.has(m.id))
+                    .map(m => `${m.from.join(',')}->${m.to.join(',')}`),
+                ...sol.moves.map(m => `${m.from.join(',')}->${m.to.join(',')}`)
+            ].sort();
+
+            return currentCoords.length === expectedCoords.length &&
+                   currentCoords.every((val, i) => val === expectedCoords[i]);
+        });
+    }
+
+    const symbols = [...playground.children];
+    let currentEq = '';
+
+    for (const sym of symbols) {
+        if (sym.dataset.operator) {
+            currentEq += sym.dataset.operator;
+            continue;
+        }
+
+        const active = [...sym.querySelectorAll('.slot.filled')]
+            .map(s => s.dataset.slotName)
+            .sort()
+            .join(',');
+
+        if (sym.dataset.type === 'arab') {
+            const found = Object.entries(DIGIT_SLOTS).find(([, arr]) => [...arr].sort().join(',') === active);
+            if (!found) return false;
+            currentEq += found[0];
+        } else if (sym.dataset.type === 'rim') {
+            const found = Object.entries(DIGIT_SLOTS_RIM).find(([, arr]) => [...arr].sort().join(',') === active);
+            if (!found) return false;
+            currentEq += found[0];
+        } else if (sym.dataset.type === 'op') {
+            const found = Object.entries(DIGIT_OPERATORS).find(([, arr]) => [...arr].sort().join(',') === active);
+            if (!found) return false;
+            currentEq += found[0];
+        }
+    }
+
+    const normalizedCurrent = currentEq.replace(/\s+/g, '');
+    return level.solutions.some(sol => sol.replace(/\s+/g, '') === normalizedCurrent);
 }
