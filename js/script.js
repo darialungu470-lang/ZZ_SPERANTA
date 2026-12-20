@@ -64,6 +64,8 @@ async function loadLevel() {
     const result = document.getElementById('level_result');
     const nextLevelButton = document.getElementById('next_level');
     const successDialog = document.getElementById('success_dialog');
+    const unsuccessDialog = document.getElementById('unsuccess_dialog');
+    const hintDialog = document.getElementById('hint_dialog');
     const instructionsDialog = document.getElementById('instructions_dialog');
     const instructionstButton = document.getElementById('show_instructions');
 
@@ -139,8 +141,9 @@ async function loadLevel() {
         }
 
         hintButton.addEventListener('click', () => {
-            hint.hidden = !hint.hidden;
-            hintButton.setAttribute('aria-expanded', String(!hint.hidden));
+            if (!hintDialog.open) {
+                hintDialog.showModal();
+            }
         });
 
         resetButton.addEventListener('click', () => {
@@ -154,13 +157,14 @@ async function loadLevel() {
             const isCorrect = checkSolution(level, playground);
             if (isCorrect) {
                 result.hidden = true;
-
+                
                 if (!successDialog.open) {
                     successDialog.showModal();
                 }
             } else {
-                result.textContent = 'Nesprávne, skús to znova.';
-                result.className = 'result-wrong';
+                if (!unsuccessDialog.open) {
+                    unsuccessDialog.showModal();
+                }
                 result.hidden = false;
             }
         });

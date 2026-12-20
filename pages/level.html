@@ -51,7 +51,6 @@
         <section class="level-board" aria-label="Hracia plocha">
             <p id="level_prompt"></p>
             <div id="playground"></div>
-            <p id="level_hint" hidden></p>
             <p id="level_result" hidden></p>
         </section>
     </main>
@@ -98,6 +97,25 @@
             <button type="button" id="next_level" aria-label="Ďalšia úloha">
                 <img src="../images/next.png" alt="Next level">
             </button>
+        </form>
+    </dialog>
+
+    <dialog id="unsuccess_dialog" aria-labelledby="unsuccess_title">
+        <h2 id="unsuccess_title">Je nám ťa ľúto( </h2>
+        <p>Úloha bola nesprávne vyriešená</p>
+        <p>Skúste to znova</p>
+
+        <form method="dialog">
+            <button type="submit">Zavrieť</button>
+        </form>
+    </dialog>
+
+    <dialog id="hint_dialog" aria-labelledby="hint_title">
+        <h2 id="hint_title">Sanitka vo svete logiky</h2>
+        <p id="level_hint"></p>
+
+        <form method="dialog">
+            <button type="submit">Zavrieť</button>
         </form>
     </dialog>
 
