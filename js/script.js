@@ -93,20 +93,19 @@ async function loadLevel() {
             return;
         }
 
-        // const index = Math.floor(Math.random() * categoryLevels.length);
-        // const level = categoryLevels[index];
-
-        const progressKey = `solved-levels-${category}`;
-        let solvedIds = JSON.parse(localStorage.getItem(progressKey) ?? '[]');
-
-        let availableLevels = categoryLevels.filter(
-            level => !solvedIds.includes(level.id)
+        const progressKey = `played-levels-${category}`;
+        let playedIds = new Set(
+            JSON.parse(localStorage.getItem(progressKey) ?? '[]')
         );
 
-        // Когда все задачи категории решены, начинаем новый круг
+
+        let availableLevels = categoryLevels.filter(
+            level => !playedIds.has(level.id)
+        );
+
+        // Когда все задачи категории уже показывались, начинаем новый круг
         if (availableLevels.length === 0) {
-            solvedIds = [];
-            localStorage.removeItem(progressKey);
+            playedIds = new Set();
             availableLevels = categoryLevels;
         }
 
@@ -132,6 +131,9 @@ async function loadLevel() {
 
         renderCurrentLevel();
 
+        playedIds.add(level.id);
+        localStorage.setItem(progressKey, JSON.stringify([...playedIds]));
+
         if (playground) {
             initDragAndDrop(playground);
         }
@@ -150,12 +152,8 @@ async function loadLevel() {
 
         checkButton.addEventListener('click', () => {
             const isCorrect = checkSolution(level, playground);
-            result.hidden = false;
             if (isCorrect) {
-                if (!solvedIds.includes(level.id)) {
-                    solvedIds.push(level.id);
-                    localStorage.setItem(progressKey, JSON.stringify(solvedIds));
-                }
+                result.hidden = true;
 
                 if (!successDialog.open) {
                     successDialog.showModal();
@@ -163,6 +161,7 @@ async function loadLevel() {
             } else {
                 result.textContent = 'Nesprávne, skús to znova.';
                 result.className = 'result-wrong';
+                result.hidden = false;
             }
         });
 
