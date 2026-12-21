@@ -7,7 +7,7 @@ We don't die
 Даша:
 1. ✅ Button "Overiť"
 2. ✅ Button "Ďalej"
-3. Responzivita
+3. ✅ Responzivita
 4. ✅ Показ пользователю, что решение верное
 5. ✅ Какое-то уведомление, если решение неверное
 6. ✅ Favicon
