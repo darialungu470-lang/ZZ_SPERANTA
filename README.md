@@ -13,6 +13,7 @@ We don't die
 6. ✅ Favicon
 7. ✅ Кнопка назад, если пользователь хочет выйти из уровня к категориям
 8. ✅ Redo notifications "Hint" and "No correct" to windows "dialog"
+9. Design instructions dialog
 
 Катя:
 1. ✅ Добавить пустые ставы справа / слева чисел
