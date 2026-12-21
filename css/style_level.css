@@ -316,3 +316,123 @@ position: absolute;
     stroke-width: 3;
     fill: rgba(46, 204, 113, 0.2);
 }
+
+
+
+
+
+
+
+/* Rovnaká veľkosť tlačidla aj pri prejdení myšou. */
+.level-actions img,
+.level-doc img,
+#success_dialog img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+
+.level-actions img:hover,
+.level-doc img:hover,
+#success_dialog img:hover {
+    max-width: none;
+    transform: scale(0.9);
+}
+
+@media screen and (max-width: 1024px) {
+    .level-heading {
+        padding: 1.25rem 0.75rem 0.75rem;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0 0.75rem 1rem;
+    }
+
+    .level-doc,
+    .level-actions {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .level-actions {
+        justify-content: flex-end;
+    }
+
+    .level-doc button,
+    .level-actions button,
+    .level-actions a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    .level-doc img,
+    .level-actions img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .level-board {
+        grid-column: 1 / -1;
+        min-width: 0;
+        margin: 0;
+        padding: 0.75rem;
+    }
+
+    #playground {
+        gap: 0.5rem;
+        padding: 1.25rem 0;
+    }
+
+    #playground > .symbol,
+    #playground > .symbol_rim {
+        flex-shrink: 0;
+        zoom: 0.7;
+    }
+}
+
+.rotate-note {
+    display: none;
+}
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+    .rotate-note {
+        display: block;
+        grid-column: 1 / -1;
+        margin: 0.5rem 1rem;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .level-heading {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin: 0 0.5rem;
+        padding-inline: 0.5rem;
+    }
+
+    #category_name {
+        margin: 0;
+        font-size: clamp(0.75rem, 3vw, 1rem);
+        white-space: nowrap;
+    }
+
+    #number_of_level {
+        font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+        white-space: nowrap;
+    }
+}
