@@ -138,6 +138,10 @@ async function loadLevel() {
 
         if (playground) {
             initDragAndDrop(playground);
+            initMobileSensors({
+                onTiltLeft: () => showSolution(),
+                onDoubleShake: () => resetCurrentLevel(hint, result, hintButton, renderCurrentLevel)
+            });
         }
 
         hintButton.addEventListener('click', () => {
@@ -146,12 +150,7 @@ async function loadLevel() {
             }
         });
 
-        resetButton.addEventListener('click', () => {
-            hint.hidden = true;
-            result.hidden = true;
-            hintButton.setAttribute('aria-expanded', 'false');
-            renderCurrentLevel();
-        });
+        resetButton.addEventListener('click', () => resetCurrentLevel(hint, result, hintButton, renderCurrentLevel));
 
         checkButton.addEventListener('click', () => {
             const isCorrect = checkSolution(level, playground);
@@ -199,7 +198,6 @@ function preparePrintPage() {
     );
 }
 
-// Для печати через меню браузера или Cmd+P
 window.addEventListener('beforeprint', preparePrintPage);
 
 printButtons.forEach(button => {
@@ -525,4 +523,107 @@ function checkSolution(level, playground) {
 
     const normalizedCurrent = currentEq.replace(/\s+/g, '');
     return level.solutions.some(sol => sol.replace(/\s+/g, '') === normalizedCurrent);
+}
+
+
+
+function showSolution() {
+    if (!playground || !level.solutions || level.solutions.length === 0) return;
+
+    if (level.category === 'logic') {
+        const sol = level.solutions[0];
+        const movedIds = new Set(sol.moves.map(m => m.id));
+        const targetCoords = new Set([
+            ...level.initialMatches
+                .filter(m => !movedIds.has(m.id))
+                .map(m => `${m.from.join(',')}->${m.to.join(',')}`),
+            ...sol.moves.map(m => `${m.from.join(',')}->${m.to.join(',')}`)
+        ]);
+
+        playground.querySelectorAll('.logic-slot').forEach(slot => {
+            const key = `${slot.dataset.from}->${slot.dataset.to}`;
+            const shouldFill = targetCoords.has(key);
+            slot.classList.toggle('filled', shouldFill);
+            slot.classList.toggle('empty', !shouldFill);
+        });
+    } else {
+        renderEquation(level.solutions[0]);
+    }
+}
+
+function resetCurrentLevel(hint, result, hintButton, renderCurrentLevel) {
+    hint.hidden = true;
+    result.hidden = true;
+    hintButton.setAttribute('aria-expanded', 'false');
+    renderCurrentLevel();
+}
+
+
+
+
+function initMobileSensors({ onTiltLeft, onDoubleShake }) {
+    let lastTiltTime = 0;
+    let lastShakeTime = 0;
+    let shakeTimes = [];
+
+    function handleOrientation(event) {
+        if (event.gamma !== null && event.gamma < -45) {
+            const now = Date.now();
+            if (now - lastTiltTime > 2000) {
+                lastTiltTime = now;
+                onTiltLeft();
+            }
+        }
+    }
+
+    function handleMotion(event) {
+        const acc = event.accelerationIncludingGravity;
+        if (!acc || acc.x === null) return;
+
+        const totalAcc = Math.hypot(acc.x, acc.y, acc.z);
+        const SHAKE_THRESHOLD = 20;
+        const now = Date.now();
+
+        if (totalAcc > SHAKE_THRESHOLD && now - lastShakeTime > 250) {
+            lastShakeTime = now;
+            shakeTimes.push(now);
+
+            shakeTimes = shakeTimes.filter(t => now - t < 1200);
+
+            if (shakeTimes.length >= 2) {
+                shakeTimes = [];
+                onDoubleShake();
+            }
+        }
+    }
+
+    function startListening() {
+        window.addEventListener('deviceorientation', handleOrientation);
+        window.addEventListener('devicemotion', handleMotion);
+    }
+
+    if (
+        typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function'
+    ) {
+        const unlockSensors = async () => {
+            try {
+                const orientState = await DeviceOrientationEvent.requestPermission();
+                const motionState =
+                    typeof DeviceMotionEvent.requestPermission === 'function'
+                        ? await DeviceMotionEvent.requestPermission()
+                        : 'granted';
+
+                if (orientState === 'granted' && motionState === 'granted') {
+                    startListening();
+                }
+            } catch (err) {
+                console.error('Ошибка доступа к датчикам:', err);
+            }
+            window.removeEventListener('click', unlockSensors);
+        };
+        window.addEventListener('click', unlockSensors, { once: true });
+    } else {
+        startListening();
+    }
 }
