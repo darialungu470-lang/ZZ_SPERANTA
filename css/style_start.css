@@ -43,3 +43,21 @@ a.start:hover {
 a.start:active {
     background-color: #247d4f;
 }
+
+@media(max-width: 800px){
+    h1{
+        font-size: 15vh;
+    }
+}
+
+@media(max-width: 600px){
+    h1{
+        font-size: 10vh;
+    }
+}
+
+@media(max-width: 400px){
+    h1{
+        font-size: 8vh;
+    }
+}

@@ -66,3 +66,50 @@ a.logics {
 a.menu:hover {
     transform: scale(0.95);
 }
+
+@media(max-width: 920px){
+    a.menu {
+        width: 180px;
+        height: 220px;
+    }
+
+    a.menu img {
+        height: 140px;
+    }
+}
+
+@media(max-width: 750px){
+    a.menu {
+        width: 120px;
+        height: 160px;
+        padding: 20px;
+    }
+
+    a.menu p {
+        font-size: 1.5rem;
+    }
+
+    a.menu img {
+        height: 80px;
+    }
+}
+
+@media(max-width: 550px){
+    h1 {
+        font-size: 2rem;
+    }
+
+    a.menu {
+        width: 100px;
+        height: 140px;
+        padding: 15px;
+    }
+
+    a.menu p {
+        font-size: 1rem;
+    }
+
+    a.menu img {
+        height: 80px;
+    }
+}
