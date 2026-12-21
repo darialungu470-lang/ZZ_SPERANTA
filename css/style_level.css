@@ -210,11 +210,13 @@ position: absolute;
 .slot.empty {
     background: transparent;
     border: 2px dashed transparent;
+    pointer-events: none;
 }
 
 .dragging-active .slot.empty {
     border-color: rgba(144, 238, 144, 0.6);
     background-color: rgba(144, 238, 144, 0.1);
+    pointer-events: auto;
 }
 
 .slot.empty.hovered {
@@ -305,7 +307,7 @@ position: absolute;
     background-size: 100% 100%;
     background-repeat: no-repeat;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 99;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
 }
 
