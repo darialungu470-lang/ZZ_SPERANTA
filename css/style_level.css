@@ -38,49 +38,21 @@ body {
     line-height: 1.1;
 }
 
-.level-doc {
-position: absolute;
+.level-doc, .level-actions {
+    position: absolute;
     top: 1.25rem;
-    left: 1rem;
     display: grid;
     gap: 0.5rem;
 }
 
 .level-actions {
-    position: absolute;
-    top: 1.25rem;
     right: 1rem;
-    display: grid;
-    gap: 0.5rem;
 }
 
-
-/* Image buttons */
-
-.level-actions button, .level-actions a, #success_dialog button, 
-.level-doc button, #instructions_dialog button, 
-#unsuccess_dialog button, #hint_dialog button{
-    border: none;
-    background: none;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
+.level-doc {
+    left: 1rem;
 }
 
-.level-actions img, #success_dialog img, .level-doc img, #instructions_dialog img, #unsuccess_dialog img, #hint_dialog img{
-    max-width: 50px;
-    border-radius: 50%;
-    transition: all 0.3s;
-}
-
-#success_dialog a{
-    text-decoration: none;
-}
-
-.level-actions img:hover, #success_dialog img:hover, .level-doc img:hover, 
-#instructions_dialog img:hover, #unsuccess_dialog img:hover, #hint_dialog img:hover{
-    max-width: 45px;
-}
 
 
 
@@ -161,6 +133,9 @@ border: 2px dotted orange;
     align-items: center;
 }
 
+
+/*  Hint  */
+
 #hint_dialog{
     text-align: center;
     box-sizing: border-box;
@@ -172,6 +147,58 @@ border: 2px dotted orange;
 #hint_title {
     margin: 0;
 }
+
+
+
+
+
+
+/* .recording-preview {
+    position: absolute;
+    top: 1.25rem;
+    left: 5rem;
+    max-width: 250px;
+    width: 100%;
+    padding: 0.5rem;
+    text-align: center;
+    background-color: #f6f3ee;
+    border-radius: 15px;
+} */
+
+.recording-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#recording_status {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 20px;
+    background-color: #eeeeea;
+    color: #555;
+    white-space: nowrap;
+}
+
+.active_recording {
+    color:green;
+}
+
+.inactive_recording {
+    color: rgb(201, 0, 64);
+}
+
+#recording_video {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+
+
+
+
+
 
 
 
@@ -361,7 +388,7 @@ border: 2px dotted orange;
 
 
 /* Rovnaka velkost tlacidla aj pri prejdeni mysou. */
-/* .level-actions img,
+.level-actions img,
 .level-doc img,
 #success_dialog img {
     display: block;
@@ -376,7 +403,7 @@ border: 2px dotted orange;
 #success_dialog img:hover {
     max-width: none;
     transform: scale(0.9);
-} */
+}
 
 
 

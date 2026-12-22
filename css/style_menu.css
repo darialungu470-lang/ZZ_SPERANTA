@@ -67,6 +67,16 @@ a.menu:hover {
     transform: scale(0.95);
 }
 
+.level-doc {
+    position: absolute;
+    top: 1.25rem;
+    left: 1rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* Adaptation for small devices */
+
 @media(max-width: 920px){
     a.menu {
         width: 180px;

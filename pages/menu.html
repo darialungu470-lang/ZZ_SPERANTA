@@ -14,10 +14,21 @@
 
     <link rel="icon" href="../images/favicon.png" type="image/png">
     <link rel="stylesheet" href="../css/style_menu.css">
+    <link rel="stylesheet" href="../css/image_buttons.css">
+    <link rel="stylesheet" href="../css/print.css">
 </head>
 
 <body>
     <main>
+        <div class="level-doc">
+            <button type="button" id="show_instructions" aria-label="Pravidlá hry">
+                <img src="../images/instructions.png" alt="Instructions">
+            </button>
+            <button type="button" class="video_storage" aria-label="Pozrieť video">
+                <img src="../images/video_storage.png" alt="Show video">
+            </button>
+        </div>
+
         <h1>Vyber kategoriu</h1>
         <div class="categories">
             <a class="menu arabs" href="../pages/level.html?cat=arab">
@@ -35,5 +46,41 @@
         </div>
     </main>
 
+    <dialog id="instructions_dialog" aria-labelledby="instructions_title">
+        <h2 id="instructions_title">Zápalkové hlavolamy – návod</h2>
+
+        <div id="game_rules">
+            <p>
+                Hra ti náhodne vyberie úlohu z danej kategórie.
+            </p>
+
+            <h3>Ako riešiť úlohu</h3>
+            <ol>
+                <li>Prečítaj si zadanie a zisti, koľko zápaliek máš presunúť.</li>
+                <li>Na počítači potiahni zápalku myšou. Na mobile alebo tablete ju potiahni prstom.</li>
+                <li>Pri rovnici vytvor správny zápis. Pri logickej úlohe zostav požadovaný obrazec.</li>
+                <li>Klikni na tlačidlo Overiť úlohu. Ak potrebuješ pomoc, použi Nápovedu.</li>
+                <li>Ak chceš začať odznova, použi Resetovať úlohu.</li>
+            </ol>
+
+            <h3>Ovládanie na mobile</h3>
+            <ul>
+                <li>Naklonením telefónu doľava zobrazíš riešenie aktuálnej úlohy.</li>
+                <li>Dvoma krátkymi zatraseniami obnovíš pôvodné rozloženie zápaliek.</li>
+            </ul>
+        </div>
+
+        <form method="dialog">
+            <button type="button" class="print_level" aria-label="Vytlačiť úlohu">
+                <img src="../images/print.png" alt="Print">
+            </button>
+
+            <button type="submit">
+                <img src="../images/close.png" alt="Close button" class="close-btn">
+            </button>
+        </form>
+    </dialog>
+
+    <script src="../js/script.js"></script>
 </body>
 </html>

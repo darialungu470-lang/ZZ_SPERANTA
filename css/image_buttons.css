@@ -1,0 +1,26 @@
+/* Image buttons */
+
+.level-actions button, .level-actions a, #success_dialog button, 
+.level-doc button, #instructions_dialog button, 
+#unsuccess_dialog button, #hint_dialog button{
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.level-actions img, #success_dialog img, .level-doc img, #instructions_dialog img, #unsuccess_dialog img, #hint_dialog img{
+    max-width: 50px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+#success_dialog a{
+    text-decoration: none;
+}
+
+.level-actions img:hover, #success_dialog img:hover, .level-doc img:hover, 
+#instructions_dialog img:hover, #unsuccess_dialog img:hover, #hint_dialog img:hover{
+    max-width: 45px;
+}

@@ -14,6 +14,7 @@
 
     <link rel="icon" href="../images/favicon.png" type="image/png">
     <link rel="stylesheet" href="../css/style_level.css">
+    <link rel="stylesheet" href="../css/image_buttons.css">
     <link rel="stylesheet" href="../css/print.css">
 </head>
 
@@ -24,16 +25,29 @@
     </header>
     <main>
         
-        <div class="level-doc">
+        <section class="level-doc">
             <button type="button" id="show_instructions" aria-label="Pravidlá hry">
                 <img src="../images/instructions.png" alt="Instructions">
             </button>
             <button type="button" class="print_level" aria-label="Vytlačiť úlohu">
                 <img src="../images/print.png" alt="Print">
             </button>
-        </div>
+            <div class="recording-control">
+                <button type="button" class="start_recording"
+                        aria-label="Spustiť nahrávanie">
+                    <img src="../images/video.png" alt="Start recording">
+                </button>
 
-        <div class="level-actions">
+                <span id="recording_status">
+                    Neaktívne
+                </span>
+            </div>
+            <button type="button" class="stop_recording" aria-label="Zastaviť nahravanie" disabled>
+                <img src="../images/stop.png" alt="Stop recording">
+            </button>
+        </section>
+
+        <section class="level-actions">
             <a href="./menu.html" class="go-home" aria-label="Späť do menu">
                 <img src="../images/home.png" alt="Home">
             </a>
@@ -46,7 +60,7 @@
             <button type="button" id="reset_level" aria-label="Resetovať úlohu">
                 <img src="../images/reset.png" alt="Reset">
             </button>    
-        </div>
+        </section>
 
         <section class="level-board" aria-label="Hracia plocha">
             <p id="level_prompt"></p>
@@ -137,6 +151,11 @@
         <p id="print_level_prompt"></p>   
     </section>
 
+    <section class="recording-preview">
+        <video id="recording_video" controls hidden></video>
+    </section>
+
     <script src="../js/script.js"></script>
+    <script src="../js/recorder.js"></script>
 </body>
 </html>

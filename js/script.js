@@ -50,6 +50,14 @@ const printButtons = document.querySelectorAll('.print_level');
 const printPrompt = document.getElementById('print_level_prompt');
 const printRules = document.getElementById('print_rules');
 
+const instructionsDialog = document.getElementById('instructions_dialog');
+const instructionstButton = document.getElementById('show_instructions');
+
+instructionstButton.addEventListener('click', () => {
+            if (!instructionsDialog.open) {
+                    instructionsDialog.showModal();
+                }
+        });
 
 async function loadLevel() {
     const heading = document.getElementById('number_of_level');
