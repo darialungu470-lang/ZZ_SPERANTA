@@ -46,7 +46,7 @@ const ALL_SLOTS_OP = [
 const printPage = document.getElementById('print_instructions_page');
 const rules = document.getElementById('game_rules');
 const levelPrompt = document.getElementById('level_prompt');
-const printButtons = document.querySelectorAll('#print_level, #print_instructions');
+const printButtons = document.querySelectorAll('.print_level');
 const printPrompt = document.getElementById('print_level_prompt');
 const printRules = document.getElementById('print_rules');
 
@@ -155,7 +155,7 @@ async function loadLevel() {
         checkButton.addEventListener('click', () => {
             const isCorrect = checkSolution(level, playground);
             if (isCorrect) {
-                result.hidden = true;
+                // result.hidden = true;
                 
                 if (!successDialog.open) {
                     successDialog.showModal();
@@ -164,7 +164,7 @@ async function loadLevel() {
                 if (!unsuccessDialog.open) {
                     unsuccessDialog.showModal();
                 }
-                result.hidden = false;
+                // result.hidden = false;
             }
         });
 
@@ -552,9 +552,9 @@ function showSolution() {
 }
 
 function resetCurrentLevel(hint, result, hintButton, renderCurrentLevel) {
-    hint.hidden = true;
-    result.hidden = true;
-    hintButton.setAttribute('aria-expanded', 'false');
+    // hint.hidden = true;
+    // result.hidden = true;
+    // hintButton.setAttribute('aria-expanded', 'false');
     renderCurrentLevel();
 }
 

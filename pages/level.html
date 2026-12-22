@@ -28,7 +28,7 @@
             <button type="button" id="show_instructions" aria-label="Pravidlá hry">
                 <img src="../images/instructions.png" alt="Instructions">
             </button>
-            <button type="button" id="print_level" aria-label="Vytlačiť úlohu">
+            <button type="button" class="print_level" aria-label="Vytlačiť úlohu">
                 <img src="../images/print.png" alt="Print">
             </button>
         </div>
@@ -80,9 +80,13 @@
         </div>
 
         <form method="dialog">
-            <button type="button" id="print_instructions">Vytlačiť návod</button>
+            <button type="button" class="print_level" aria-label="Vytlačiť úlohu">
+                <img src="../images/print.png" alt="Print">
+            </button>
 
-            <button type="submit">Zavrieť</button>
+            <button type="submit">
+                <img src="../images/close.png" alt="Close button" class="close-btn">
+            </button>
         </form>
     </dialog>
 
@@ -106,7 +110,9 @@
         <p>Skúste to znova</p>
 
         <form method="dialog">
-            <button type="submit">Zavrieť</button>
+            <button type="submit">
+                <img src="../images/close.png" alt="Close button" class="close-btn">
+            </button>
         </form>
     </dialog>
 
@@ -115,7 +121,9 @@
         <p id="level_hint"></p>
 
         <form method="dialog">
-            <button type="submit">Zavrieť</button>
+            <button type="submit">
+                <img src="../images/close.png" alt="Close button" class="close-btn">
+            </button>
         </form>
     </dialog>
 

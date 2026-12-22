@@ -54,7 +54,12 @@ position: absolute;
     gap: 0.5rem;
 }
 
-.level-actions button, .level-actions a, #success_dialog button, .level-doc button{
+
+/* Image buttons */
+
+.level-actions button, .level-actions a, #success_dialog button, 
+.level-doc button, #instructions_dialog button, 
+#unsuccess_dialog button, #hint_dialog button{
     border: none;
     background: none;
     cursor: pointer;
@@ -62,7 +67,7 @@ position: absolute;
     text-decoration: none;
 }
 
-.level-actions img, #success_dialog img, .level-doc img{
+.level-actions img, #success_dialog img, .level-doc img, #instructions_dialog img, #unsuccess_dialog img, #hint_dialog img{
     max-width: 50px;
     border-radius: 50%;
     transition: all 0.3s;
@@ -72,9 +77,14 @@ position: absolute;
     text-decoration: none;
 }
 
-.level-actions img:hover, #success_dialog img:hover, .level-doc img:hover{
+.level-actions img:hover, #success_dialog img:hover, .level-doc img:hover, 
+#instructions_dialog img:hover, #unsuccess_dialog img:hover, #hint_dialog img:hover{
     max-width: 45px;
 }
+
+
+
+
 
 .level-board {
     box-sizing: border-box;
@@ -95,49 +105,72 @@ position: absolute;
     position: sticky;
 }
 
-#level_hint {
+/* #level_hint {
     margin-bottom: 1rem; 
     padding: 1rem 1.5rem;
     text-align: center;
     background: beige;
     border-left: 3px solid #4ade80;  
-}
-
-.result-correct {
-    font-weight: bold;
-    padding: 1rem 1.5rem;
-    text-align: center;
-    background: #a9ffcd;
-    border-left: 3px solid #2ecc71;
-    margin: 0;
-}
-
-.result-wrong {
-    font-weight: bold;
-    padding: 1rem 1.5rem;
-    text-align: center;
-    background: #ffa398;
-    border-left: 3px solid #e74c3c;
-    margin: 0;
-}
+} */
 
 
-#success_dialog {
+
+/* Success and Unsuccess notifications */
+
+#success_dialog, #unsuccess_dialog {
     width: min(24rem, calc(100% - 2rem));
     box-sizing: border-box;
     padding: 1.5rem;
-    background-color: #dcfce3;
-    border: 2px dotted rgb(71, 255, 47);
     border-radius: 1rem;
     text-align: center;
 }
 
-#success_dialog::backdrop {
+#success_dialog::backdrop, #unsuccess_dialog::backdrop {
     background: rgb(0 0 0 / 40%);
 }
 
-#success_dialog form{
+#success_dialog form, #unsuccess_dialog form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin-top: 2rem;
+}
+
+#success_dialog {
+    background-color: #dcfce3;
+    border: 2px dotted rgb(71, 255, 47);
+}
+
+#unsuccess_dialog {
+    background-color: #ffe7ee;
+    border: 2px dotted rgb(201, 0, 64);
+}
+
+
+
+/* Game Instructions */
+
+#instructions_dialog {
+background-color: #f6f3ee;
+border: 2px dotted orange;
+}
+
+#instructions_dialog form{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#hint_dialog{
+    text-align: center;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    background-color: #f5eefc;
+    border: 2px dotted violet
+}
+
+#hint_title {
+    margin: 0;
 }
 
 
@@ -327,8 +360,8 @@ position: absolute;
 
 
 
-/* Rovnaká veľkosť tlačidla aj pri prejdení myšou. */
-.level-actions img,
+/* Rovnaka velkost tlacidla aj pri prejdeni mysou. */
+/* .level-actions img,
 .level-doc img,
 #success_dialog img {
     display: block;
@@ -343,7 +376,11 @@ position: absolute;
 #success_dialog img:hover {
     max-width: none;
     transform: scale(0.9);
-}
+} */
+
+
+
+/* Adaptation for small devices */
 
 @media screen and (max-width: 1024px) {
     .level-heading {
