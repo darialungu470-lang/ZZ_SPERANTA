@@ -113,7 +113,6 @@ async function loadLevel() {
             level => !playedIds.has(level.id)
         );
 
-        // Когда все задачи категории уже показывались, начинаем новый круг
         if (availableLevels.length === 0) {
             playedIds = new Set();
             availableLevels = categoryLevels;
@@ -147,7 +146,7 @@ async function loadLevel() {
         if (playground) {
             initDragAndDrop(playground);
             initMobileSensors({
-                onTiltLeft: () => showSolution(),
+                onTiltLeft: () => showSolution(level, playground),
                 onDoubleShake: () => resetCurrentLevel(hint, result, hintButton, renderCurrentLevel)
             });
         }
@@ -535,7 +534,7 @@ function checkSolution(level, playground) {
 
 
 
-function showSolution() {
+function showSolution(level, playground) {
     if (!playground || !level.solutions || level.solutions.length === 0) return;
 
     if (level.category === 'logic') {
@@ -568,14 +567,14 @@ function resetCurrentLevel(hint, result, hintButton, renderCurrentLevel) {
 
 
 
-
 function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     let lastTiltTime = 0;
     let lastShakeTime = 0;
     let shakeTimes = [];
+    let listenersStarted = false;
 
     function handleOrientation(event) {
-        if (event.gamma !== null && event.gamma < -45) {
+        if (event.gamma !== null && event.gamma < -60) {
             const now = Date.now();
             if (now - lastTiltTime > 2000) {
                 lastTiltTime = now;
@@ -589,13 +588,12 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         if (!acc || acc.x === null) return;
 
         const totalAcc = Math.hypot(acc.x, acc.y, acc.z);
-        const SHAKE_THRESHOLD = 20;
+        const SHAKE_THRESHOLD = 18;
         const now = Date.now();
 
         if (totalAcc > SHAKE_THRESHOLD && now - lastShakeTime > 250) {
             lastShakeTime = now;
             shakeTimes.push(now);
-
             shakeTimes = shakeTimes.filter(t => now - t < 1200);
 
             if (shakeTimes.length >= 2) {
@@ -606,6 +604,8 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     }
 
     function startListening() {
+        if (listenersStarted) return;
+        listenersStarted = true;
         window.addEventListener('deviceorientation', handleOrientation);
         window.addEventListener('devicemotion', handleMotion);
     }
@@ -614,24 +614,29 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         typeof DeviceOrientationEvent !== 'undefined' &&
         typeof DeviceOrientationEvent.requestPermission === 'function'
     ) {
-        const unlockSensors = async () => {
-            try {
-                const orientState = await DeviceOrientationEvent.requestPermission();
-                const motionState =
-                    typeof DeviceMotionEvent.requestPermission === 'function'
-                        ? await DeviceMotionEvent.requestPermission()
-                        : 'granted';
+        const btn = document.getElementById('enable_sensors');
+        const requestTarget = btn || window;
 
+        const unlockSensors = () => {
+            Promise.all([
+                DeviceOrientationEvent.requestPermission(),
+                typeof DeviceMotionEvent.requestPermission === 'function'
+                    ? DeviceMotionEvent.requestPermission()
+                    : Promise.resolve('granted')
+            ])
+            .then(([orientState, motionState]) => {
                 if (orientState === 'granted' && motionState === 'granted') {
                     startListening();
+                    if (btn) btn.hidden = true;
                 }
-            } catch (err) {
-                console.error('Ошибка доступа к датчикам:', err);
-            }
-            window.removeEventListener('click', unlockSensors);
+            })
+            .catch(err => console.error('Ошибка доступа к датчикам:', err));
         };
-        window.addEventListener('click', unlockSensors, { once: true });
+
+        requestTarget.addEventListener('click', unlockSensors, { once: true });
     } else {
         startListening();
     }
 }
+
+
