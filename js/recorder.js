@@ -3,9 +3,12 @@ const startRecordingBtn = document.querySelector('.start_recording');
 const stopRecordingBtn = document.querySelector('.stop_recording');
 const recordingStatus = document.getElementById('recording_status');
 const recordingVideo = document.getElementById('recording_video');
+const recordingArea = document.getElementById('recording_area');
+
 
 let mediaRecorder;
 let recordedChunks = [];
+
 
 // выключаем кнопку Стоп
 stopRecordingBtn.disabled = true;
@@ -13,9 +16,16 @@ stopRecordingBtn.disabled = true;
 async function startRecording() {
   try {
     const stream = await navigator.mediaDevices.getDisplayMedia({
-      video: true,
-      audio: true
+        video: true,
+        audio: false
     });
+
+    const [videoTrack] = stream.getVideoTracks();
+
+    if ('CropTarget' in window && 'cropTo' in videoTrack) {
+        const cropTarget = await CropTarget.fromElement(recordingArea);
+        await videoTrack.cropTo(cropTarget);
+    }
 
     // 2. выключаем кнопку Старт и включаем кнопку Стоп
     startRecordingBtn.disabled = true;
@@ -23,7 +33,13 @@ async function startRecording() {
     if (recordingStatus) recordingStatus.textContent = "Nahráva sa...";
 
     recordedChunks = [];
-    mediaRecorder = new MediaRecorder(stream);
+
+    const mimeType = MediaRecorder.isTypeSupported("video/mp4")
+      ? "video/mp4"
+      : "video/webm";
+    mediaRecorder = new MediaRecorder(stream, {
+      mimeType: mimeType
+    });
 
     mediaRecorder.ondataavailable = (event) => {
       if (event.data && event.data.size > 0) {
@@ -32,7 +48,7 @@ async function startRecording() {
     };
 
     mediaRecorder.onstop = () => {
-      const blob = new Blob(recordedChunks, { type: "video/webm" });
+      const blob = new Blob(recordedChunks, { type: mimeType });
       const url = URL.createObjectURL(blob);
 
       // prehravame video
@@ -43,7 +59,9 @@ async function startRecording() {
       // Stiahujem video na svoj pocitac
       const a = document.createElement("a");
       a.href = url;
-      a.download = "zaznam-obrazovky.webm";
+      a.download = mimeType === "video/mp4"
+        ? "zaznam-obrazovky.mp4"
+        : "zaznam-obrazovky.webm";
       a.click();
     };
 
@@ -69,6 +87,37 @@ function stopRecording() {
     stopRecordingBtn.disabled = true;
     if (recordingStatus) recordingStatus.textContent = "Nahrávanie ukončené.";
   }
+}
+
+async function updateCanvas() {
+    if (isRendering) return;
+
+    isRendering = true;
+
+    try {
+        const renderedCanvas = await html2canvas(recordingArea, {
+            backgroundColor: "#ffffff",
+            scale: 1,
+            useCORS: true
+        });
+
+        recordingCanvas.width = renderedCanvas.width;
+        recordingCanvas.height = renderedCanvas.height;
+
+        const context = recordingCanvas.getContext("2d");
+
+        context.clearRect(
+            0,
+            0,
+            recordingCanvas.width,
+            recordingCanvas.height
+        );
+
+        context.drawImage(renderedCanvas, 0, 0);
+
+    } finally {
+        isRendering = false;
+    }
 }
 
 startRecordingBtn.addEventListener("click", startRecording);
