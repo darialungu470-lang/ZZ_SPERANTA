@@ -503,4 +503,8 @@ border: 2px dotted orange;
         font-size: clamp(1.1rem, 4.5vw, 1.6rem);
         white-space: nowrap;
     }
+
+    #enable_sensors {
+        display: none; 
+    }
 }
