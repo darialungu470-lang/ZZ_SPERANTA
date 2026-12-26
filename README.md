@@ -15,7 +15,7 @@ We don't die
 8. ✅ Redo notifications "Hint" and "No correct" to windows "dialog"
 9. ✅ Design instructions dialog
 10. Upravit adaptaciu na mobil a playground
-11. Zmenit format nahravania a stiahovania videa
+11. ✅ Zmenit format nahravania a stiahovania videa
 12. Na konci riesit ako presne bude fungovat tlac
 13. Overit vsetky poziadavky
 

@@ -175,7 +175,8 @@ async function loadLevel() {
             }
         });
 
-        nextLevelButton.addEventListener('click', () => {
+        nextLevelButton.addEventListener('click', async () => {
+            await stopRecording();
             window.location.reload();
         });
 

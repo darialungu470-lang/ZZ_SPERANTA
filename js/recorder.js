@@ -8,6 +8,7 @@ const recordingArea = document.getElementById('recording_area');
 
 let mediaRecorder;
 let recordedChunks = [];
+let recordingStream;
 
 
 // выключаем кнопку Стоп
@@ -15,29 +16,46 @@ stopRecordingBtn.disabled = true;
 
 async function startRecording() {
   try {
-    const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: true,
-        audio: false
+    // Получаем поток экрана
+    recordingStream = await navigator.mediaDevices.getDisplayMedia({
+      video: true,
+      audio: false
     });
 
-    const [videoTrack] = stream.getVideoTracks();
+    const [videoTrack] = recordingStream.getVideoTracks();
 
+    // Обрезаем запись до нужной области, если браузер поддерживает CropTarget
     if ('CropTarget' in window && 'cropTo' in videoTrack) {
-        const cropTarget = await CropTarget.fromElement(recordingArea);
-        await videoTrack.cropTo(cropTarget);
+      const cropTarget = await CropTarget.fromElement(recordingArea);
+      await videoTrack.cropTo(cropTarget);
     }
 
     // 2. выключаем кнопку Старт и включаем кнопку Стоп
     startRecordingBtn.disabled = true;
     stopRecordingBtn.disabled = false;
-    if (recordingStatus) recordingStatus.textContent = "Nahráva sa...";
+
+    if (recordingStatus) {
+      recordingStatus.textContent = "Nahráva sa...";
+    }
 
     recordedChunks = [];
 
-    const mimeType = MediaRecorder.isTypeSupported("video/mp4")
-      ? "video/mp4"
-      : "video/webm";
-    mediaRecorder = new MediaRecorder(stream, {
+    const mimeTypes = [
+        "video/mp4;codecs=avc1",
+        "video/mp4",
+        "video/webm;codecs=vp9",
+        "video/webm"
+    ];
+
+    const mimeType = mimeTypes.find(type =>
+        MediaRecorder.isTypeSupported(type)
+    );
+
+    if (!mimeType) {
+        throw new Error("Nepodporovaný formát nahrávania.");
+    }
+
+    mediaRecorder = new MediaRecorder(recordingStream, {
       mimeType: mimeType
     });
 
@@ -45,7 +63,7 @@ async function startRecording() {
       if (event.data && event.data.size > 0) {
         recordedChunks.push(event.data);
       }
-    };
+    }
 
     mediaRecorder.onstop = () => {
       const blob = new Blob(recordedChunks, { type: mimeType });
@@ -59,13 +77,15 @@ async function startRecording() {
       // Stiahujem video na svoj pocitac
       const a = document.createElement("a");
       a.href = url;
-      a.download = mimeType === "video/mp4"
-        ? "zaznam-obrazovky.mp4"
-        : "zaznam-obrazovky.webm";
+      a.download = mediaRecorder.mimeType.startsWith("video/mp4")
+          ? "zaznam-obrazovky.mp4"
+          : "zaznam-obrazovky.webm";
+
       a.click();
     };
 
-    stream.getVideoTracks()[0].onended = () => {
+    // Если пользователь самостоятельно остановит демонстрацию экрана
+    videoTrack.onended = () => {
       stopRecording();
     };
 
@@ -73,52 +93,43 @@ async function startRecording() {
 
   } catch (err) {
     console.error("Chyba pri získavaní obrazovky:", err);
-    if (recordingStatus) recordingStatus.textContent = "Nahrávanie zrušené.";
-  }
-}
 
-function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state !== "inactive") {
-    mediaRecorder.stop();
-    mediaRecorder.stream.getTracks().forEach((track) => track.stop());
-
-    // 3. выключаем кнопку Стоп и включаем кнопку Старт
     startRecordingBtn.disabled = false;
     stopRecordingBtn.disabled = true;
-    if (recordingStatus) recordingStatus.textContent = "Nahrávanie ukončené.";
+
+    if (recordingStatus) {
+      recordingStatus.textContent = "Nahrávanie zrušené.";
+    }
   }
 }
 
-async function updateCanvas() {
-    if (isRendering) return;
 
-    isRendering = true;
+function stopRecording() {
+    return new Promise((resolve) => {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
 
-    try {
-        const renderedCanvas = await html2canvas(recordingArea, {
-            backgroundColor: "#ffffff",
-            scale: 1,
-            useCORS: true
-        });
+            // Ждём завершения обработки видео
+            mediaRecorder.addEventListener("stop", () => {
+                resolve();
+            }, { once: true });
 
-        recordingCanvas.width = renderedCanvas.width;
-        recordingCanvas.height = renderedCanvas.height;
+            mediaRecorder.stop();
 
-        const context = recordingCanvas.getContext("2d");
+            recordingStream.getTracks().forEach(track => track.stop());
 
-        context.clearRect(
-            0,
-            0,
-            recordingCanvas.width,
-            recordingCanvas.height
-        );
+            startRecordingBtn.disabled = false;
+            stopRecordingBtn.disabled = true;
 
-        context.drawImage(renderedCanvas, 0, 0);
+            if (recordingStatus) {
+                recordingStatus.textContent = "Nahrávanie ukončené.";
+            }
 
-    } finally {
-        isRendering = false;
-    }
+        } else {
+            resolve();
+        }
+    });
 }
+
 
 startRecordingBtn.addEventListener("click", startRecording);
 stopRecordingBtn.addEventListener("click", stopRecording);
