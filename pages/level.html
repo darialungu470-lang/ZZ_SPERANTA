@@ -29,9 +29,6 @@
             <button type="button" id="show_instructions" aria-label="Pravidlá hry">
                 <img src="../images/instructions.png" alt="Instructions">
             </button>
-            <button type="button" class="print_level" aria-label="Vytlačiť úlohu">
-                <img src="../images/print.png" alt="Print">
-            </button>
             <div class="recording-control">
                 <button type="button" class="start_recording"
                         aria-label="Spustiť nahrávanie">
@@ -74,16 +71,19 @@
 
         <div id="game_rules">
             <p>
-                Hra ti náhodne vyberie úlohu z danej kategórie.
+                Cieľom hry je vyriešiť rôzne hlavolamy pomocou zápaliek. 
+                Každá úloha má svoje zadanie a pravidlá, podľa ktorých treba 
+                nájsť správne riešenie.
             </p>
 
-            <h3>Ako riešiť úlohu</h3>
+            <h3>Ako hrať?</h3>
             <ol>
-                <li>Prečítaj si zadanie a zisti, koľko zápaliek máš presunúť.</li>
-                <li>Na počítači potiahni zápalku myšou. Na mobile alebo tablete ju potiahni prstom.</li>
-                <li>Pri rovnici vytvor správny zápis. Pri logickej úlohe zostav požadovaný obrazec.</li>
-                <li>Klikni na tlačidlo Overiť úlohu. Ak potrebuješ pomoc, použi Nápovedu.</li>
-                <li>Ak chceš začať odznova, použi Resetovať úlohu.</li>
+                <li>Pozorne si prečítaj zadanie aktuálnej úlohy.</li>
+                <li>Presúvaj zápalky tak, aby si dosiahol/dosiahla požadovaný výsledok.</li>
+                <li>Na počítači presúvaj zápalky myšou, na mobile alebo tablete prstom.</li>
+                <li>Po dokončení klikni na tlačidlo <strong>Overiť úlohu</strong>.</li>
+                <li>Ak potrebuješ pomoc, použi tlačidlo <strong>Nápoveda</strong>.</li>
+                <li>Ak chceš začať odznova, klikni na <strong>Resetovať úlohu</strong>.</li>
             </ol>
 
             <h3>Ovládanie na mobile</h3>
@@ -91,6 +91,12 @@
                 <li>Naklonením telefónu doľava zobrazíš riešenie aktuálnej úlohy.</li>
                 <li>Dvoma krátkymi zatraseniami obnovíš pôvodné rozloženie zápaliek.</li>
             </ul>
+
+            <h3>Tlač úlohy</h3>
+            <p>
+                Úlohu si môžeš vytlačiť a vyriešiť aj na papieri. 
+                Vytlačený pracovný list obsahuje zadanie a inštrukciu.
+            </p>
         </div>
 
         <form method="dialog">
@@ -157,7 +163,7 @@
 
     <button id="enable_sensors" type="button" hidden>Zapnúť senzory</button>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
     <script src="../js/script.js"></script>
     <script src="../js/recorder.js"></script>
 </body>

@@ -16,7 +16,7 @@ We don't die
 9. ✅ Design instructions dialog
 10. Upravit adaptaciu na mobil a playground
 11. ✅ Zmenit format nahravania a stiahovania videa
-12. Na konci riesit ako presne bude fungovat tlac
+12. ✅ Na konci riesit ako presne bude fungovat tlac
 13. Overit vsetky poziadavky
 
 Катя:
@@ -28,7 +28,7 @@ We don't die
 6. ✅ Проверка верного решения
 
 Кто захочет:
-1. Video zaznam (?) не очень поняла, что они хотят
+1. ✅ Video zaznam (?) не очень поняла, что они хотят
 
 # Rules
 

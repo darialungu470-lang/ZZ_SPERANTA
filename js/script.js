@@ -53,11 +53,6 @@ const printRules = document.getElementById('print_rules');
 const instructionsDialog = document.getElementById('instructions_dialog');
 const instructionstButton = document.getElementById('show_instructions');
 
-instructionstButton.addEventListener('click', () => {
-            if (!instructionsDialog.open) {
-                    instructionsDialog.showModal();
-                }
-        });
 
 async function loadLevel() {
     const heading = document.getElementById('number_of_level');
@@ -200,7 +195,7 @@ function preparePrintPage() {
     printPrompt.textContent = [
         levelPrompt.textContent,
         levelPrompt.dataset.equation
-    ].filter(Boolean).join('\n');
+    ].filter(Boolean).join('\n').replace(/_/g, '');
     printRules.replaceChildren(
         ...Array.from(rules.childNodes, node => node.cloneNode(true))
     );
