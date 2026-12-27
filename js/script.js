@@ -1,6 +1,7 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const DIGIT_SLOTS = {
+    // for numbers 0-9
     '0': ['top', 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'bottom'],
     '1': ['top-right', 'bottom-right'],
     '2': ['top', 'top-right', 'middle', 'bottom-left', 'bottom'],
@@ -16,11 +17,13 @@ const DIGIT_SLOTS = {
 const DIGIT_SLOTS_RIM = {
     'I': ['vert'],
     '_': []
+    // 'V', 'X', 'L', 'C' Their implementation can also be added in the future
 };
 
 const DIGIT_OPERATORS = {
     '+': ['op-vert', 'op-horiz'],
     '-': ['op-horiz']
+    // '×', '÷' Their implementation can also be added in the future
 };
 
 const ALL_SLOTS = [
@@ -35,11 +38,13 @@ const ALL_SLOTS = [
 
 const ALL_SLOTS_RIM = [
     { name: 'vert', short: 'vert' }
+    // for X, V, L, C - Their implementation can also be added in the future
 ];
 
 const ALL_SLOTS_OP = [
     { name: 'op-vert', short: 'opvert' },
     { name: 'op-horiz', short: 'ophor' }
+    // for ×, ÷ - Their implementation can also be added in the future
 ];
 
 
@@ -76,6 +81,7 @@ async function loadLevel() {
         ['arab', 'Arabské číslice'],
         ['rim', 'Rímske číslice'],
         ['logic', 'Logický brainstorm']
+        // for new categories - Their implementation can also be added in the future
     ]);
 
     if (!categoryNames.has(category)) {
@@ -214,6 +220,8 @@ if (document.querySelector('#number_of_level')) {
     loadLevel();
 }
 
+
+// init task  ////////////////////////////////////////////////
 function renderEquation(equation) {
     const playground = document.getElementById('playground');
     if (!playground) return;
@@ -316,7 +324,11 @@ function renderEquation(equation) {
         }
     }
 }
+// init task  ////////////////////////////////////////////////
 
+
+
+// add logic levels from JSON data ///////////////////////////
 function renderLogicFromJSON(level, playground) {
     playground.innerHTML = '';
 
@@ -397,9 +409,12 @@ function renderLogicFromJSON(level, playground) {
 
     playground.appendChild(svg);
 }
+// add logic levels from JSON data ///////////////////////////
 
 
 
+
+// DRAG AND DROP /////////////////////////////////////////////
 function initDragAndDrop(playground) {
     let sourceSlot = null;
     let ghost = null;
@@ -471,11 +486,13 @@ function initDragAndDrop(playground) {
     document.addEventListener('pointerup', endDrag);
     document.addEventListener('pointercancel', endDrag);
 }
+// DRAG AND DROP /////////////////////////////////////////////
 
 
 
 
-
+// Checking the result - converting back to numbers for Arabic and Roman numerals, 
+// comparing by coordinates for logical tasks
 function checkSolution(level, playground) {
     if (level.category === 'logic') {
         const filledSlots = [...playground.querySelectorAll('.logic-slot.filled')];
@@ -530,6 +547,7 @@ function checkSolution(level, playground) {
 
 
 
+// Displaying the result - filling in empty correct cells
 function showSolution(level, playground) {
     if (!playground || !level.solutions || level.solutions.length === 0) return;
 
@@ -554,6 +572,9 @@ function showSolution(level, playground) {
     }
 }
 
+
+
+// reset
 function resetCurrentLevel(hint, result, hintButton, renderCurrentLevel) {
     // hint.hidden = true;
     // result.hidden = true;
@@ -563,6 +584,8 @@ function resetCurrentLevel(hint, result, hintButton, renderCurrentLevel) {
 
 
 
+// Includes sensors for the phone — tilt to the left and shaking 
+//  + solution to the problem with iOS
 function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     let lastTiltTime = 0;
     let lastShakeTime = 0;
