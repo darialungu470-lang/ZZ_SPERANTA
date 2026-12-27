@@ -1,135 +1,203 @@
-// константы
 const startRecordingBtn = document.querySelector('.start_recording');
 const stopRecordingBtn = document.querySelector('.stop_recording');
 const recordingStatus = document.getElementById('recording_status');
 const recordingVideo = document.getElementById('recording_video');
+const playground = document.getElementById('playground');
 const recordingArea = document.getElementById('recording_area');
 
+const SCALE = 2;
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
 
 let mediaRecorder;
-let recordedChunks = [];
 let recordingStream;
+let recordedChunks = [];
+let matchImage;
+let timerId;
 
-
-// выключаем кнопку Стоп
 stopRecordingBtn.disabled = true;
 
-async function startRecording() {
-  try {
-    // Получаем поток экрана
-    recordingStream = await navigator.mediaDevices.getDisplayMedia({
-      video: true,
-      audio: false
-    });
-
-    const [videoTrack] = recordingStream.getVideoTracks();
-
-    // Обрезаем запись до нужной области, если браузер поддерживает CropTarget
-    if ('CropTarget' in window && 'cropTo' in videoTrack) {
-      const cropTarget = await CropTarget.fromElement(recordingArea);
-      await videoTrack.cropTo(cropTarget);
-    }
-
-    // 2. выключаем кнопку Старт и включаем кнопку Стоп
-    startRecordingBtn.disabled = true;
-    stopRecordingBtn.disabled = false;
-
-    if (recordingStatus) {
-      recordingStatus.textContent = "Nahráva sa...";
-    }
-
-    recordedChunks = [];
-
-    const mimeTypes = [
-        "video/mp4;codecs=avc1",
-        "video/mp4",
-        "video/webm;codecs=vp9",
-        "video/webm"
-    ];
-
-    const mimeType = mimeTypes.find(type =>
-        MediaRecorder.isTypeSupported(type)
-    );
-
-    if (!mimeType) {
-        throw new Error("Nepodporovaný formát nahrávania.");
-    }
-
-    mediaRecorder = new MediaRecorder(recordingStream, {
-      mimeType: mimeType
-    });
-
-    mediaRecorder.ondataavailable = (event) => {
-      if (event.data && event.data.size > 0) {
-        recordedChunks.push(event.data);
-      }
-    }
-
-    mediaRecorder.onstop = () => {
-      const blob = new Blob(recordedChunks, { type: mimeType });
-      const url = URL.createObjectURL(blob);
-
-      // prehravame video
-      if (recordingVideo) {
-        recordingVideo.src = url;
-      }
-
-      // Stiahujem video na svoj pocitac
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = mediaRecorder.mimeType.startsWith("video/mp4")
-          ? "zaznam-obrazovky.mp4"
-          : "zaznam-obrazovky.webm";
-
-      a.click();
-    };
-
-    // Если пользователь самостоятельно остановит демонстрацию экрана
-    videoTrack.onended = () => {
-      stopRecording();
-    };
-
-    mediaRecorder.start();
-
-  } catch (err) {
-    console.error("Chyba pri získavaní obrazovky:", err);
-
-    startRecordingBtn.disabled = false;
-    stopRecordingBtn.disabled = true;
-
-    if (recordingStatus) {
-      recordingStatus.textContent = "Nahrávanie zrušené.";
-    }
-  }
+async function loadMatchImage() {
+    if (matchImage) return;
+    const slot = playground.querySelector('.slot.filled');
+    const url = getComputedStyle(slot).backgroundImage.match(/url\(["']?(.*?)["']?\)/)[1];
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    matchImage = img;
 }
 
+function drawElement(el, rootRect) {
+    const style = getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    const m = new DOMMatrix(style.transform === 'none' ? undefined : style.transform);
+    const angle = Math.atan2(m.b, m.a);
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    if (!w || !h) return;
+
+    const k = rect.width / (w * Math.abs(Math.cos(angle)) + h * Math.abs(Math.sin(angle)));
+
+    ctx.save();
+    ctx.translate(
+        (rect.left + rect.width / 2 - rootRect.left) * SCALE,
+        (rect.top + rect.height / 2 - rootRect.top) * SCALE
+    );
+    ctx.rotate(angle);
+    ctx.scale(k * SCALE, k * SCALE);
+    ctx.globalAlpha = Number(style.opacity);
+
+    // подсветка решения
+    const added = el.classList.contains('solution-added');
+    if (added || el.classList.contains('solution-removed')) {
+        ctx.fillStyle = added ? '#73f2a1a9' : '#95a5a699';
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+    }
+
+    const isGhost = el.classList.contains('drag-match-ghost');
+
+    if (isGhost || el.classList.contains('filled')) {
+        // ghost растягивается (100% 100%), обычная спичка: contain
+        let iw = w;
+        let ih = h;
+        if (!isGhost) {
+            const fit = Math.min(w / matchImage.naturalWidth, h / matchImage.naturalHeight);
+            iw = matchImage.naturalWidth * fit;
+            ih = matchImage.naturalHeight * fit;
+        }
+
+        ctx.filter = el.classList.contains('rov') ? 'brightness(0)'
+            : el.classList.contains('op') ? 'brightness(0.5)' : 'none';
+
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 4 * k * SCALE;
+        ctx.shadowOffsetX = (2 * Math.cos(angle) - 4 * Math.sin(angle)) * k * SCALE;
+        ctx.shadowOffsetY = (2 * Math.sin(angle) + 4 * Math.cos(angle)) * k * SCALE;
+
+        ctx.drawImage(matchImage, -iw / 2, -ih / 2, iw, ih);
+    }
+
+    ctx.restore();
+}
+
+function drawText(rootRect) {
+    const zoom = rootRect.width / recordingArea.offsetWidth;
+    const walker = document.createTreeWalker(recordingArea, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const el = node.parentElement;
+        if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+
+        const style = getComputedStyle(el);
+
+        ctx.save();
+        ctx.scale(SCALE, SCALE);
+        ctx.font = `${style.fontStyle} ${style.fontWeight} ${parseFloat(style.fontSize) * zoom}px ${style.fontFamily}`;
+        ctx.fillStyle = style.color;
+        ctx.textBaseline = 'middle';
+
+        // по словам, чтобы сохранялись переносы строк
+        for (const word of node.textContent.matchAll(/\S+/g)) {
+            range.setStart(node, word.index);
+            range.setEnd(node, word.index + word[0].length);
+            const r = range.getBoundingClientRect();
+            if (!r.width) continue;
+
+            ctx.fillText(word[0], r.left - rootRect.left, r.top + r.height / 2 - rootRect.top, r.width);
+        }
+
+        ctx.restore();
+    }
+}
+
+function drawFrame() {
+    const rootRect = recordingArea.getBoundingClientRect();
+
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    drawText(rootRect);
+
+    playground
+        .querySelectorAll('.slot.filled, .slot.solution-added, .slot.solution-removed')
+        .forEach(el => drawElement(el, rootRect));
+
+    document.querySelectorAll('.drag-match-ghost')
+        .forEach(el => drawElement(el, rootRect));
+}
+
+async function startRecording() {
+    startRecordingBtn.disabled = true;
+
+    try {
+        await loadMatchImage();
+
+        // размер фиксируется на всю запись
+        const rect = recordingArea.getBoundingClientRect();
+        canvas.width = Math.ceil(rect.width) * SCALE;
+        canvas.height = Math.ceil(rect.height) * SCALE;
+
+        const mimeType = [
+            'video/mp4;codecs=avc1',
+            'video/mp4',
+            'video/webm;codecs=vp9',
+            'video/webm'
+        ].find(type => MediaRecorder.isTypeSupported(type));
+
+        if (!mimeType) throw new Error('Nepodporovaný formát nahrávania.');
+
+        drawFrame();
+        recordingStream = canvas.captureStream(30);
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(recordingStream, { mimeType });
+
+        mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) recordedChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+            const url = URL.createObjectURL(new Blob(recordedChunks, { type: mimeType }));
+            if (recordingVideo) recordingVideo.src = url;
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = mimeType.startsWith('video/mp4') ? 'zaznam.mp4' : 'zaznam.webm';
+            a.click();
+        };
+
+        mediaRecorder.start();
+        timerId = setInterval(drawFrame, 1000 / 30);
+
+        stopRecordingBtn.disabled = false;
+        if (recordingStatus) recordingStatus.textContent = 'Nahráva sa...';
+
+    } catch (err) {
+        console.error(err);
+        startRecordingBtn.disabled = false;
+        if (recordingStatus) recordingStatus.textContent = 'Nahrávanie zlyhalo.';
+    }
+}
 
 function stopRecording() {
     return new Promise((resolve) => {
-        if (mediaRecorder && mediaRecorder.state !== "inactive") {
-
-            // Ждём завершения обработки видео
-            mediaRecorder.addEventListener("stop", () => {
-                resolve();
-            }, { once: true });
-
-            mediaRecorder.stop();
-
-            recordingStream.getTracks().forEach(track => track.stop());
-
-            startRecordingBtn.disabled = false;
-            stopRecordingBtn.disabled = true;
-
-            if (recordingStatus) {
-                recordingStatus.textContent = "Nahrávanie ukončené.";
-            }
-
-        } else {
+        if (!mediaRecorder || mediaRecorder.state === 'inactive') {
             resolve();
+            return;
         }
+
+        mediaRecorder.addEventListener('stop', () => resolve(), { once: true });
+
+        clearInterval(timerId);
+        mediaRecorder.stop();
+        recordingStream.getTracks().forEach(track => track.stop());
+
+        startRecordingBtn.disabled = false;
+        stopRecordingBtn.disabled = true;
+        if (recordingStatus) recordingStatus.textContent = 'Nahrávanie ukončené.';
     });
 }
 
-
-startRecordingBtn.addEventListener("click", startRecording);
-stopRecordingBtn.addEventListener("click", stopRecording);
+startRecordingBtn.addEventListener('click', startRecording);
+stopRecordingBtn.addEventListener('click', stopRecording);
