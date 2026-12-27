@@ -112,18 +112,66 @@ function drawText(rootRect) {
     }
 }
 
+function drawLogicSlot(g, rootRect) {
+    const img = g.querySelector('.match-img');
+    const m = img.getScreenCTM(); // учитывает viewBox, translate и rotate
+    if (!m) return;
+
+    const x = img.x.baseVal.value;
+    const y = img.y.baseVal.value;
+    const w = img.width.baseVal.value;
+    const h = img.height.baseVal.value;
+
+    ctx.save();
+    ctx.setTransform(
+        m.a * SCALE, m.b * SCALE,
+        m.c * SCALE, m.d * SCALE,
+        (m.e - rootRect.left) * SCALE, (m.f - rootRect.top) * SCALE
+    );
+    ctx.globalAlpha = Number(getComputedStyle(g).opacity);
+
+    // подсветка решения
+    const added = g.classList.contains('solution-added');
+    if (added || g.classList.contains('solution-removed')) {
+        ctx.fillStyle = added ? '#73f2a1a9' : '#95a5a699';
+        ctx.fillRect(2, -5, w - 4, 10);
+    }
+
+    if (g.classList.contains('filled')) {
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 4 * Math.hypot(m.a, m.b) * SCALE;
+        ctx.shadowOffsetX = (2 * m.a + 4 * m.c) * SCALE;
+        ctx.shadowOffsetY = (2 * m.b + 4 * m.d) * SCALE;
+        ctx.drawImage(matchImage, x, y, w, h);
+    }
+
+    ctx.restore();
+}
+
 function drawFrame() {
     const rootRect = recordingArea.getBoundingClientRect();
 
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     drawText(rootRect);
 
+    // обычные спички (div)
     playground
-        .querySelectorAll('.slot.filled, .slot.solution-added, .slot.solution-removed')
-        .forEach(el => drawElement(el, rootRect));
+        .querySelectorAll('.slot:not(.logic-slot)')
+        .forEach(el => {
+            if (el.matches('.filled, .solution-added, .solution-removed')) {
+                drawElement(el, rootRect);
+            }
+        });
 
+    // логические фигуры (SVG)
+    playground
+        .querySelectorAll('.logic-slot')
+        .forEach(g => drawLogicSlot(g, rootRect));
+
+    // перетаскиваемая спичка
     document.querySelectorAll('.drag-match-ghost')
         .forEach(el => drawElement(el, rootRect));
 }
