@@ -310,6 +310,17 @@ border: 2px dotted orange;
 .left-right   { top: 82px;  left: -20px;   transform: rotate(65deg); }
 
 
+.slot.solution-added {
+    border: 2px dashed #2fa95b;
+    background-color: #73f2a1a9;
+}
+
+.slot.solution-removed {
+    border-color: #565d5e73;
+    background-color: #95a5a699;
+}
+
+
 
 
 
@@ -379,6 +390,23 @@ border: 2px dotted orange;
     stroke: #2ecc71;
     stroke-width: 3;
     fill: rgba(46, 204, 113, 0.2);
+}
+
+.logic-slot.solution-added .slot-placeholder {
+    opacity: 1 !important;
+    display: block !important;
+    fill: #73f2a1a9;
+    stroke: #2fa95b;
+    stroke-dasharray: 6 4;
+    stroke-width: 2;
+}
+
+.logic-slot.solution-removed .slot-placeholder {
+    opacity: 1 !important;
+    display: block !important;
+    fill: #95a5a699;
+    stroke: #565d5e73;
+    stroke-width: 2;
 }
 
 

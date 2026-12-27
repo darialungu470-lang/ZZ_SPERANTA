@@ -31,6 +31,7 @@ const ASSETS = [
   './images/print.png',
   './images/reset.png',
   './images/rim_numbers.png',
+  //'./images/show_result.png',
   './images/sspicka.png',
   './images/star.png',
   './images/stop.png',

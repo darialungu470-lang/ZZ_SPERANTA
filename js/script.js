@@ -69,6 +69,7 @@ async function loadLevel() {
     const playground = document.getElementById('playground');
     const hintButton = document.getElementById('show_hint');
     const hint = document.getElementById('level_hint');
+    const resultButton = document.getElementById('show_result');
     const result = document.getElementById('level_result');
     const nextLevelButton = document.getElementById('next_level');
     const successDialog = document.getElementById('success_dialog');
@@ -131,10 +132,13 @@ async function loadLevel() {
         prompt.dataset.equation = level.equation ?? '';
 
         function renderCurrentLevel() {
-            if (!playground) return;
+            if (!playground) {
+                return;
+            }
             if (level.category === 'logic') {
                 renderLogicFromJSON(level, playground);
-            } else if (level.equation) {
+            } 
+            else if (level.equation) {
                 renderEquation(level.equation);
             }
         }
@@ -158,7 +162,23 @@ async function loadLevel() {
             }
         });
 
-        resetButton.addEventListener('click', () => resetCurrentLevel(hint, result, hintButton, renderCurrentLevel));
+        let isSolutionShown = false;
+        resultButton.addEventListener('click', () => {
+            if (!isSolutionShown) {
+                showSolution(level, playground);
+                isSolutionShown = true;
+            }
+            else {
+                resetCurrentLevel(hint, result, hintButton, renderCurrentLevel);
+                isSolutionShown = false;
+            }
+            
+        });
+
+        resetButton.addEventListener('click', () => {
+            isSolutionShown = false;
+            resetCurrentLevel(hint, result, hintButton, renderCurrentLevel);
+        });
 
         checkButton.addEventListener('click', () => {
             const isCorrect = checkSolution(level, playground);
@@ -168,7 +188,8 @@ async function loadLevel() {
                 if (!successDialog.open) {
                     successDialog.showModal();
                 }
-            } else {
+            } 
+            else {
                 if (!unsuccessDialog.open) {
                     unsuccessDialog.showModal();
                 }
@@ -183,12 +204,13 @@ async function loadLevel() {
 
         instructionstButton.addEventListener('click', () => {
             if (!instructionsDialog.open) {
-                    instructionsDialog.showModal();
-                }
+                instructionsDialog.showModal();
+            }
         });
 
 
-    } catch (error) {
+    } 
+    catch (error) {
         heading.textContent = 'Úlohu sa nepodarilo načítať.';
         console.error(error);
     }
@@ -196,7 +218,9 @@ async function loadLevel() {
 
 function preparePrintPage() {
 
-    if (!levelPrompt || !rules || !printPrompt || !printRules) return;
+    if (!levelPrompt || !rules || !printPrompt || !printRules) {
+        return;
+    }
 
     printPrompt.textContent = [
         levelPrompt.textContent,
@@ -221,16 +245,23 @@ if (document.querySelector('#number_of_level')) {
 }
 
 
-// init task  ////////////////////////////////////////////////
+// for numbers
+// The function retrieves the necessary data from the file, renders the slots, 
+// and fills in the required images of matches depending on the type of task
+// some numbers or operators are processed separately
 function renderEquation(equation) {
     const playground = document.getElementById('playground');
-    if (!playground) return;
+    if (!playground) {
+        return;
+    }
 
     playground.innerHTML = '';
     let digitCounter = 0;
 
     for (const char of equation) {
-        if (char === ' ') continue;
+        if (char === ' ') {
+            continue;
+        }
 
         if (DIGIT_SLOTS[char]) {
             digitCounter++;
@@ -244,7 +275,12 @@ function renderEquation(equation) {
             ALL_SLOTS.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
-                slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'}`;
+                if (isFilled) {
+                    slotDiv.classList.add('slot', slot.name, 'filled');
+                } 
+                else {
+                    slotDiv.classList.add('slot', slot.name, 'empty');
+                }
                 slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
                 slotDiv.dataset.slotName = slot.name;
                 symbolDiv.appendChild(slotDiv);
@@ -264,7 +300,12 @@ function renderEquation(equation) {
             ALL_SLOTS_RIM.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
-                slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'}`;
+                if (isFilled) {
+                    slotDiv.classList.add('slot', slot.name, 'filled');
+                } 
+                else {
+                    slotDiv.classList.add('slot', slot.name, 'empty');
+                }
                 slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
                 slotDiv.dataset.slotName = slot.name;
                 symbolDiv.appendChild(slotDiv);
@@ -304,7 +345,12 @@ function renderEquation(equation) {
             ALL_SLOTS_OP.forEach(slot => {
                 const slotDiv = document.createElement('div');
                 const isFilled = activeSlots.includes(slot.name);
-                slotDiv.className = `slot ${slot.name} ${isFilled ? 'filled' : 'empty'} op`;
+                if (isFilled) {
+                    slotDiv.classList.add('slot', slot.name, 'filled', 'op');
+                } 
+                else {
+                    slotDiv.classList.add('slot', slot.name, 'empty', 'op');
+                }
                 slotDiv.dataset.id = `d${digitCounter}-${slot.short}`;
                 slotDiv.dataset.slotName = slot.name;
                 symbolDiv.appendChild(slotDiv);
@@ -324,11 +370,12 @@ function renderEquation(equation) {
         }
     }
 }
-// init task  ////////////////////////////////////////////////
 
 
 
-// add logic levels from JSON data ///////////////////////////
+// for SVG
+// The function extracts the necessary data from the file, renders the slots, 
+// and fills them with the required images of matches at the appropriate angle
 function renderLogicFromJSON(level, playground) {
     playground.innerHTML = '';
 
@@ -371,7 +418,12 @@ function renderLogicFromJSON(level, playground) {
         const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
 
         const g = document.createElementNS(SVG_NS, 'g');
-        g.classList.add('slot', 'logic-slot', slot.filled ? 'filled' : 'empty');
+        if (slot.filled) {
+            g.classList.add('slot', 'logic-slot', 'filled');
+        } 
+        else {
+            g.classList.add('slot', 'logic-slot', 'empty');
+        }
         g.dataset.matchId = slot.id;
         g.dataset.from = slot.from.join(',');
         g.dataset.to = slot.to.join(',');
@@ -409,12 +461,12 @@ function renderLogicFromJSON(level, playground) {
 
     playground.appendChild(svg);
 }
-// add logic levels from JSON data ///////////////////////////
 
 
 
 
-// DRAG AND DROP /////////////////////////////////////////////
+// Implementing the dragging of matches on a phone and a computer consists of 3 stages - 
+// lift the match, show the options, and pull it to a new location or return it
 function initDragAndDrop(playground) {
     let sourceSlot = null;
     let ghost = null;
@@ -422,12 +474,17 @@ function initDragAndDrop(playground) {
 
     function getEmptySlotAt(clientX, clientY) {
         const el = document.elementFromPoint(clientX, clientY);
-        return el ? el.closest('.slot.empty') : null;
+        if (el) {
+            return el.closest('.slot.empty');
+        }
+        return null;
     }
 
     playground.addEventListener('pointerdown', (e) => {
         const slot = e.target.closest('.slot.filled');
-        if (!slot) return;
+        if (!slot) {
+            return;
+        }
 
         if (slot.classList.contains('ten_five') || slot.classList.contains('rov')) {
             return;
@@ -446,7 +503,9 @@ function initDragAndDrop(playground) {
     });
 
     document.addEventListener('pointermove', (e) => {
-        if (!sourceSlot || !ghost) return;
+        if (!sourceSlot || !ghost) {
+            return;
+        }
 
         e.preventDefault();
         ghost.style.left = `${e.clientX}px`;
@@ -463,7 +522,9 @@ function initDragAndDrop(playground) {
     });
 
     function endDrag() {
-        if (!sourceSlot) return;
+        if (!sourceSlot) {
+            return;
+        }
 
         if (hoveredSlot) {
             sourceSlot.classList.remove('filled');
@@ -486,7 +547,6 @@ function initDragAndDrop(playground) {
     document.addEventListener('pointerup', endDrag);
     document.addEventListener('pointercancel', endDrag);
 }
-// DRAG AND DROP /////////////////////////////////////////////
 
 
 
@@ -528,15 +588,23 @@ function checkSolution(level, playground) {
 
         if (sym.dataset.type === 'arab') {
             const found = Object.entries(DIGIT_SLOTS).find(([, arr]) => [...arr].sort().join(',') === active);
-            if (!found) return false;
+            if (!found) {
+                return false;
+            }
             currentEq += found[0];
-        } else if (sym.dataset.type === 'rim') {
+        } 
+        else if (sym.dataset.type === 'rim') {
             const found = Object.entries(DIGIT_SLOTS_RIM).find(([, arr]) => [...arr].sort().join(',') === active);
-            if (!found) return false;
+            if (!found) {
+                return false;
+            }
             currentEq += found[0];
-        } else if (sym.dataset.type === 'op') {
+        } 
+        else if (sym.dataset.type === 'op') {
             const found = Object.entries(DIGIT_OPERATORS).find(([, arr]) => [...arr].sort().join(',') === active);
-            if (!found) return false;
+            if (!found) {
+                return false;
+            }
             currentEq += found[0];
         }
     }
@@ -549,11 +617,17 @@ function checkSolution(level, playground) {
 
 // Displaying the result - filling in empty correct cells
 function showSolution(level, playground) {
-    if (!playground || !level.solutions || level.solutions.length === 0) return;
+    if (!playground || !level.solutions || level.solutions.length === 0) {
+        return;
+    }
 
     if (level.category === 'logic') {
         const sol = level.solutions[0];
         const movedIds = new Set(sol.moves.map(m => m.id));
+
+        const initialCoords = new Set(
+            level.initialMatches.map(m => `${m.from.join(',')}->${m.to.join(',')}`)
+        );
         const targetCoords = new Set([
             ...level.initialMatches
                 .filter(m => !movedIds.has(m.id))
@@ -563,12 +637,41 @@ function showSolution(level, playground) {
 
         playground.querySelectorAll('.logic-slot').forEach(slot => {
             const key = `${slot.dataset.from}->${slot.dataset.to}`;
+            const wasFilled = initialCoords.has(key);
             const shouldFill = targetCoords.has(key);
+
             slot.classList.toggle('filled', shouldFill);
             slot.classList.toggle('empty', !shouldFill);
+
+            slot.classList.remove('solution-added', 'solution-removed');
+            if (!wasFilled && shouldFill) {
+                slot.classList.add('solution-added');
+            } else if (wasFilled && !shouldFill) {
+                slot.classList.add('solution-removed');
+            }
         });
-    } else {
+    }
+    else {
+        const wasFilledIds = new Set(
+            [...playground.querySelectorAll('.slot.filled')].map(s => s.dataset.id)
+        );
+
         renderEquation(level.solutions[0]);
+
+        playground.querySelectorAll('.slot').forEach(slot => {
+            const id = slot.dataset.id;
+            if (!id || slot.classList.contains('ten_five') || slot.classList.contains('rov')) {
+                return;
+            }
+            const wasFilled = wasFilledIds.has(id);
+            const isFilled = slot.classList.contains('filled');
+
+            if (!wasFilled && isFilled) {
+                slot.classList.add('solution-added');
+            } else if (wasFilled && !isFilled) {
+                slot.classList.add('solution-removed');
+            }
+        });
     }
 }
 
@@ -604,7 +707,9 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
 
     function handleMotion(event) {
         const acc = event.accelerationIncludingGravity;
-        if (!acc || acc.x === null) return;
+        if (!acc || acc.x === null) {
+            return;
+        }
 
         const totalAcc = Math.hypot(acc.x, acc.y, acc.z);
         const SHAKE_THRESHOLD = 18;
@@ -623,16 +728,15 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     }
 
     function startListening() {
-        if (listenersStarted) return;
+        if (listenersStarted) {
+            return;
+        }
         listenersStarted = true;
         window.addEventListener('deviceorientation', handleOrientation);
         window.addEventListener('devicemotion', handleMotion);
     }
 
-    if (
-        typeof DeviceOrientationEvent !== 'undefined' &&
-        typeof DeviceOrientationEvent.requestPermission === 'function'
-    ) {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
         const btn = document.getElementById('enable_sensors');
         const requestTarget = btn || window;
 
@@ -649,11 +753,12 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
                     if (btn) btn.hidden = true;
                 }
             })
-            .catch(err => console.error('Ошибка доступа к датчикам:', err));
+            .catch(err => console.error('Chyba prístupu snímača:', err));
         };
 
         requestTarget.addEventListener('click', unlockSensors, { once: true });
-    } else {
+    } 
+    else {
         startListening();
     }
 }
