@@ -7,6 +7,9 @@
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff9800">
+
     <!-- <title>Zápalkové hlavolamy</title> -->
      <title>Fire Match</title>
     <meta property="og:title" content="Zápalkové hlavolamy">
@@ -23,6 +26,16 @@
         <a class="start" href="pages/menu.html">Hrať</a>
 
     </main>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./js/sw.js')
+                .then(() => console.log('Service Worker registered'))
+                .catch(err => console.error('SW error:', err));
+            });
+        }
+    </script>
 
 </body>
 </html>
