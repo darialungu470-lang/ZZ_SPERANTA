@@ -557,8 +557,6 @@ function renderLogicFromJSON(level, playground) {
 }
 
 
-savePrintTemplate(level.solution);
-
 
 
 
@@ -852,41 +850,48 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         }
     }
 
-    function startListening() {
+    const btn = document.getElementById('enable_sensors');
+    if (!btn) return;
+
+    function setActive(active) {
+        listenersStarted = active;
+        const method = active ? 'addEventListener' : 'removeEventListener';
+        window[method]('deviceorientation', handleOrientation);
+        window[method]('devicemotion', handleMotion);
+
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+    }
+
+    async function requestAccess() {
+        // разрешение нужно только на iOS
+        const requests = [window.DeviceOrientationEvent, window.DeviceMotionEvent]
+            .filter(type => typeof type?.requestPermission === 'function')
+            .map(type => type.requestPermission());
+
+        const states = await Promise.all(requests);
+        return states.every(state => state === 'granted');
+    }
+
+    // кнопка только на телефонах и планшетах
+    btn.hidden = !matchMedia('(pointer: coarse)').matches;
+
+    btn.addEventListener('click', async () => {
         if (listenersStarted) {
+            setActive(false);
             return;
         }
-        listenersStarted = true;
-        window.addEventListener('deviceorientation', handleOrientation);
-        window.addEventListener('devicemotion', handleMotion);
-    }
 
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        const btn = document.getElementById('enable_sensors');
-        const requestTarget = btn || window;
-
-        const unlockSensors = () => {
-            Promise.all([
-                DeviceOrientationEvent.requestPermission(),
-                typeof DeviceMotionEvent.requestPermission === 'function'
-                    ? DeviceMotionEvent.requestPermission()
-                    : Promise.resolve('granted')
-            ])
-            .then(([orientState, motionState]) => {
-                if (orientState === 'granted' && motionState === 'granted') {
-                    startListening();
-                    if (btn) btn.hidden = true;
-                }
-            })
-            .catch(err => console.error('Chyba prístupu snímača:', err));
-        };
-
-        requestTarget.addEventListener('click', unlockSensors, { once: true });
-    } 
-    else {
-        startListening();
-    }
+        try {
+            if (await requestAccess()) {
+                setActive(true);
+            }
+        } catch (err) {
+            console.error('Chyba prístupu snímača:', err);
+        }
+    });
 }
+
 
 
 if (matchMedia('(hover: none), (pointer: coarse)').matches) {

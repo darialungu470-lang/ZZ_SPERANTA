@@ -433,6 +433,20 @@ border: 2px dotted orange;
 }
 
 
+#enable_sensors {
+    background-color: transparent;
+}
+
+#enable_sensors.active {
+    background-color: #86ffb2;
+    border-radius: 50%;
+}
+
+#enable_sensors[hidden] {
+    display: none !important;
+}
+
+
 
 /* Adaptation for small devices */
 
@@ -541,9 +555,9 @@ border: 2px dotted orange;
         zoom: 0.5;
     }
 
-    #enable_sensors {
+    /* #enable_sensors {
         display: block; 
-    }
+    } */
 }
 
 @media screen and (max-width: 600px) {

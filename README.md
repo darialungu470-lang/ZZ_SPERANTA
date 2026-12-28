@@ -17,7 +17,8 @@ We don't die
 10. Upravit adaptaciu na mobil a playground
 11. ✅ Zmenit format nahravania a stiahovania videa
 12. ✅ Na konci riesit ako presne bude fungovat tlac
-13. Overit vsetky poziadavky
+13. Vyrazit tlacidlo "Zapnuť senzory" pri aktivacii
+14. Overit vsetky poziadavky
 
 Катя:
 1. ✅ Добавить пустые ставы справа / слева чисел
