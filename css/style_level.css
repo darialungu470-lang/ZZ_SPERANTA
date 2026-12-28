@@ -538,6 +538,23 @@ border: 2px dotted orange;
     }
 }
 
+@media screen and (max-width: 600px) {
+    .level-doc,
+    .level-actions {
+        grid-column: 1 / -1;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(4px, 2vw, 16px);
+    }
+
+    .recording-control {
+        display: flex;
+        align-items: center;
+        gap: clamp(4px, 2vw, 16px);
+    }
+}
+
 
 
 
@@ -621,4 +638,32 @@ border: 2px dotted orange;
   .level-doc > .tooltip-container {
     align-self: flex-start; /* если .level-doc это flex-колонка */
   }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .tooltip-text {
+        display: none;
+        transform: translateX(calc(-50% + var(--shift, 0px)));
+    }
+
+    .tooltip-text::after {
+        left: calc(50% - var(--shift, 0px));
+    }
+
+    .tooltip-container.show-tip .tooltip-text {
+        display: block;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .tooltip-container {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .tooltip-container img,
+    .tooltip-container button:disabled {
+        pointer-events: none;
+    }
 }

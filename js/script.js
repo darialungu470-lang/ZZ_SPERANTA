@@ -764,3 +764,46 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
 }
 
 
+if (matchMedia('(hover: none), (pointer: coarse)').matches) {
+    document.querySelectorAll('.tooltip-container').forEach(box => {
+        const tip = box.querySelector('.tooltip-text');
+        let pressTimer;
+        let hideTimer;
+        let longPressed = false;
+
+        const cancel = () => clearTimeout(pressTimer);
+
+        box.addEventListener('pointerdown', () => {
+            longPressed = false;
+            pressTimer = setTimeout(() => {
+                longPressed = true;
+                clearTimeout(hideTimer);
+                box.classList.add('show-tip');
+
+                // не даём подсказке выйти за край экрана
+                tip.style.setProperty('--shift', '0px');
+                const r = tip.getBoundingClientRect();
+                const max = document.documentElement.clientWidth - 8;
+                const shift = r.left < 8 ? 8 - r.left : r.right > max ? max - r.right : 0;
+                tip.style.setProperty('--shift', `${shift}px`);
+
+                hideTimer = setTimeout(() => box.classList.remove('show-tip'), 1800);
+            }, 500);
+        });
+
+        ['pointerup', 'pointercancel', 'pointerleave']
+            .forEach(type => box.addEventListener(type, cancel));
+
+        // после долгого нажатия кнопка не должна срабатывать
+        box.addEventListener('click', e => {
+            if (!longPressed) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            longPressed = false;
+        }, true);
+
+        box.addEventListener('contextmenu', e => e.preventDefault());
+    });
+}
+
+
