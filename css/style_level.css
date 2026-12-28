@@ -3,6 +3,10 @@
     src: url(../fonts/Fredoka.ttf);
 }
 
+html, body {
+    overflow-x: clip;
+}
+
 body {
     margin: 0;
     background: #feffd6;
@@ -59,13 +63,16 @@ body {
 
 
 .level-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
     box-sizing: border-box;
     width: min(100%, 1000px);
     min-height: clamp(100px, 33vh, 200px);
     margin: 1rem auto 0;
     padding: 1rem;
     background: #fff;
-    
 }
 
 #level_prompt {
@@ -207,9 +214,17 @@ border: 2px dotted orange;
 #playground {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 25px;
-    padding: 25px 40px;
+    gap: clamp(4px, 1.5vw, 18px);
+    padding: 25px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: safe center;
+    width: 100%;
+    margin: 0;
+}
+
+#playground:not(:has(.logic-svg)) {
+    width: max-content;
 }
 
 .symbol {
@@ -371,10 +386,10 @@ border: 2px dotted orange;
 }
 
 .drag-match-ghost {
-    position: fixed;
+    position: absolute;
     width: 80px;
     height: 18px;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) translateZ(0);
     background-image: url('../images/sspicka.png');
     background-size: 100% 100%;
     background-repeat: no-repeat;
@@ -533,6 +548,16 @@ border: 2px dotted orange;
         white-space: nowrap;
     }
 
+    #playground {
+        gap: clamp(2px, 1vw, 8px);
+        padding: 0.75rem 0.25rem;
+    }
+
+    #playground > .symbol,
+    #playground > .symbol_rim {
+        zoom: 0.5;
+    }
+
     #enable_sensors {
         display: block; 
     }
@@ -555,7 +580,12 @@ border: 2px dotted orange;
     }
 }
 
-
+@media screen and (max-width: 420px) {
+    #playground > .symbol,
+    #playground > .symbol_rim {
+        zoom: 0.4;
+    }
+}
 
 
 

@@ -369,6 +369,7 @@ function renderEquation(equation) {
             playground.appendChild(opDiv);
         }
     }
+    fitEquation(playground);
 }
 
 
@@ -491,14 +492,15 @@ function initDragAndDrop(playground) {
         }
 
         e.preventDefault();
+        document.querySelectorAll('.drag-match-ghost').forEach(el => el.remove());
         sourceSlot = slot;
         sourceSlot.classList.add('dragging-source');
         playground.classList.add('dragging-active');
 
         ghost = document.createElement('div');
         ghost.className = 'drag-match-ghost';
-        ghost.style.left = `${e.clientX}px`;
-        ghost.style.top = `${e.clientY}px`;
+        ghost.style.left = `${e.pageX}px`;;
+        ghost.style.top = `${e.pageY}px`;
         document.body.appendChild(ghost);
     });
 
@@ -508,8 +510,8 @@ function initDragAndDrop(playground) {
         }
 
         e.preventDefault();
-        ghost.style.left = `${e.clientX}px`;
-        ghost.style.top = `${e.clientY}px`;
+        ghost.style.left = `${e.pageX}px`;
+        ghost.style.top = `${e.pageY}px`;
 
         const target = getEmptySlotAt(e.clientX, e.clientY);
         if (hoveredSlot && hoveredSlot !== target) {
@@ -674,6 +676,33 @@ function showSolution(level, playground) {
         });
     }
 }
+
+function fitEquation(playground) {
+    const board = playground.closest('.level-board');
+    if (!board) return;
+
+    playground.style.transform = '';
+    playground.style.transformOrigin = '';
+    board.style.minHeight = '';
+
+    if (playground.querySelector('.logic-svg')) return;
+
+    const availableWidth = board.clientWidth - 32;
+    const contentWidth = playground.scrollWidth;
+
+    if (contentWidth > availableWidth) {
+        const scale = availableWidth / contentWidth;
+        playground.style.transform = `scale(${scale})`;
+        playground.style.transformOrigin = 'center center';
+    }
+}
+
+window.addEventListener('resize', () => {
+    const playground = document.getElementById('playground');
+    if (playground) {
+        fitEquation(playground);
+    }
+});
 
 
 
