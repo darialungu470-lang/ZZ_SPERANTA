@@ -51,7 +51,7 @@ const ALL_SLOTS_OP = [
 const printPage = document.getElementById('print_instructions_page');
 const rules = document.getElementById('game_rules');
 const levelPrompt = document.getElementById('level_prompt');
-const printButtons = document.querySelectorAll('.print_level');
+const printButton = document.getElementById('print_level');
 const printPrompt = document.getElementById('print_level_prompt');
 const printRules = document.getElementById('print_rules');
 
@@ -141,6 +141,7 @@ async function loadLevel() {
             else if (level.equation) {
                 renderEquation(level.equation);
             }
+            savePrintTemplate(level);
         }
 
         renderCurrentLevel();
@@ -216,33 +217,125 @@ async function loadLevel() {
     }
 }
 
-function preparePrintPage() {
 
-    if (!levelPrompt || !rules || !printPrompt || !printRules) {
+
+
+let printTemplate;
+let printSolution = '';
+
+// вызывать сразу после отрисовки уровня, пока спички не двигали
+function savePrintTemplate(level) {
+    printTemplate = document.getElementById('playground').cloneNode(true);
+    printTemplate.removeAttribute('id');
+    printTemplate.className = 'print-board';
+
+    const solutions = level.solutions || [];
+
+    if (level.category !== 'logic') {
+        printSolution = solutions
+            .map(s => s.replace(/_/g, '').replace(/\s+/g, ' ').trim())
+            .join(' / ');
         return;
     }
 
-    printPrompt.textContent = [
-        levelPrompt.textContent,
-        levelPrompt.dataset.equation
-    ].filter(Boolean).join('\n').replace(/_/g, '');
-    printRules.replaceChildren(
-        ...Array.from(rules.childNodes, node => node.cloneNode(true))
-    );
+    const svg = printTemplate.querySelector('svg');
+
+    // номера на спичках
+    level.initialMatches.forEach(m => {
+        addLabel(svg, m.from, m.to, m.id.replace('m', ''));
+    });
+
+    // буквы на свободных местах
+    const letter = i => String.fromCharCode(65 + i);
+    level.emptySlots.forEach((s, i) => addLabel(svg, s.from, s.to, letter(i)));
+
+    const key = (a, b) => [String(a), String(b)].sort().join('|');
+
+    printSolution = solutions.map(solution =>
+        solution.moves.map(move => {
+            const i = level.emptySlots.findIndex(
+                s => key(s.from, s.to) === key(move.from, move.to)
+            );
+            return `${move.id.replace('m', '')}>${i === -1 ? '?' : letter(i)}`;
+        }).join(', ')
+    ).join(' / ');
+}
+
+function addLabel(svg, from, to, content) {
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', (from[0] + to[0]) / 2 * 55); // 55 = scale из renderLogicFromJSON
+    text.setAttribute('y', (from[1] + to[1]) / 2 * 55);
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('dominant-baseline', 'central');
+    text.setAttribute('font-size', '11');
+    text.setAttribute('fill', '#555');
+    text.setAttribute('stroke', '#fff');
+    text.setAttribute('stroke-width', '3');
+    text.setAttribute('paint-order', 'stroke');
+    text.textContent = content;
+    svg.appendChild(text);
+}
+
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-=';
+const SHIFT = 7;
+
+function encrypt(text) {
+    return [...text.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()]
+        .map(ch => {
+            const i = ABC.indexOf(ch);
+            return i === -1 ? ch : ABC[(i + SHIFT) % ABC.length];
+        })
+        .join('');
+}
+
+function preparePrintPage() {
+    if (!printTemplate || !levelPrompt || !printPrompt) return;
+
+    printPrompt.textContent = [levelPrompt.textContent, levelPrompt.dataset.equation]
+        .filter(Boolean).join('\n').replace(/_/g, '');
+
+    const board = printTemplate.cloneNode(true);
+    document.getElementById('print_count').textContent =
+        board.querySelectorAll('.slot.filled').length;
+    document.getElementById('print_board').replaceChildren(board);
+
+    const svg = board.querySelector('svg');
+    if (svg) {
+        // настоящая спичка около 44 мм
+        const match = svg.querySelector('.match-img');
+        const [, , vw, vh] = svg.getAttribute('viewBox').split(' ').map(Number);
+        const mm = Math.min(44 / match.width.baseVal.value || 0.4, 260 / vw, 130 / vh);
+        svg.style.width = `${vw * mm}mm`;
+        svg.style.maxWidth = '100%';
+        board.style.width = '100%';
+    } else {
+        const symbols = [...board.children];
+        const width = symbols.reduce((sum, el) =>
+            sum + (el.matches('.operator') ? 80 : el.matches('.symbol_rim') ? 40 : 100), 0)
+            + 25 * (symbols.length - 1) + 40;
+
+        board.style.cssText = '';
+        board.style.setProperty('--zoom-portrait', Math.min(2.1, 650 / width));
+        board.style.setProperty('--zoom-landscape', Math.min(2.1, 960 / width));
+    }
+
+    document.getElementById('print_cipher').textContent = printSolution
+        ? `Šifra: ${encrypt(printSolution)}\nKľúč: každý znak posuň o ${SHIFT} miest doľava v rade ${ABC}`
+        : '';
 }
 
 window.addEventListener('beforeprint', preparePrintPage);
 
-printButtons.forEach(button => {
-    button.addEventListener('click', () => {
-            preparePrintPage();
-            window.print();
-        });
-});
 
-// if (document.querySelector('#number_of_level')) {
-//     loadLevel();
-// }
+printButton.addEventListener('click', () => {
+        preparePrintPage();
+        window.print();
+    });
+
+
+if (document.querySelector('#number_of_level')) {
+    loadLevel();
+}
 
 
 // for numbers
@@ -462,6 +555,9 @@ function renderLogicFromJSON(level, playground) {
 
     playground.appendChild(svg);
 }
+
+
+savePrintTemplate(level.solution);
 
 
 

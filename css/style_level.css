@@ -84,13 +84,7 @@ body {
     position: sticky;
 }
 
-/* #level_hint {
-    margin-bottom: 1rem; 
-    padding: 1rem 1.5rem;
-    text-align: center;
-    background: beige;
-    border-left: 3px solid #4ade80;  
-} */
+
 
 
 
@@ -160,17 +154,6 @@ border: 2px dotted orange;
 
 
 
-/* .recording-preview {
-    position: absolute;
-    top: 1.25rem;
-    left: 5rem;
-    max-width: 250px;
-    width: 100%;
-    padding: 0.5rem;
-    text-align: center;
-    background-color: #f6f3ee;
-    border-radius: 15px;
-} */
 
 .recording-control {
     display: flex;
@@ -587,6 +570,69 @@ border: 2px dotted orange;
     }
 }
 
+@media screen and (max-width: 1024px) {
+    #instructions_dialog {
+        --pad: clamp(1rem, 4vw, 2rem);
+        box-sizing: border-box;
+        width: min(92vw, 700px);
+        max-height: 90vh;
+        max-height: 90dvh; /* учитывает панели браузера на телефоне */
+        padding: var(--pad);
+        border-radius: 16px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    #instructions_title {
+        margin-top: 0;
+        font-size: clamp(1.25rem, 5vw, 1.8rem);
+        text-align: center;
+    }
+
+    #game_rules ol,
+    #game_rules ul {
+        padding-left: 1.25rem;
+    }
+
+    /* кнопки всегда видны при прокрутке */
+    #instructions_dialog form {
+        position: sticky;
+        bottom: calc(-1 * var(--pad));
+        margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad));
+        padding: 0.5rem var(--pad);
+        background: #f6f3ee;
+    }
+
+    #instructions_dialog form button {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+    }
+
+    #instructions_dialog form img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #instructions_dialog {
+        width: 95vw;
+        font-size: 0.95rem;
+    }
+
+    #game_rules h3 {
+        font-size: 1.05rem;
+    }
+}
+
+
+
 
 
 .tooltip-container {
@@ -697,3 +743,6 @@ border: 2px dotted orange;
         pointer-events: none;
     }
 }
+
+
+

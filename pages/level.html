@@ -64,10 +64,10 @@
             </div>
 
             <div class="tooltip-container">
-                <button id="enable_sensors" type="button" aria-label="Zapnúť senzory" aria-describedby="on-sensors--tooltip" hidden>
+                <button id="enable_sensors" type="button" aria-label="Zapnúť senzory" aria-describedby="tip-sensors" hidden>
                     <img src="../images/sensors.png" alt="">
                 </button>
-                <span class="tooltip-text" id="instructions-tooltip" role="tooltip">Zapnúť senzory</span>
+                <span class="tooltip-text" id="tip-sensors" role="tooltip">Zapnúť senzory</span>
             </div>
 
             <div class="tooltip-container tooltip-left">
@@ -112,38 +112,51 @@
 
         <div id="game_rules">
             <p>
-                Cieľom hry je vyriešiť rôzne hlavolamy pomocou zápaliek. 
-                Každá úloha má svoje zadanie a pravidlá, podľa ktorých treba 
-                nájsť správne riešenie.
+                Cieľom hry je vyriešiť hlavolamy presúvaním zápaliek.
+                Zadanie ti povie, koľko zápaliek máš presunúť a čo má vzniknúť.
             </p>
 
             <h3>Ako hrať?</h3>
             <ol>
-                <li>Pozorne si prečítaj zadanie aktuálnej úlohy.</li>
-                <li>Presúvaj zápalky tak, aby si dosiahol/dosiahla požadovaný výsledok.</li>
-                <li>Na počítači presúvaj zápalky myšou, na mobile alebo tablete prstom.</li>
-                <li>Po dokončení klikni na tlačidlo <strong>Overiť úlohu</strong>.</li>
-                <li>Ak potrebuješ pomoc, použi tlačidlo <strong>Nápoveda</strong>.</li>
-                <li>Ak chceš začať odznova, klikni na <strong>Resetovať úlohu</strong>.</li>
+                <li>Pozorne si prečítaj zadanie úlohy.</li>
+                <li>Potiahni zápalku na voľné miesto. Na počítači použi myš, na mobile alebo tablete prst.</li>
+                <li>Presuň iba toľko zápaliek, koľko určuje zadanie.</li>
+                <li>Klikni na tlačidlo <strong>Overiť úlohu</strong>.</li>
             </ol>
+
+            <h3>Tlačidlá</h3>
+            <ul>
+                <li><strong>Nápoveda</strong> ti poradí, ako začať.</li>
+                <li><strong>Zobraziť výsledok</strong> ukáže riešenie. Ďalším kliknutím ho skryješ a úloha sa začne odznova.</li>
+                <li><strong>Resetovať úlohu</strong> vráti zápalky na pôvodné miesta.</li>
+                <li><strong>Spustiť</strong> a <strong>Zastaviť nahrávanie</strong> uložia tvoje riešenie ako video.</li>
+                <li><strong>Späť do menu</strong> ťa vráti na výber kategórie.</li>
+            </ul>
 
             <h3>Ovládanie na mobile</h3>
             <ul>
-                <li>Naklonením telefónu doľava zobrazíš riešenie aktuálnej úlohy.</li>
+                <li>Podržaním tlačidla zobrazíš jeho názov.</li>
+                <li>Naklonením telefónu doľava zobrazíš riešenie.</li>
                 <li>Dvoma krátkymi zatraseniami obnovíš pôvodné rozloženie zápaliek.</li>
+                <li>Ak sa zobrazí tlačidlo <strong>Zapnúť senzory</strong>, klikni naň a povoľ pohybové senzory.</li>
             </ul>
 
             <h3>Tlač úlohy</h3>
             <p>
-                Úlohu si môžeš vytlačiť a vyriešiť aj na papieri. 
-                Vytlačený pracovný list obsahuje zadanie a inštrukciu.
+                Úlohu môžeš riešiť aj so skutočnými zápalkami. Klikni na ikonu tlačiarne
+                dole v tomto okne. Vytlačený list obsahuje návod, zadanie, obrysy
+                zápaliek a zašifrované riešenie.
             </p>
         </div>
 
         <form method="dialog">
-            <button type="button" class="print_level" aria-label="Vytlačiť úlohu">
-                <img src="../images/print.png" alt="Print">
-            </button>
+            <div class="tooltip-container tooltip-left">
+                <button type="button" id="print_level" aria-label="Vytlačiť úlohu" aria-describedby="tip-print">
+                    <img src="../images/print.png" alt="">
+                </button>
+                <span class="tooltip-text" id="tip-print" role="tooltip">Vytlačiť úlohu</span>
+            </div>
+            
 
             <button type="submit">
                 <img src="../images/close.png" alt="Close button" class="close-btn">
@@ -179,23 +192,53 @@
 
     <dialog id="hint_dialog" aria-labelledby="hint_title">
         <h2 id="hint_title">Sanitka vo svete logiky</h2>
-        <p id="level_hint"></p>
+                <p id="level_hint"></p>
 
-        <form method="dialog">
-            <button type="submit">
-                <img src="../images/close.png" alt="Close button" class="close-btn">
-            </button>
-        </form>
+                <form method="dialog">
+                    <button type="submit">
+                        <img src="../images/close.png" alt="Close button" class="close-btn">
+                    </button>
+                </form>
     </dialog>
 
     <section id="print_instructions_page">
-        <h1>Zápalkové hlavolamy – návod</h1>
+        <div class="print-sheet">
+            <h1>Zápalkové hlavolamy – návod</h1>
 
-        <h2>Pravidlá hry</h2>
-        <div id="print_rules"></div>
+            <h2>Čo budeš potrebovať</h2>
+            <p>
+                Zápalky (počet: <strong id="print_count"></strong>) alebo rovnako dlhé paličky
+                a rovný stôl.
+            </p>
 
-        <h2>Zadanie aktuálnej úlohy</h2>
-        <p id="print_level_prompt"></p>   
+            <h2>Ako hrať na papieri?</h2>
+            <ol>
+                <li>Na sivé obrysy na druhej strane polož zápalky. Hlavička patrí do oválu.</li>
+                <li>Prečítaj si zadanie a zisti, koľko zápaliek máš presunúť.</li>
+                <li>Presuň len toľko zápaliek, koľko určuje zadanie. Zápalky nelám ani neodoberaj.</li>
+                <li>Ak sa ti riešenie nepodarí, vráť zápalky na obrysy a skús to znova.</li>
+                <li>Nakoniec si riešenie over pomocou šifry.</li>
+            </ol>
+
+            <h2>Ako rozlúštiť šifru?</h2>
+            <p>
+                Každé písmeno, číslicu a znak <strong>+ − =</strong> nájdi v rade pod šifrou
+                a posuň sa o 7 miest doľava. Ak prídeš na začiatok, pokračuj od konca.
+                Medzery a ostatné znaky sa nemenia. Príklad: <strong>H → A</strong>.
+            </p>
+            <p id="print_logic_help">
+                Pri obrazcoch zápis <strong>1&gt;A</strong> znamená: zápalku číslo 1 presuň
+                na miesto A. Lomka <strong>/</strong> oddeľuje rôzne riešenia.
+            </p>
+
+            <p><strong>Pozor:</strong> Zápalky nikdy nezapaľuj. Deti ich používajú iba pod dohľadom dospelého.</p>
+        </div>
+
+        <div class="print-sheet">
+            <p id="print_level_prompt"></p>
+            <div id="print_board"></div>
+            <div id="print_cipher"></div>
+        </div>
     </section>
 
     <section class="recording-preview">
