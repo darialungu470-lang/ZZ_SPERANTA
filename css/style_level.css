@@ -537,3 +537,88 @@ border: 2px dotted orange;
         display: none; 
     }
 }
+
+
+
+
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  background-color: #693a00;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+}
+
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #693a00 transparent transparent transparent;
+}
+
+/* Работает и для <button>, и для <a> */
+.tooltip-container:hover .tooltip-text,
+.tooltip-container :focus-visible + .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* левая колонка: подсказка справа от кнопки */
+  .tooltip-text {
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 10px);
+    transform: translateY(-50%);
+  }
+
+  .tooltip-text::after {
+    top: 50%;
+    left: auto;
+    right: 100%;
+    margin: -5px 0 0;
+    border-color: transparent #693a00 transparent transparent;
+  }
+
+  /* правая колонка: подсказка слева от кнопки */
+  .tooltip-left .tooltip-text {
+    left: auto;
+    right: calc(100% + 10px);
+  }
+
+  .tooltip-left .tooltip-text::after {
+    right: auto;
+    left: 100%;
+    border-color: transparent transparent transparent #693a00;
+  }
+
+  .level-doc .tooltip-container {
+    width: fit-content;
+    justify-self: start; /* если .level-doc это grid */
+  }
+
+  .level-doc > .tooltip-container {
+    align-self: flex-start; /* если .level-doc это flex-колонка */
+  }
+}

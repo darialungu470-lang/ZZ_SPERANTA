@@ -29,40 +29,68 @@
     <main>
         
         <section class="level-doc">
-            <button type="button" id="show_instructions" aria-label="Pravidlá hry">
-                <img src="../images/instructions.png" alt="Instructions">
-            </button>
-            <div class="recording-control">
-                <button type="button" class="start_recording"
-                        aria-label="Spustiť nahrávanie">
-                    <img src="../images/video.png" alt="Start recording">
+            <div class="tooltip-container">
+                <button type="button" id="show_instructions" aria-label="Pravidlá hry" aria-describedby="instructions-tooltip">
+                    <img src="../images/instructions.png" alt="">
                 </button>
+                <span class="tooltip-text" id="instructions-tooltip" role="tooltip">Pravidlá hry</span>
+            </div>
+            <div class="recording-control">
+                <div class="tooltip-container">
+                    <button type="button" class="start_recording" aria-label="Spustiť nahrávanie" aria-describedby="tip-recording">
+                        <img src="../images/video.png" alt="">
+                    </button>
+                    <span class="tooltip-text" id="tip-recording" role="tooltip">Spustiť nahrávanie</span>
+                </div>
 
                 <span id="recording_status">
                     Neaktívne
                 </span>
             </div>
-            <button type="button" class="stop_recording" aria-label="Zastaviť nahravanie" disabled>
-                <img src="../images/stop.png" alt="Stop recording">
-            </button>
+            <div class="tooltip-container">
+                <button type="button" class="stop_recording" aria-label="Zastaviť nahrávanie" aria-describedby="tip-stop" disabled>
+                    <img src="../images/stop.png" alt="">
+                </button>
+                <span class="tooltip-text" id="tip-stop" role="tooltip">Zastaviť nahrávanie</span>
+            </div>
         </section>
 
         <section class="level-actions">
-            <a href="./menu.html" class="go-home" aria-label="Späť do menu">
-                <img src="../images/home.png" alt="Home">
-            </a>
-            <button type="button" id="show_hint" aria-label="Nápoveda" aria-controls="level_hint" aria-expanded="false">
-                <img src="../images/hint.png" alt="Hint">
-            </button>
-            <button type="button" id="show_result" aria-label="Zobraziť výsledok">
-                <img src="../images/key.png" alt="Show result">
-            </button>
-            <button type="button" id="check_level" aria-label="Overiť úlohu">
-                <img src="../images/check.png" alt="Cheack">
-            </button>
-            <button type="button" id="reset_level" aria-label="Resetovať úlohu">
-                <img src="../images/reset.png" alt="Reset">
-            </button>    
+            <div class="tooltip-container tooltip-left">
+                <a href="./menu.html" class="go-home" aria-label="Späť do menu" aria-describedby="tip-home">
+                    <img src="../images/home.png" alt="">
+                </a>
+                <span class="tooltip-text" id="tip-home" role="tooltip">Späť do menu</span>
+            </div>
+
+            <div class="tooltip-container tooltip-left">
+                <button type="button" id="show_hint" aria-label="Nápoveda" aria-describedby="tip-hint" aria-controls="level_hint" aria-expanded="false">
+                    <img src="../images/hint.png" alt="">
+                </button>
+                <span class="tooltip-text" id="tip-hint" role="tooltip">Nápoveda</span>
+            </div>
+
+            <div class="tooltip-container tooltip-left">
+                <button type="button" id="show_result" aria-label="Zobraziť výsledok" aria-describedby="tip-result">
+                    <img src="../images/key.png" alt="">
+                </button>
+                <span class="tooltip-text" id="tip-result" role="tooltip">Zobraziť výsledok</span>
+            </div>
+
+            <div class="tooltip-container tooltip-left">
+                <button type="button" id="check_level" aria-label="Overiť úlohu" aria-describedby="tip-check">
+                    <img src="../images/check.png" alt="">
+                </button>
+                <span class="tooltip-text" id="tip-check" role="tooltip">Overiť úlohu</span>
+            </div>
+
+            <div class="tooltip-container tooltip-left">
+                <button type="button" id="reset_level" aria-label="Resetovať úlohu" aria-describedby="tip-reset">
+                    <img src="../images/reset.png" alt="">
+                </button>
+                <span class="tooltip-text" id="tip-reset" role="tooltip">Resetovať úlohu</span>
+            </div>
+  
         </section>
 
         <section class="level-board" id="recording_area" aria-label="Hracia plocha">
@@ -168,6 +196,7 @@
     </section>
 
     <button id="enable_sensors" type="button" hidden>Zapnúť senzory</button>
+
 
 
     <script src="../js/script.js"></script>
