@@ -240,9 +240,9 @@ printButtons.forEach(button => {
         });
 });
 
-if (document.querySelector('#number_of_level')) {
-    loadLevel();
-}
+// if (document.querySelector('#number_of_level')) {
+//     loadLevel();
+// }
 
 
 // for numbers
