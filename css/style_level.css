@@ -534,7 +534,7 @@ border: 2px dotted orange;
     }
 
     #enable_sensors {
-        display: none; 
+        display: block; 
     }
 }
 
