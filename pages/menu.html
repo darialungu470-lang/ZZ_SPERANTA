@@ -2,19 +2,24 @@
 
 <!DOCTYPE html>
 <html lang="sk">
+<!-- Menu page: the player chooses a puzzle category -->
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- PWA settings: app manifest and browser theme color -->
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#ff9800">
 
     <title>Fire Match</title>
+
+    <!-- Open Graph tags: link preview on social networks -->
     <meta property="og:title" content="Zápalkové hlavolamy">
     <meta property="og:description" content="">
     <meta property="og:image" content="favicon.png">
 
+    <!-- Favicon and stylesheets -->
     <link rel="icon" href="../images/favicon.png" type="image/png">
     <link rel="stylesheet" href="../css/style_menu.css">
     <link rel="stylesheet" href="../css/image_buttons.css">
@@ -25,21 +30,27 @@
     <main>
 
         <h1>Vyber kategoriu</h1>
+
+        <!-- Each link passes the category to level.html via the "cat" URL parameter -->
         <div class="categories">
+            <!-- Arabic numerals -->
             <a class="menu arabs" href="../pages/level.html?cat=arab">
                 <p>Arabské číslice</p>
                 <img src="../images/arab_numbers.png">
             </a>
+
+            <!-- Roman numerals -->
             <a class="menu rims" href="../pages/level.html?cat=rim">
                 <p>Rímske číslice</p>
                 <img src="../images/rim_numbers.png">
             </a>
+
+            <!-- Logic shape puzzles -->
             <a class="menu logics" href="../pages/level.html?cat=logic">
                 <p>Logický brainstorm</p>
                 <img src="../images/logic.svg">
             </a>
         </div>
     </main>
-
 </body>
 </html>

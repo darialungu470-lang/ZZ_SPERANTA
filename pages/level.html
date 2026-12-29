@@ -2,19 +2,25 @@
 
 <!DOCTYPE html>
 <html lang="sk">
+
+<!-- Level page: shows one puzzle of the category chosen in the menu -->
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- PWA settings: app manifest and browser theme color -->
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#ff9800">
 
     <title>Fire Match</title>
+
+    <!-- Open Graph tags: link preview on social networks -->
     <meta property="og:title" content="Zápalkové hlavolamy">
     <meta property="og:description" content="">
     <meta property="og:image" content="favicon.png">
 
+    <!-- Favicon and stylesheets -->
     <link rel="icon" href="../images/favicon.png" type="image/png">
     <link rel="stylesheet" href="../css/style_level.css">
     <link rel="stylesheet" href="../css/image_buttons.css">
@@ -22,19 +28,26 @@
 </head>
 
 <body>
+
+    <!-- Category name and level title, filled in by JavaScript -->
     <header class="level-heading">
         <p id="category_name"></p>
         <h1 id="number_of_level">Načítavam úlohu…</h1>
     </header>
     <main>
         
+        <!-- Left panel: game rules and screen recording -->
         <section class="level-doc">
+
+            <!-- Open the instructions dialog -->
             <div class="tooltip-container">
                 <button type="button" id="show_instructions" aria-label="Pravidlá hry" aria-describedby="instructions-tooltip">
                     <img src="../images/instructions.png" alt="">
                 </button>
                 <span class="tooltip-text" id="instructions-tooltip" role="tooltip">Pravidlá hry</span>
             </div>
+
+            <!-- Start recording, with the current recording status -->
             <div class="recording-control">
                 <div class="tooltip-container">
                     <button type="button" class="start_recording" aria-label="Spustiť nahrávanie" aria-describedby="tip-recording">
@@ -47,6 +60,8 @@
                     Neaktívne
                 </span>
             </div>
+
+            <!-- Stop recording (disabled until a recording starts) -->
             <div class="tooltip-container">
                 <button type="button" class="stop_recording" aria-label="Zastaviť nahrávanie" aria-describedby="tip-stop" disabled>
                     <img src="../images/stop.png" alt="">
@@ -55,7 +70,10 @@
             </div>
         </section>
 
+        <!-- Right panel: navigation and puzzle actions -->
         <section class="level-actions">
+
+            <!-- Back to the category menu -->            
             <div class="tooltip-container tooltip-left">
                 <a href="./menu.html" class="go-home" aria-label="Späť do menu" aria-describedby="tip-home">
                     <img src="../images/home.png" alt="">
@@ -63,13 +81,15 @@
                 <span class="tooltip-text" id="tip-home" role="tooltip">Späť do menu</span>
             </div>
 
-            <div class="tooltip-container">
+            <!-- Turn motion sensors on or off (shown by JavaScript on touch devices) -->
+            <div class="tooltip-container tooltip-left">
                 <button id="enable_sensors" type="button" aria-label="Zapnúť senzory" aria-describedby="tip-sensors" hidden>
                     <img src="../images/sensors.png" alt="">
                 </button>
                 <span class="tooltip-text" id="tip-sensors" role="tooltip">Zapnúť senzory</span>
             </div>
 
+            <!-- Show a hint -->
             <div class="tooltip-container tooltip-left">
                 <button type="button" id="show_hint" aria-label="Nápoveda" aria-describedby="tip-hint" aria-controls="level_hint" aria-expanded="false">
                     <img src="../images/hint.png" alt="">
@@ -77,6 +97,7 @@
                 <span class="tooltip-text" id="tip-hint" role="tooltip">Nápoveda</span>
             </div>
 
+            <!-- Show or hide the solution -->
             <div class="tooltip-container tooltip-left">
                 <button type="button" id="show_result" aria-label="Zobraziť výsledok" aria-describedby="tip-result">
                     <img src="../images/key.png" alt="">
@@ -84,6 +105,7 @@
                 <span class="tooltip-text" id="tip-result" role="tooltip">Zobraziť výsledok</span>
             </div>
 
+            <!-- Check the player's solution -->
             <div class="tooltip-container tooltip-left">
                 <button type="button" id="check_level" aria-label="Overiť úlohu" aria-describedby="tip-check">
                     <img src="../images/check.png" alt="">
@@ -91,6 +113,7 @@
                 <span class="tooltip-text" id="tip-check" role="tooltip">Overiť úlohu</span>
             </div>
 
+            <!-- Restore the original match layout -->
             <div class="tooltip-container tooltip-left">
                 <button type="button" id="reset_level" aria-label="Resetovať úlohu" aria-describedby="tip-reset">
                     <img src="../images/reset.png" alt="">
@@ -100,6 +123,7 @@
   
         </section>
 
+        <!-- Game board; this whole area is captured in the video recording -->
         <section class="level-board" id="recording_area" aria-label="Hracia plocha">
             <p id="level_prompt"></p>
             <div id="playground"></div>
@@ -107,6 +131,7 @@
         </section>
     </main>
 
+    <!-- Dialog: game instructions -->
     <dialog id="instructions_dialog" aria-labelledby="instructions_title">
         <h2 id="instructions_title">Zápalkové hlavolamy – návod</h2>
 
@@ -149,7 +174,10 @@
             </p>
         </div>
 
+        <!-- method="dialog" closes the dialog when the submit button is clicked -->
         <form method="dialog">
+
+            <!-- Print the worksheet -->
             <div class="tooltip-container tooltip-left">
                 <button type="button" id="print_level" aria-label="Vytlačiť úlohu" aria-describedby="tip-print">
                     <img src="../images/print.png" alt="">
@@ -157,13 +185,14 @@
                 <span class="tooltip-text" id="tip-print" role="tooltip">Vytlačiť úlohu</span>
             </div>
             
-
+            <!-- Close the dialog -->
             <button type="submit">
                 <img src="../images/close.png" alt="Close button" class="close-btn">
             </button>
         </form>
     </dialog>
 
+    <!-- Dialog: the puzzle was solved correctly -->
     <dialog id="success_dialog" aria-labelledby="success_title">
         <h2 id="success_title">🎉Gratulujeme!🎉</h2>
         <p>Úloha bola správne vyriešená</p>
@@ -178,10 +207,11 @@
         </form>
     </dialog>
 
+    <!-- Dialog: the solution is wrong -->
     <dialog id="unsuccess_dialog" aria-labelledby="unsuccess_title">
-        <h2 id="unsuccess_title">Je nám ťa ľúto( </h2>
+        <h2 id="unsuccess_title">Je nám to ľúto :( </h2>
         <p>Úloha bola nesprávne vyriešená</p>
-        <p>Skúste to znova</p>
+        <p>Skús to znova</p>
 
         <form method="dialog">
             <button type="submit">
@@ -190,6 +220,7 @@
         </form>
     </dialog>
 
+    <!-- Dialog: hint for the current level -->
     <dialog id="hint_dialog" aria-labelledby="hint_title">
         <h2 id="hint_title">Sanitka vo svete logiky</h2>
                 <p id="level_hint"></p>
@@ -201,7 +232,10 @@
                 </form>
     </dialog>
 
+    <!-- Printable worksheet: hidden on screen, visible only when printing -->
     <section id="print_instructions_page">
+
+        <!-- Page 1: instructions for playing on paper -->
         <div class="print-sheet">
             <h1>Zápalkové hlavolamy – návod</h1>
 
@@ -226,6 +260,8 @@
                 a posuň sa o 7 miest doľava. Ak prídeš na začiatok, pokračuj od konca.
                 Medzery a ostatné znaky sa nemenia. Príklad: <strong>H → A</strong>.
             </p>
+
+            <!-- Shown only for logic (shape) puzzles -->
             <p id="print_logic_help">
                 Pri obrazcoch zápis <strong>1&gt;A</strong> znamená: zápalku číslo 1 presuň
                 na miesto A. Lomka <strong>/</strong> oddeľuje rôzne riešenia.
@@ -234,6 +270,7 @@
             <p><strong>Pozor:</strong> Zápalky nikdy nezapaľuj. Deti ich používajú iba pod dohľadom dospelého.</p>
         </div>
 
+        <!-- Page 2: task, match outlines and encrypted solution (filled in by JavaScript) -->
         <div class="print-sheet">
             <p id="print_level_prompt"></p>
             <div id="print_board"></div>
@@ -241,12 +278,13 @@
         </div>
     </section>
 
+    <!-- Playback of the recorded video -->
     <section class="recording-preview">
         <video id="recording_video" controls hidden></video>
     </section>
 
 
-
+    <!-- Scripts: game logic, html2canvas library, screen recorder -->
     <script src="../js/script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="../js/recorder.js"></script>
