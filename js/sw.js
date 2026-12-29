@@ -51,12 +51,14 @@ const ASSETS = [
 
 ];
 
+// On install: opens the cache and saves all app files for offline use
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
 });
 
+// On each request: returns the cached file if there is one, otherwise loads it from the network
 self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((response) => {

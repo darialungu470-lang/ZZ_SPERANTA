@@ -59,6 +59,7 @@ const instructionsDialog = document.getElementById('instructions_dialog');
 const instructionstButton = document.getElementById('show_instructions');
 
 
+// Loads a random unplayed level of the chosen category and connects the level buttons
 async function loadLevel() {
     const heading = document.getElementById('number_of_level');
     const prompt = document.getElementById('level_prompt');
@@ -131,6 +132,7 @@ async function loadLevel() {
 
         prompt.dataset.equation = level.equation ?? '';
 
+        // Draws the level in its initial state and saves a copy for printing
         function renderCurrentLevel() {
             if (!playground) {
                 return;
@@ -184,7 +186,6 @@ async function loadLevel() {
         checkButton.addEventListener('click', () => {
             const isCorrect = checkSolution(level, playground);
             if (isCorrect) {
-                // result.hidden = true;
                 
                 if (!successDialog.open) {
                     successDialog.showModal();
@@ -194,7 +195,6 @@ async function loadLevel() {
                 if (!unsuccessDialog.open) {
                     unsuccessDialog.showModal();
                 }
-                // result.hidden = false;
             }
         });
 
@@ -223,7 +223,7 @@ async function loadLevel() {
 let printTemplate;
 let printSolution = '';
 
-
+// Saves a copy of the initial layout and the solution text for the printed worksheet
 function savePrintTemplate(level) {
     printTemplate = document.getElementById('playground').cloneNode(true);
     printTemplate.removeAttribute('id');
@@ -261,6 +261,7 @@ function savePrintTemplate(level) {
     ).join(' / ');
 }
 
+// Adds a number or letter label in the middle of a match position in the SVG
 function addLabel(svg, from, to, content) {
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     text.setAttribute('x', (from[0] + to[0]) / 2 * 55);
@@ -279,6 +280,7 @@ function addLabel(svg, from, to, content) {
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-=';
 const SHIFT = 7;
 
+// Encrypts the text with a Caesar cipher over the ABC alphabet (diacritics are removed)
 function encrypt(text) {
     return [...text.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()]
         .map(ch => {
@@ -288,6 +290,7 @@ function encrypt(text) {
         .join('');
 }
 
+// Fills the worksheet with the task, match outlines and encrypted solution before printing
 function preparePrintPage() {
     if (!printTemplate || !levelPrompt || !printPrompt) return;
 
@@ -323,6 +326,7 @@ function preparePrintPage() {
         : '';
 }
 
+// Also prepare the worksheet when printing from the browser menu
 window.addEventListener('beforeprint', preparePrintPage);
 
 
@@ -332,6 +336,7 @@ printButton.addEventListener('click', () => {
 });
 
 
+// Load a level only on the level page
 if (document.querySelector('#number_of_level')) {
     loadLevel();
 }
@@ -770,6 +775,7 @@ function showSolution(level, playground) {
     }
 }
 
+// Scales a long equation down so that it fits the width of the game board
 function fitEquation(playground) {
     const board = playground.closest('.level-board');
     if (!board) return;
@@ -790,6 +796,7 @@ function fitEquation(playground) {
     }
 }
 
+// Fits the equation again when the window size changes
 window.addEventListener('resize', () => {
     const playground = document.getElementById('playground');
     if (playground) {
@@ -817,6 +824,7 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     let shakeTimes = [];
     let listenersStarted = false;
 
+    // Detects a tilt to the left, at most once every 2 seconds
     function handleOrientation(event) {
         if (event.gamma !== null && event.gamma < -60) {
             const now = Date.now();
@@ -827,6 +835,7 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         }
     }
 
+    // Detects two shakes within 1.2 seconds
     function handleMotion(event) {
         const acc = event.accelerationIncludingGravity;
         if (!acc || acc.x === null) {
@@ -852,6 +861,7 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     const btn = document.getElementById('enable_sensors');
     if (!btn) return;
 
+    // Turns the sensor listeners on or off and updates the button style
     function setActive(active) {
         listenersStarted = active;
         const method = active ? 'addEventListener' : 'removeEventListener';
@@ -862,6 +872,7 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         btn.setAttribute('aria-pressed', String(active));
     }
 
+    // Asks for sensor permission where required (iOS); returns true if allowed
     async function requestAccess() {
         const requests = [window.DeviceOrientationEvent, window.DeviceMotionEvent]
             .filter(type => typeof type?.requestPermission === 'function')
@@ -871,8 +882,10 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         return states.every(state => state === 'granted');
     }
 
+    // Show the button only on touch devices
     btn.hidden = !matchMedia('(pointer: coarse)').matches;
 
+    // Toggle the sensors on each click
     btn.addEventListener('click', async () => {
         if (listenersStarted) {
             setActive(false);
@@ -891,6 +904,7 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
 
 
 
+// Touch devices: a long press on a button shows its tooltip instead of clicking it
 if (matchMedia('(hover: none), (pointer: coarse)').matches) {
     document.querySelectorAll('.tooltip-container').forEach(box => {
         const tip = box.querySelector('.tooltip-text');
@@ -898,8 +912,10 @@ if (matchMedia('(hover: none), (pointer: coarse)').matches) {
         let hideTimer;
         let longPressed = false;
 
+        // Cancels the long press if the finger is lifted or moved away
         const cancel = () => clearTimeout(pressTimer);
 
+        // Starts the long-press timer, then shows the tooltip within the screen edges
         box.addEventListener('pointerdown', () => {
             longPressed = false;
             pressTimer = setTimeout(() => {
@@ -920,6 +936,7 @@ if (matchMedia('(hover: none), (pointer: coarse)').matches) {
         ['pointerup', 'pointercancel', 'pointerleave']
             .forEach(type => box.addEventListener(type, cancel));
 
+        // Blocks the button click that follows a long press
         box.addEventListener('click', e => {
             if (!longPressed) return;
             e.preventDefault();
@@ -927,6 +944,7 @@ if (matchMedia('(hover: none), (pointer: coarse)').matches) {
             longPressed = false;
         }, true);
 
+        // Disables the system context menu on long press
         box.addEventListener('contextmenu', e => e.preventDefault());
     });
 }

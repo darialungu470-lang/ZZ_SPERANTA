@@ -17,6 +17,7 @@ let timerId;
 
 stopRecordingBtn.disabled = true;
 
+// Loads the match image once, taking its URL from the CSS background of a filled slot
 async function loadMatchImage() {
     if (matchImage) return;
     const slot = playground.querySelector('.slot.filled');
@@ -27,6 +28,7 @@ async function loadMatchImage() {
     matchImage = img;
 }
 
+// Draws an HTML match (slot or dragged copy) on the canvas with its position, rotation and highlight
 function drawElement(el, rootRect) {
     const style = getComputedStyle(el);
     const rect = el.getBoundingClientRect();
@@ -47,7 +49,7 @@ function drawElement(el, rootRect) {
     ctx.scale(k * SCALE, k * SCALE);
     ctx.globalAlpha = Number(style.opacity);
 
-    // подсветка решения
+    // solution highlight
     const added = el.classList.contains('solution-added');
     if (added || el.classList.contains('solution-removed')) {
         ctx.fillStyle = added ? '#73f2a1a9' : '#95a5a699';
@@ -57,7 +59,7 @@ function drawElement(el, rootRect) {
     const isGhost = el.classList.contains('drag-match-ghost');
 
     if (isGhost || el.classList.contains('filled')) {
-        // ghost растягивается (100% 100%), обычная спичка: contain
+        // the ghost is stretched (100% 100%), a regular match uses "contain"
         let iw = w;
         let ih = h;
         if (!isGhost) {
@@ -80,6 +82,7 @@ function drawElement(el, rootRect) {
     ctx.restore();
 }
 
+// Draws all visible text of the recording area on the canvas, word by word
 function drawText(rootRect) {
     const zoom = rootRect.width / recordingArea.offsetWidth;
     const walker = document.createTreeWalker(recordingArea, NodeFilter.SHOW_TEXT);
@@ -98,7 +101,7 @@ function drawText(rootRect) {
         ctx.fillStyle = style.color;
         ctx.textBaseline = 'middle';
 
-        // по словам, чтобы сохранялись переносы строк
+        // word by word, to keep the line breaks
         for (const word of node.textContent.matchAll(/\S+/g)) {
             range.setStart(node, word.index);
             range.setEnd(node, word.index + word[0].length);
@@ -112,6 +115,7 @@ function drawText(rootRect) {
     }
 }
 
+// Draws one SVG match slot of a logic puzzle on the canvas
 function drawLogicSlot(g, rootRect) {
     const img = g.querySelector('.match-img');
     const m = img.getScreenCTM(); // учитывает viewBox, translate и rotate
@@ -130,7 +134,7 @@ function drawLogicSlot(g, rootRect) {
     );
     ctx.globalAlpha = Number(getComputedStyle(g).opacity);
 
-    // подсветка решения
+    // solution highlight
     const added = g.classList.contains('solution-added');
     if (added || g.classList.contains('solution-removed')) {
         ctx.fillStyle = added ? '#73f2a1a9' : '#95a5a699';
@@ -148,6 +152,7 @@ function drawLogicSlot(g, rootRect) {
     ctx.restore();
 }
 
+// Renders one video frame: background, text, matches and the dragged match
 function drawFrame() {
     const rootRect = recordingArea.getBoundingClientRect();
 
@@ -173,6 +178,7 @@ function drawFrame() {
         .forEach(el => drawElement(el, rootRect));
 }
 
+// Starts recording the canvas; when recording stops, the video is shown and downloaded
 async function startRecording() {
     startRecordingBtn.disabled = true;
 
@@ -228,6 +234,7 @@ async function startRecording() {
     }
 }
 
+// Stops the recording; the returned promise resolves after the recorder has stopped
 function stopRecording() {
     return new Promise((resolve) => {
         if (!mediaRecorder || mediaRecorder.state === 'inactive') {
@@ -251,5 +258,6 @@ function stopRecording() {
     });
 }
 
+// Connect the buttons to the recording functions
 startRecordingBtn.addEventListener('click', startRecording);
 stopRecordingBtn.addEventListener('click', stopRecording);
