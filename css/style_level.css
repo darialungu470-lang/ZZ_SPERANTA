@@ -1,12 +1,17 @@
+/* Level page styles: header and side button panels */
+
+/* Custom font, loaded from the local fonts folder */
 @font-face{
     font-family: 'Fredoka';
     src: url(../fonts/Fredoka.ttf);
 }
 
+/* Prevent horizontal scrolling without creating a scroll container */
 html, body {
     overflow-x: clip;
 }
 
+/* Base page colors and font */
 body {
     margin: 0;
     background: #feffd6;
@@ -14,20 +19,14 @@ body {
     font-family: 'Fredoka';
 }
 
-
-.level {
-    box-sizing: border-box;
-    position: relative;
-    min-height: 100vh;
-    padding: 1.5rem 1rem 2rem;
-}
-
+/* Header with the category name and level title */
 .level-heading {
     padding-top: 2rem;
     padding-bottom: 3rem;
     text-align: center;
 }
 
+/* Category name above the title */
 #category_name {
     margin: 0 0 1rem;
     color: #86501f;
@@ -35,6 +34,7 @@ body {
     font-weight: 800;
 }
 
+/* Level title; the size scales with the screen width */
 #number_of_level {
     margin: 0;
     font-size: clamp(1.75rem, 6vw, 4.5rem);
@@ -42,6 +42,7 @@ body {
     line-height: 1.1;
 }
 
+/* Button panels pinned to the top corners */
 .level-doc, .level-actions {
     position: absolute;
     top: 1.25rem;
@@ -49,19 +50,19 @@ body {
     gap: 0.5rem;
 }
 
+/* Right panel: puzzle actions */
 .level-actions {
     right: 1rem;
 }
 
+/* Left panel: instructions and recording */
 .level-doc {
     left: 1rem;
 }
 
 
 
-
-
-
+/* Game board: white area with the task and the matches */
 .level-board {
     display: flex;
     flex-direction: column;
@@ -75,21 +76,21 @@ body {
     background: #fff;
 }
 
+/* Task text above the matches */
 #level_prompt {
     background-color: white;
-    margin: 0 0 0rem;
+    margin: 0;
     padding: 1rem 1.5rem;
-    top: 0;
     text-align: center;
-    position: sticky;
 }
 
 
 
 
 
-/* Success and Unsuccess notifications */
+/* Success and failure notifications */
 
+/* Shared dialog size and layout */
 #success_dialog, #unsuccess_dialog {
     width: min(24rem, calc(100% - 2rem));
     box-sizing: border-box;
@@ -98,10 +99,12 @@ body {
     text-align: center;
 }
 
-#success_dialog::backdrop, #unsuccess_dialog::backdrop {
+/* Dimmed background behind the dialog */
+#success_dialog::backdrop, #unsuccess_dialog::backdrop, #hint_dialog::backdrop {
     background: rgb(0 0 0 / 40%);
 }
 
+/* Centered row of dialog buttons */
 #success_dialog form, #unsuccess_dialog form{
     display: flex;
     justify-content: center;
@@ -109,11 +112,13 @@ body {
     margin-top: 2rem;
 }
 
+/* Green theme for success */
 #success_dialog {
     background-color: #dcfce3;
     border: 2px dotted rgb(71, 255, 47);
 }
 
+/* Red theme for failure */
 #unsuccess_dialog {
     background-color: #ffe7ee;
     border: 2px dotted rgb(201, 0, 64);
@@ -121,13 +126,14 @@ body {
 
 
 
-/* Game Instructions */
+/* Game instructions dialog */
 
 #instructions_dialog {
 background-color: #f6f3ee;
 border: 2px dotted orange;
 }
 
+/* Print button on the left, close button on the right */
 #instructions_dialog form{
     display:flex;
     justify-content: space-between;
@@ -135,14 +141,16 @@ border: 2px dotted orange;
 }
 
 
-/*  Hint  */
+/* Hint dialog */
 
 #hint_dialog{
     text-align: center;
     box-sizing: border-box;
     padding: 1.5rem;
+    width: min(24rem, calc(100% - 2rem));
     background-color: #f5eefc;
-    border: 2px dotted violet
+    border: 2px dotted violet;
+    border-radius: 1rem;
 }
 
 #hint_title {
@@ -153,14 +161,16 @@ border: 2px dotted orange;
 
 
 
+/* Screen recording controls */
 
-
+/* Record button and status label in one row */
 .recording-control {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
+/* Pill-shaped recording status label */
 #recording_status {
     font-size: 0.8rem;
     padding: 0.4rem 0.7rem;
@@ -170,14 +180,19 @@ border: 2px dotted orange;
     white-space: nowrap;
 }
 
-.active_recording {
-    color:green;
+/* Status text color while recording */
+#recording_status.active_recording {
+    color: rgb(0, 103, 0);
+    background-color: #c5ffda;
 }
 
-.inactive_recording {
+/* Status text color when recording has stopped */
+#recording_status.inactive_recording {
     color: rgb(201, 0, 64);
+    background-color: #fbd5e1;
 }
 
+/* Playback of the recorded video, full width of its container */
 #recording_video {
     width: 100%;
     height: auto;
@@ -188,13 +203,9 @@ border: 2px dotted orange;
 
 
 
-
-
-
-
-
-
+/* Playground: horizontal row of symbols */
 #playground {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: clamp(4px, 1.5vw, 18px);
@@ -206,26 +217,34 @@ border: 2px dotted orange;
     margin: 0;
 }
 
+/* Equations take only the width of their content (logic SVG stays full width) */
 #playground:not(:has(.logic-svg)) {
     width: max-content;
+    max-width: 100%;
 }
 
+/* Symbol containers: positioning context for the match slots */
+
+/* Arabic digit */
 .symbol {
     position: relative;
     width: 100px;
     height: 180px;
 }
 
+/* Roman numeral part */
 .symbol_rim {
     position: relative;
     width: 40px;
     height: 180px;
 }
 
+/* Math operator */
 .symbol.operator {
     width: 80px;
 }
 
+/* Slot: a place where a match can be */
 .slot {
     position: absolute;
     width: 80px;
@@ -235,6 +254,7 @@ border: 2px dotted orange;
     box-sizing: border-box;
 }
 
+/* Slot with a match */
 .slot.filled {
     background-image: url('../images/sspicka.png');
     background-size: contain;
@@ -245,18 +265,22 @@ border: 2px dotted orange;
     z-index: 100;
 }
 
+/* Operator matches are darker */
 .slot.op {
     filter: brightness(0.5) drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
 }
 
+/* "=" and Roman V / X matches: no grab cursor */
 .slot.rov, .slot.ten_five {
     cursor: auto; 
 }
 
+/* "=" matches are black */
 .slot.rov {
     filter: brightness(0.0) drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
 }
 
+/* Cursor while dragging */
 .slot.filled:active {
     cursor: grabbing;
 }
@@ -265,41 +289,51 @@ border: 2px dotted orange;
     cursor: auto;
 }
 
+/* Empty slot: invisible and ignores the pointer */
 .slot.empty {
     background: transparent;
     border: 2px dashed transparent;
     pointer-events: none;
 }
 
+/* While dragging, highlight the available empty slots */
 .dragging-active .slot.empty {
     border-color: rgba(144, 238, 144, 0.6);
     background-color: rgba(144, 238, 144, 0.1);
     pointer-events: auto;
 }
 
+/* Empty slot under the dragged match */
 .slot.empty.hovered {
     border-color: #4ade80;
     background-color: rgba(74, 222, 128, 0.35);
 }
 
+/* Slot positions inside a symbol */
+
+/* Horizontal segments of an Arabic digit */
 .top          { top: 0px;   left: 10px; transform: rotate(0deg); }
 .middle       { top: 82px;  left: 10px; transform: rotate(0deg); }
 .bottom       { top: 164px; left: 10px; transform: rotate(0deg); }
 
+/* Vertical segments of an Arabic digit */
 .top-left     { top: 41px;  left: -30px; transform: rotate(90deg); }
 .top-right    { top: 41px;  left: 50px;  transform: rotate(90deg); }
 .bottom-left  { top: 123px; left: -30px; transform: rotate(90deg); }
 .bottom-right { top: 123px; left: 50px;  transform: rotate(90deg); }
 
+/* Operator segments: horizontal, vertical and diagonal */
 .op-horiz     { top: 82px;  left: 0px;   transform: rotate(0deg); }
 .op-vert      { top: 82px;  left: 0px;   transform: rotate(90deg); }
 .op-right-left{ top: 82px;  left: 0px;   transform: rotate(-45deg); }
 .op-left-right{ top: 82px;  left: 0px;   transform: rotate(45deg); }
 
+/* The two lines of the "=" sign */
 .op-top       { top: 70px;  left: 0px;   transform: rotate(0deg); }
 .op-bottom    { top: 95px;  left: 0px;   transform: rotate(0deg); }
 
 
+/* The two lines of the "=" sign */
 .horiz        { top: 82px;  left: 0px;   transform: rotate(0deg); }
 .vert         { top: 82px;  left: -20px;   transform: rotate(90deg); }
 .left-midle   { top: 82px;  left: -35px; transform: rotate(70deg); }
@@ -308,11 +342,13 @@ border: 2px dotted orange;
 .left-right   { top: 82px;  left: -20px;   transform: rotate(65deg); }
 
 
+/* Solution view: where a match was added */
 .slot.solution-added {
     border: 2px dashed #2fa95b;
     background-color: #73f2a1a9;
 }
 
+/* Solution view: where a match was removed */
 .slot.solution-removed {
     border-color: #565d5e73;
     background-color: #95a5a699;
@@ -322,13 +358,16 @@ border: 2px dotted orange;
 
 
 
+/* Drag and drop, and logic (SVG) puzzles */
 
+/* Stop touch scrolling and text selection while dragging */
 #playground {
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
 }
 
+/* SVG with the shape made of matches, scaled to fit */
 .logic-svg {
     width: 100%;
     max-width: 600px;
@@ -337,23 +376,28 @@ border: 2px dotted orange;
     touch-action: none;
 }
 
+/* Draggable match */
 .slot.filled {
     cursor: grab;
     touch-action: none;
 }
 
+/* Fade the original match while it is being dragged */
 .slot.dragging-source {
     opacity: 0.3;
 }
 
+/* SVG slot with a match: hide the placeholder */
 .logic-slot.filled .slot-placeholder {
     display: none;
 }
 
+/* Empty SVG slot: hide the match image */
 .logic-slot.empty .match-img {
     display: none;
 }
 
+/* The empty placeholder is invisible until a drag starts */
 .logic-slot.empty .slot-placeholder {
     fill: transparent;
     stroke: transparent;
@@ -362,12 +406,14 @@ border: 2px dotted orange;
     transition: stroke 0.15s ease, fill 0.15s ease;
 }
 
+/* Empty SVG slot under the dragged match */
 .logic-slot.empty.hovered .slot-placeholder {
     stroke: #2ecc71;
     stroke-width: 3;
     fill: rgba(46, 204, 113, 0.2);
 }
 
+/* Copy of the match that follows the pointer, centered on it */
 .drag-match-ghost {
     position: absolute;
     width: 80px;
@@ -381,6 +427,7 @@ border: 2px dotted orange;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
 }
 
+/* While dragging, outline all empty SVG slots */
 #playground.dragging-active .logic-slot.empty .slot-placeholder {
     stroke: #b7ffd5;
 }
@@ -391,6 +438,7 @@ border: 2px dotted orange;
     fill: rgba(46, 204, 113, 0.2);
 }
 
+/* Solution view: where a match was added */
 .logic-slot.solution-added .slot-placeholder {
     opacity: 1 !important;
     display: block !important;
@@ -400,6 +448,7 @@ border: 2px dotted orange;
     stroke-width: 2;
 }
 
+/* Solution view: where a match was removed */
 .logic-slot.solution-removed .slot-placeholder {
     opacity: 1 !important;
     display: block !important;
@@ -411,10 +460,42 @@ border: 2px dotted orange;
 
 
 
+/* Image buttons */
+
+/* Remove the default button and link styles, leaving only the icon */
+.level-actions button, .level-actions a, #success_dialog button, 
+.level-doc button, #instructions_dialog button, 
+#unsuccess_dialog button, #hint_dialog button{
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Round icons with a smooth hover animation */
+.level-actions img, #success_dialog img, .level-doc img, #instructions_dialog img, #unsuccess_dialog img, #hint_dialog img{
+    max-width: 50px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+/* No underline on the menu link in the success dialog */
+#success_dialog a{
+    text-decoration: none;
+}
+
+/* Slightly shrink the icon on hover.
+.level-actions img:hover, #success_dialog img:hover, .level-doc img:hover, 
+#instructions_dialog img:hover, #unsuccess_dialog img:hover, #hint_dialog img:hover{
+    max-width: 45px;
+}
 
 
 
-/* Rovnaka velkost tlacidla aj pri prejdeni mysou. */
+/* Image buttons: same size and hover effect */
+
+/* Icons in the side panels and the success dialog */
 .level-actions img,
 .level-doc img,
 #success_dialog img {
@@ -425,36 +506,44 @@ border: 2px dotted orange;
     transition: transform 0.2s;
 }
 
+/* Keep the same size on hover, only shrink the icon visually */
 .level-actions img:hover,
 .level-doc img:hover,
 #success_dialog img:hover {
-    max-width: none;
     transform: scale(0.9);
 }
 
-
+/* Motion sensors button: no background while the sensors are off */
 #enable_sensors {
     background-color: transparent;
 }
 
+/* Green circle while the sensors are on */
 #enable_sensors.active {
     background-color: #86ffb2;
     border-radius: 50%;
 }
 
+/* Make sure the "hidden" attribute wins over other display rules */
 #enable_sensors[hidden] {
     display: none !important;
+}
+
+.tooltip-container:has(> #enable_sensors[hidden]) {
+    display: none;
 }
 
 
 
 /* Adaptation for small devices */
 
+/* Tablets and phones */
 @media screen and (max-width: 1024px) {
     .level-heading {
         padding: 1.25rem 0.75rem 0.75rem;
     }
 
+    /* Button panels in the first row, game board below them */
     main {
         display: grid;
         grid-template-columns: max-content minmax(0, 1fr);
@@ -463,6 +552,7 @@ border: 2px dotted orange;
         padding: 0 0.75rem 1rem;
     }
 
+    /* Panels become rows in the page flow instead of pinned columns */
     .level-doc,
     .level-actions {
         position: static;
@@ -475,6 +565,7 @@ border: 2px dotted orange;
         justify-content: flex-end;
     }
 
+    /* Smaller buttons that are still easy to tap */
     .level-doc button,
     .level-actions button,
     .level-actions a {
@@ -491,6 +582,7 @@ border: 2px dotted orange;
         height: 34px;
     }
 
+    /* The board takes the full width */
     .level-board {
         grid-column: 1 / -1;
         min-width: 0;
@@ -503,6 +595,7 @@ border: 2px dotted orange;
         padding: 1.25rem 0;
     }
 
+    /* Shrink the symbols so the equation fits */
     #playground > .symbol,
     #playground > .symbol_rim {
         flex-shrink: 0;
@@ -510,10 +603,7 @@ border: 2px dotted orange;
     }
 }
 
-.rotate-note {
-    display: none;
-}
-
+/* Show it only on phones held vertically */
 @media screen and (max-width: 600px) and (orientation: portrait) {
     .rotate-note {
         display: block;
@@ -523,6 +613,7 @@ border: 2px dotted orange;
     }
 }
 
+/* Phones */
 @media screen and (max-width: 600px) {
     .level-heading {
         display: flex;
@@ -555,11 +646,9 @@ border: 2px dotted orange;
         zoom: 0.5;
     }
 
-    /* #enable_sensors {
-        display: block; 
-    } */
 }
 
+/* Phones: each button panel gets its own centered row */
 @media screen and (max-width: 600px) {
     .level-doc,
     .level-actions {
@@ -577,6 +666,7 @@ border: 2px dotted orange;
     }
 }
 
+/* Small phones: even smaller symbols */
 @media screen and (max-width: 420px) {
     #playground > .symbol,
     #playground > .symbol_rim {
@@ -584,17 +674,18 @@ border: 2px dotted orange;
     }
 }
 
+/* Instructions dialog on tablets and phones */
 @media screen and (max-width: 1024px) {
     #instructions_dialog {
         --pad: clamp(1rem, 4vw, 2rem);
         box-sizing: border-box;
         width: min(92vw, 700px);
-        max-height: 90vh;
-        max-height: 90dvh;
+        max-height: 90vh;   /* fallback for browsers without dvh */
+        max-height: 90dvh;  /* accounts for mobile browser toolbars */
         padding: var(--pad);
         border-radius: 16px;
         overflow-y: auto;
-        overscroll-behavior: contain;
+        overscroll-behavior: contain;  /* do not scroll the page behind */
         font-size: 1rem;
         line-height: 1.5;
     }
@@ -610,6 +701,7 @@ border: 2px dotted orange;
         padding-left: 1.25rem;
     }
 
+    /* Keep the dialog buttons visible while scrolling */
     #instructions_dialog form {
         position: sticky;
         bottom: calc(-1 * var(--pad));
@@ -633,6 +725,7 @@ border: 2px dotted orange;
     }
 }
 
+/* Instructions dialog on phones */
 @media screen and (max-width: 600px) {
     #instructions_dialog {
         width: 95vw;
@@ -648,11 +741,15 @@ border: 2px dotted orange;
 
 
 
+/* Tooltips for the icon buttons */
+
+/* Wrapper: positioning context for the tooltip */
 .tooltip-container {
   position: relative;
   display: inline-block;
 }
 
+/* Default tooltip: hidden, centered above the button */
 .tooltip-text {
   visibility: hidden;
   opacity: 0;
@@ -672,6 +769,7 @@ border: 2px dotted orange;
   z-index: 100;
 }
 
+/* Small arrow pointing down to the button */
 .tooltip-text::after {
   content: "";
   position: absolute;
@@ -683,71 +781,85 @@ border: 2px dotted orange;
   border-color: #693a00 transparent transparent transparent;
 }
 
+/* Show on mouse hover or keyboard focus (works for <button> and <a>) */
 .tooltip-container:hover .tooltip-text,
 .tooltip-container :focus-visible + .tooltip-text {
   visibility: visible;
   opacity: 1;
 }
 
+/* Desktop with a mouse: tooltips appear beside the buttons */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .tooltip-text {
-    top: 50%;
-    bottom: auto;
-    left: calc(100% + 10px);
-    transform: translateY(-50%);
-  }
+    /* Left panel: tooltip on the right side of the button */
+    .tooltip-text {
+        top: 50%;
+        bottom: auto;
+        left: calc(100% + 10px);
+        transform: translateY(-50%);
+    }
 
-  .tooltip-text::after {
-    top: 50%;
-    left: auto;
-    right: 100%;
-    margin: -5px 0 0;
-    border-color: transparent #693a00 transparent transparent;
-  }
+    /* Arrow pointing left */
+    .tooltip-text::after {
+        top: 50%;
+        left: auto;
+        right: 100%;
+        margin: -5px 0 0;
+        border-color: transparent #693a00 transparent transparent;
+    }
 
-  .tooltip-left .tooltip-text {
-    left: auto;
-    right: calc(100% + 10px);
-  }
+    /* Right panel: tooltip on the left side of the button */
+    .tooltip-left .tooltip-text {
+        left: auto;
+        right: calc(100% + 10px);
+    }
 
-  .tooltip-left .tooltip-text::after {
-    right: auto;
-    left: 100%;
-    border-color: transparent transparent transparent #693a00;
-  }
+    /* Arrow pointing right */
+    .tooltip-left .tooltip-text::after {
+        right: auto;
+        left: 100%;
+        border-color: transparent transparent transparent #693a00;
+    }
 
-  .level-doc .tooltip-container {
-    width: fit-content;
-    justify-self: start;
-  }
+    /* Make the wrapper as wide as its button, so the tooltip stays close */
+    .level-doc .tooltip-container {
+        width: fit-content;
+        justify-self: start;  /* if .level-doc is a grid */
+    }
 
-  .level-doc > .tooltip-container {
-    align-self: flex-start;
-  }
+    .level-doc > .tooltip-container {
+        align-self: flex-start;  /* if .level-doc is a flex column */
+    }
 }
 
+/* Touch devices: tooltips appear on long press */
 @media (hover: none), (pointer: coarse) {
+
+    /* --shift is set by JavaScript to keep the tooltip on screen */
     .tooltip-text {
         display: none;
         transform: translateX(calc(-50% + var(--shift, 0px)));
     }
 
+    /* --shift is set by JavaScript to keep the tooltip on screen */
     .tooltip-text::after {
         left: calc(50% - var(--shift, 0px));
     }
 
+    /* The "show-tip" class is added by JavaScript */
     .tooltip-container.show-tip .tooltip-text {
         display: block;
         visibility: visible;
         opacity: 1;
     }
 
+    /* Block the system menu and text selection on long press */
     .tooltip-container {
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         user-select: none;
     }
 
+    /* Let the wrapper receive touches on icons and disabled buttons */
     .tooltip-container img,
     .tooltip-container button:disabled {
         pointer-events: none;

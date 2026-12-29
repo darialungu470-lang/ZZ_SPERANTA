@@ -1,7 +1,12 @@
+/* Printable worksheet styles */
+
+/* The worksheet is hidden on screen */
 #print_instructions_page {
     display: none;
 }
 
+/* Match outlines: a printable copy of the playground.
+   Defined outside @media print so JavaScript can prepare it on screen. */
 .print-board {
     display: flex;
     align-items: center;
@@ -11,6 +16,7 @@
     margin: 0 auto;
 }
 
+/* Remove match images and effects (backgrounds are not printed by default) */
 .print-board .slot {
     background: none !important;
     border: 0 !important;
@@ -19,6 +25,7 @@
 
 .print-board .slot.empty { visibility: hidden; }
 
+/* Draw each match outline with borders: a stick and a head */
 .print-board div.slot.filled::before,
 .print-board div.slot.filled::after {
     content: "";
@@ -28,11 +35,14 @@
 }
 
 .print-board div.slot.filled::before { left: 0; top: 5px; width: 66px; height: 6px; }
+/* stick */
 .print-board div.slot.filled::after  { right: 0; top: 3px; width: 15px; height: 10px; border-radius: 50%; }
 
+/* Logic (SVG) puzzles: hide images and empty slots */
 .print-board .match-img,
 .print-board .logic-slot.empty { display: none; }
 
+/* Logic puzzles: show each match as a gray outline */
 .print-board .logic-slot.filled .slot-placeholder {
     display: block;
     fill: none;
@@ -50,6 +60,7 @@
         color: #000;
     }
 
+    /* Print only the worksheet */
     body > :not(#print_instructions_page) { display: none !important; }
     dialog::backdrop { display: none; }
 
@@ -59,15 +70,20 @@
         line-height: 1.45;
     }
 
+    /* Keep headings with the text that follows */
     #print_instructions_page h2 { break-after: avoid; }
+
+    /* Instructions on page 1, the puzzle on page 2 */
     .print-sheet:first-child { break-after: page; }
 
+    /* Task text above the outlines */
     #print_level_prompt {
         white-space: pre-line;
         text-align: center;
         font-size: 18pt;
     }
 
+    /* Encrypted solution in small print */
     #print_cipher {
         white-space: pre-line;
         margin-top: 12mm;
@@ -76,6 +92,7 @@
     }
 }
 
+/* Scale of the outlines; the variables are set by JavaScript */
 .print-board { zoom: var(--zoom-portrait, 1); }
 
 @media print and (orientation: landscape) {

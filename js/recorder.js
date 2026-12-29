@@ -215,7 +215,11 @@ async function startRecording() {
         timerId = setInterval(drawFrame, 1000 / 30);
 
         stopRecordingBtn.disabled = false;
-        if (recordingStatus) recordingStatus.textContent = 'Nahráva sa...';
+        if (recordingStatus) {
+            recordingStatus.textContent = 'Nahráva sa...';
+            recordingStatus.classList.remove('inactive_recording');
+            recordingStatus.classList.add('active_recording');
+        }
 
     } catch (err) {
         console.error(err);
@@ -239,7 +243,11 @@ function stopRecording() {
 
         startRecordingBtn.disabled = false;
         stopRecordingBtn.disabled = true;
-        if (recordingStatus) recordingStatus.textContent = 'Nahrávanie ukončené.';
+        if (recordingStatus) {
+            recordingStatus.textContent = 'Nahrávanie ukončené.';
+            recordingStatus.classList.remove('active_recording');
+            recordingStatus.classList.add('inactive_recording');
+        }
     });
 }
 

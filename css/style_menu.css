@@ -1,8 +1,12 @@
+/* Menu page styles: category selection */
+
+/* Custom font, loaded from the local fonts folder */
 @font-face{
     font-family: 'Fredoka';
     src: url(../fonts/Fredoka.ttf);
 }
 
+/* Full-height page with the content centered both ways */
 body {
     background-color: #d7fabd;
     margin: 0;
@@ -13,11 +17,13 @@ body {
     font-family: 'Fredoka';
 }
 
+/* Page title */
 h1 {
     font-size: 3rem;
     text-align: center;
 }
 
+/* Row of category cards; wraps onto new lines on narrow screens */
 .categories {
     display: flex;
     gap: 20px;
@@ -25,6 +31,7 @@ h1 {
     flex-wrap: wrap;
 }
 
+/* Category card: title on top, picture at the bottom */
 a.menu {
     display: flex;
     flex-direction: column;
@@ -40,17 +47,20 @@ a.menu {
     transition: 0.2s;
 }
 
+/* Category name */
 a.menu p {
     margin: 0 0 15px 0;
     text-align: center;
     font-size: 1.5rem;
 }
 
+/* Category picture, scaled without distortion */
 a.menu img {
     height: 200px;
     object-fit: contain;
 }
 
+/* Background color of each category */
 a.arabs {
     background-color: #ffeabe;
 }
@@ -63,16 +73,9 @@ a.logics {
     background-color: #ffbebe;
 }
 
+/* Slightly shrink the card on hover */
 a.menu:hover {
     transform: scale(0.95);
-}
-
-.level-doc {
-    position: absolute;
-    top: 1.25rem;
-    left: 1rem;
-    display: grid;
-    gap: 0.5rem;
 }
 
 /* Adaptation for small devices */
@@ -96,7 +99,7 @@ a.menu:hover {
     }
 
     a.menu p {
-        font-size: 1.5rem;
+        font-size: 1.1rem;
     }
 
     a.menu img {

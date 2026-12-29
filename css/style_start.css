@@ -1,8 +1,13 @@
+/* Start page styles */
+
+/* Custom font, loaded from the local fonts folder */
 @font-face{
     font-family: 'Fredoka';
     src: url(../fonts/Fredoka.ttf);
+    font-display: swap;
 }
 
+/* Full-height page with the content centered both ways */
 body {
     background-color: #ffe1a1;
     margin: 0;
@@ -10,9 +15,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Fredoka';
+    font-family: 'Fredoka', sans-serif;
 }
 
+/* Title and button stacked vertically */
 main {
     display: flex;
     flex-direction: column;
@@ -20,12 +26,14 @@ main {
     gap: 20px;
 }
 
+/* Game title, sized relative to the screen height */
 h1{
     margin: 0;
     color: #ee2d7e;
-    font-size: 20vh;
+    font-size: clamp(3rem, 15vw, 10rem);
 }
 
+/* "Play" link styled as a button */
 a.start {
     background-color: #0aba4e;
     padding: 12px 30px;
@@ -36,28 +44,13 @@ a.start {
     color: #000000;
 }
 
+/* Slightly shrink the button on hover */
 a.start:hover {
     transform: scale(0.95);
 }
 
+/* Darker color while the button is pressed */
 a.start:active {
     background-color: #247d4f;
 }
 
-@media(max-width: 800px){
-    h1{
-        font-size: 15vh;
-    }
-}
-
-@media(max-width: 600px){
-    h1{
-        font-size: 10vh;
-    }
-}
-
-@media(max-width: 400px){
-    h1{
-        font-size: 8vh;
-    }
-}
