@@ -328,9 +328,9 @@ window.addEventListener('beforeprint', preparePrintPage);
 
 
 printButton.addEventListener('click', () => {
-        preparePrintPage();
-        window.print();
-    });
+    preparePrintPage();
+    window.print();
+});
 
 
 if (document.querySelector('#number_of_level')) {
