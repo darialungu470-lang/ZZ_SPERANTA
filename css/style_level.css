@@ -590,7 +590,7 @@ border: 2px dotted orange;
         box-sizing: border-box;
         width: min(92vw, 700px);
         max-height: 90vh;
-        max-height: 90dvh; /* учитывает панели браузера на телефоне */
+        max-height: 90dvh;
         padding: var(--pad);
         border-radius: 16px;
         overflow-y: auto;
@@ -610,7 +610,6 @@ border: 2px dotted orange;
         padding-left: 1.25rem;
     }
 
-    /* кнопки всегда видны при прокрутке */
     #instructions_dialog form {
         position: sticky;
         bottom: calc(-1 * var(--pad));
@@ -684,7 +683,6 @@ border: 2px dotted orange;
   border-color: #693a00 transparent transparent transparent;
 }
 
-/* Работает и для <button>, и для <a> */
 .tooltip-container:hover .tooltip-text,
 .tooltip-container :focus-visible + .tooltip-text {
   visibility: visible;
@@ -692,7 +690,6 @@ border: 2px dotted orange;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  /* левая колонка: подсказка справа от кнопки */
   .tooltip-text {
     top: 50%;
     bottom: auto;
@@ -708,7 +705,6 @@ border: 2px dotted orange;
     border-color: transparent #693a00 transparent transparent;
   }
 
-  /* правая колонка: подсказка слева от кнопки */
   .tooltip-left .tooltip-text {
     left: auto;
     right: calc(100% + 10px);
@@ -722,11 +718,11 @@ border: 2px dotted orange;
 
   .level-doc .tooltip-container {
     width: fit-content;
-    justify-self: start; /* если .level-doc это grid */
+    justify-self: start;
   }
 
   .level-doc > .tooltip-container {
-    align-self: flex-start; /* если .level-doc это flex-колонка */
+    align-self: flex-start;
   }
 }
 

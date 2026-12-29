@@ -157,7 +157,6 @@ function drawFrame() {
 
     drawText(rootRect);
 
-    // обычные спички (div)
     playground
         .querySelectorAll('.slot:not(.logic-slot)')
         .forEach(el => {
@@ -166,12 +165,10 @@ function drawFrame() {
             }
         });
 
-    // логические фигуры (SVG)
     playground
         .querySelectorAll('.logic-slot')
         .forEach(g => drawLogicSlot(g, rootRect));
 
-    // перетаскиваемая спичка
     document.querySelectorAll('.drag-match-ghost')
         .forEach(el => drawElement(el, rootRect));
 }
@@ -182,7 +179,6 @@ async function startRecording() {
     try {
         await loadMatchImage();
 
-        // размер фиксируется на всю запись
         const rect = recordingArea.getBoundingClientRect();
         canvas.width = Math.ceil(rect.width) * SCALE;
         canvas.height = Math.ceil(rect.height) * SCALE;

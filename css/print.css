@@ -2,7 +2,6 @@
     display: none;
 }
 
-/* силуэты: вне @media print, чтобы JS мог измерить их размер */
 .print-board {
     display: flex;
     align-items: center;

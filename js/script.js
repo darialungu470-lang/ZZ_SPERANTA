@@ -223,7 +223,7 @@ async function loadLevel() {
 let printTemplate;
 let printSolution = '';
 
-// вызывать сразу после отрисовки уровня, пока спички не двигали
+
 function savePrintTemplate(level) {
     printTemplate = document.getElementById('playground').cloneNode(true);
     printTemplate.removeAttribute('id');
@@ -240,12 +240,12 @@ function savePrintTemplate(level) {
 
     const svg = printTemplate.querySelector('svg');
 
-    // номера на спичках
+
     level.initialMatches.forEach(m => {
         addLabel(svg, m.from, m.to, m.id.replace('m', ''));
     });
 
-    // буквы на свободных местах
+
     const letter = i => String.fromCharCode(65 + i);
     level.emptySlots.forEach((s, i) => addLabel(svg, s.from, s.to, letter(i)));
 
@@ -263,7 +263,7 @@ function savePrintTemplate(level) {
 
 function addLabel(svg, from, to, content) {
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('x', (from[0] + to[0]) / 2 * 55); // 55 = scale из renderLogicFromJSON
+    text.setAttribute('x', (from[0] + to[0]) / 2 * 55);
     text.setAttribute('y', (from[1] + to[1]) / 2 * 55);
     text.setAttribute('text-anchor', 'middle');
     text.setAttribute('dominant-baseline', 'central');
@@ -301,7 +301,6 @@ function preparePrintPage() {
 
     const svg = board.querySelector('svg');
     if (svg) {
-        // настоящая спичка около 44 мм
         const match = svg.querySelector('.match-img');
         const [, , vw, vh] = svg.getAttribute('viewBox').split(' ').map(Number);
         const mm = Math.min(44 / match.width.baseVal.value || 0.4, 260 / vw, 130 / vh);
@@ -864,7 +863,6 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
     }
 
     async function requestAccess() {
-        // разрешение нужно только на iOS
         const requests = [window.DeviceOrientationEvent, window.DeviceMotionEvent]
             .filter(type => typeof type?.requestPermission === 'function')
             .map(type => type.requestPermission());
@@ -873,7 +871,6 @@ function initMobileSensors({ onTiltLeft, onDoubleShake }) {
         return states.every(state => state === 'granted');
     }
 
-    // кнопка только на телефонах и планшетах
     btn.hidden = !matchMedia('(pointer: coarse)').matches;
 
     btn.addEventListener('click', async () => {
@@ -910,7 +907,6 @@ if (matchMedia('(hover: none), (pointer: coarse)').matches) {
                 clearTimeout(hideTimer);
                 box.classList.add('show-tip');
 
-                // не даём подсказке выйти за край экрана
                 tip.style.setProperty('--shift', '0px');
                 const r = tip.getBoundingClientRect();
                 const max = document.documentElement.clientWidth - 8;
@@ -924,7 +920,6 @@ if (matchMedia('(hover: none), (pointer: coarse)').matches) {
         ['pointerup', 'pointercancel', 'pointerleave']
             .forEach(type => box.addEventListener(type, cancel));
 
-        // после долгого нажатия кнопка не должна срабатывать
         box.addEventListener('click', e => {
             if (!longPressed) return;
             e.preventDefault();
