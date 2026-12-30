@@ -92,9 +92,10 @@
     }
 }
 
-/* Scale of the outlines; the variables are set by JavaScript */
-.print-board { zoom: var(--zoom-portrait, 1); }
-
-@media print and (orientation: landscape) {
-    .print-board { zoom: var(--zoom-landscape, 1); }
+/* Scale of the playground */
+@media print {
+    .print-board:not(:has(svg)) {
+        zoom: 0.8;
+        gap: 20px;
+    }
 }
